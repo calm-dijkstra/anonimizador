@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec.bak
+.pytest_cache/
+# Datos de uso local (historial, tablas de equivalencias): nunca al repo
+datos/
+*.sqlite
+*.db
+portal.png
+
+# Ficha del portal local de previews (solo de este PC)
+portal.json

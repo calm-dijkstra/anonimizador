@@ -1,0 +1,44 @@
+﻿ARCHIVOS DE EJEMPLO DEL ANONIMIZADOR
+=====================================
+
+Estos archivos sirven para practicar sin usar informes de verdad.
+Todos los nombres y datos son inventados.
+
+1. «Informe social de seguimiento (ejemplo).docx»
+   Un informe en modo revisión, como lo deja el equipo: tiene cambios
+   marcados (texto añadido y tachado) de dos profesionales y dos comentarios.
+   Ábrelo en el Anonimizador (paso 1, «Anonimizar»).
+   Verás también el texto tachado y los comentarios, al final: se tapan
+   igual que el resto.
+   Elige «Etiquetas numeradas» y no quites ni añadas ninguna marca.
+   Copia o descarga el resultado: el Word anonimizado conserva los cambios
+   marcados y los comentarios, y los nombres de quien los hizo pasan a ser
+   «Revisor 1» y «Revisor 2».
+   Fíjate en el código del informe (paso 1, junto al nombre): tres letras
+   o números que van delante de cada etiqueta, como [N5N-PERSONA_1].
+   Si el programa te dice que ya lo anonimizaste, elige «Usar las mismas».
+
+2. «Respuesta de la IA (ejemplo).docx»
+   Es lo que contestaría ChatGPT a ese Word anonimizado: el mismo documento,
+   con sus propios cambios marcados y un comentario suyo en cada uno.
+   Como hace a veces ChatGPT, otros dos cambios no van marcados como
+   cambios sino con formato: una frase con un añadido resaltado en amarillo
+   («Intervención realizada») y otra en rojo («Situación actual»). Y pone
+   en negrita «Propuesta concreta:» en el párrafo que añade.
+   Arrástralo a «Restaurar» (o ábrelo con «Elegir Word»).
+   El programa sabrá de qué informe viene por el código de las etiquetas
+   («Viene de: … (código N5N)») y devolverá los nombres reales.
+   El Word restaurado conserva el formato (también el resaltado y el rojo),
+   los cambios marcados y los comentarios, con los nombres reales también
+   dentro de ellos y con quien hizo cada cambio («Revisor 1» vuelve a ser
+   su nombre).
+   Verás un aviso a propósito: la IA ha quitado el código a una etiqueta.
+   Pulsa el botón del aviso para arreglarlo.
+
+Si usas «Nombres inventados» en vez de «Etiquetas numeradas», la respuesta de
+ejemplo no encajará. Para practicar con nombres inventados, usa el tutorial
+(botón «¿Cómo funciona?», arriba en el programa): allí la respuesta de la IA
+se prepara para la forma que elijas.
+
+Recuerda: con informes reales, revisa siempre lo que se ha marcado antes de
+copiarlo a la IA.

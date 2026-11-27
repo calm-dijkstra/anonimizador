@@ -1,0 +1,13 @@
+{"datos": [
+ ["SS-2024/00871", "EXPEDIENTE"],
+ ["Laura Pérez Gómez", "PERSONA"], ["99999915D", "DNI"], ["14/05/1987", "FECHA_NAC"],
+ ["C/ Olmo Viejo, 14, 2.º B, 28921", "DIRECCION"], ["Alcorcón", "LOCALIDAD"],
+ ["762 345 678", "TELEFONO"], ["laura.perez87@example.com", "CORREO"],
+ ["Daniel Ruiz Pérez", "PERSONA"], ["Sara Ruiz Pérez", "PERSONA"], ["Javier Ruiz Martín", "PERSONA"],
+ ["Móstoles", "LOCALIDAD"], ["Madrid", "LOCALIDAD"], ["CEIP San Isidro", "CENTRO"],
+ ["Pérez", "PERSONA"], ["Laura", "PERSONA"], ["Daniel", "PERSONA"], ["Sara", "PERSONA"],
+ ["Inmaculada Lozano", "PERSONA"], ["Ruiz Pérez", "PERSONA"]
+],
+ "mismas": [["Laura Pérez Gómez", "Laura", "Pérez"], ["Daniel Ruiz Pérez", "Daniel"], ["Sara Ruiz Pérez", "Sara"]],
+ "distintas": [["Daniel Ruiz Pérez", "Sara Ruiz Pérez"], ["Laura Pérez Gómez", "Daniel Ruiz Pérez"], ["Javier Ruiz Martín", "Daniel Ruiz Pérez"]]
+}

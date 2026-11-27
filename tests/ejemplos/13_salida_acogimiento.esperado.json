@@ -1,0 +1,44 @@
+{
+ "datos": [
+  ["Delicias", "LOCALIDAD"],
+  ["Zaragoza", "LOCALIDAD"],
+  ["EMA-50/2026/0067", "EXPEDIENTE"],
+  ["Yasmina El Amrani Bouzid", "PERSONA"],
+  ["09/04/2008", "FECHA_NAC"],
+  ["Tánger", "LOCALIDAD"],
+  ["Z-9999906-V", "DNI"],
+  ["57/10398274/29", "NSS"],
+  ["C/ Duquesa Villahermosa, 58, 5.º dcha., 50010", "DIRECCION"],
+  ["+34 781-208-774", "TELEFONO"],
+  ["yasmi.elamrani08@example.com", "CORREO"],
+  ["Yasmina", "PERSONA"],
+  ["Mustafa El Amrani", "PERSONA"],
+  ["Pilar Gracia Lahoz", "PERSONA"],
+  ["Fernando Lasheras", "PERSONA"],
+  ["Utebo", "LOCALIDAD"],
+  ["Pilar", "PERSONA"],
+  ["Fernando", "PERSONA"],
+  ["Gracia", "PERSONA"],
+  ["Valentina Ospina Cárdenas", "PERSONA"],
+  ["Z9999910K", "DNI"],
+  ["Gloria Cárdenas", "PERSONA"],
+  ["Panadería Hermanos Lacasa S.L.", "CENTRO"],
+  ["IES Pablo Serrano", "CENTRO"],
+  ["Karim El Amrani", "PERSONA"],
+  ["Tarragona", "LOCALIDAD"],
+  ["ES84 2085 2207 9756 4981 0330", "IBAN"],
+  ["Centro de Salud Bombarda", "CENTRO"],
+  ["Fundación Federico Ozanam", "CENTRO"]
+ ],
+ "mismas": [
+  ["Yasmina El Amrani Bouzid", "Yasmina"],
+  ["Pilar Gracia Lahoz", "Pilar", "Gracia"],
+  ["Fernando Lasheras", "Fernando"]
+ ],
+ "distintas": [
+  ["Yasmina El Amrani Bouzid", "Mustafa El Amrani"],
+  ["Yasmina El Amrani Bouzid", "Karim El Amrani"],
+  ["Mustafa El Amrani", "Karim El Amrani"],
+  ["Valentina Ospina Cárdenas", "Gloria Cárdenas"]
+ ]
+}

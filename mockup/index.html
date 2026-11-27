@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<title>Anonimizador — maqueta</title>
+<meta name="description" content="Maqueta del anonimizador local de informes: anonimizar un Word antes de pasarlo a la IA y restaurar la respuesta. Validar flujo, opciones de sustitución y revisión de datos detectados.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6f5e'/%3E%3Crect x='8' y='14' width='16' height='12' rx='2.5' fill='%23fff'/%3E%3Cpath d='M11 14v-3a5 5 0 0 1 10 0v3' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
+<script>
+  // Tema antes de pintar: ?tema=claro|oscuro (solo para revisar) o lo guardado.
+  (function () {
+    var t = null, q = new URLSearchParams(location.search).get('tema');
+    if (q === 'claro') t = 'light'; else if (q === 'oscuro') t = 'dark';
+    if (!t) { try { t = localStorage.getItem('anon-tema'); } catch (e) {} }
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+:root {
+  --bg: #f5f4f0; --surface: #ffffff; --surface-2: #efede7; --text: #1f2328; --muted: #5b626d;
+  --border: #dad6cc; --accent: #2f6f5e; --accent-hover: #275d4f; --accent-text: #ffffff; --accent-soft: #e2efe9;
+  --warn: #8f5200; --warn-soft: #fff2d8; --warn-border: #e7b766; --ok: #2f6f5e;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.05);
+  --c-persona-bg:#dbe7ff; --c-persona-fg:#1c4b9e;
+  --c-direccion-bg:#d9f1de; --c-direccion-fg:#1e6532;
+  --c-localidad-bg:#d3efec; --c-localidad-fg:#0f625b;
+  --c-dni-bg:#fde0dd; --c-dni-fg:#9f2519;
+  --c-telefono-bg:#ffe6c9; --c-telefono-fg:#924600;
+  --c-correo-bg:#ebe1fb; --c-correo-fg:#5a2fa2;
+  --c-fnac-bg:#fbdfee; --c-fnac-fg:#972060;
+  --c-expediente-bg:#f2e8cd; --c-expediente-fg:#6f5416;
+  --c-centro-bg:#e0e3f6; --c-centro-fg:#333e8a;
+  --c-otro-bg:#e6e6e6; --c-otro-fg:#444;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --surface: #1e2126; --surface-2: #272b31; --text: #e8e6e1; --muted: #a3a9b3;
+    --border: #363b43; --accent: #6cc3a8; --accent-hover: #82d0b7; --accent-text: #0e1a16; --accent-soft: #1d3530;
+    --warn: #ffc56b; --warn-soft: #3a2c14; --warn-border: #8a6524; --ok: #6cc3a8;
+    --shadow: 0 1px 2px rgba(0,0,0,.4);
+    --c-persona-bg:#1f3252; --c-persona-fg:#a9c8ff;
+    --c-direccion-bg:#1c3a25; --c-direccion-fg:#9edcab;
+    --c-localidad-bg:#153a37; --c-localidad-fg:#8edbd2;
+    --c-dni-bg:#47211e; --c-dni-fg:#ffaba3;
+    --c-telefono-bg:#45311a; --c-telefono-fg:#ffc88e;
+    --c-correo-bg:#33284b; --c-correo-fg:#d0b8ff;
+    --c-fnac-bg:#462136; --c-fnac-fg:#ffb1d8;
+    --c-expediente-bg:#3b331c; --c-expediente-fg:#e6d08d;
+    --c-centro-bg:#272d4b; --c-centro-fg:#b8c1ff;
+    --c-otro-bg:#33363b; --c-otro-fg:#d0d3d7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171b; --surface: #1e2126; --surface-2: #272b31; --text: #e8e6e1; --muted: #a3a9b3;
+  --border: #363b43; --accent: #6cc3a8; --accent-hover: #82d0b7; --accent-text: #0e1a16; --accent-soft: #1d3530;
+  --warn: #ffc56b; --warn-soft: #3a2c14; --warn-border: #8a6524; --ok: #6cc3a8;
+  --shadow: 0 1px 2px rgba(0,0,0,.4);
+  --c-persona-bg:#1f3252; --c-persona-fg:#a9c8ff;
+  --c-direccion-bg:#1c3a25; --c-direccion-fg:#9edcab;
+  --c-localidad-bg:#153a37; --c-localidad-fg:#8edbd2;
+  --c-dni-bg:#47211e; --c-dni-fg:#ffaba3;
+  --c-telefono-bg:#45311a; --c-telefono-fg:#ffc88e;
+  --c-correo-bg:#33284b; --c-correo-fg:#d0b8ff;
+  --c-fnac-bg:#462136; --c-fnac-fg:#ffb1d8;
+  --c-expediente-bg:#3b331c; --c-expediente-fg:#e6d08d;
+  --c-centro-bg:#272d4b; --c-centro-fg:#b8c1ff;
+  --c-otro-bg:#33363b; --c-otro-fg:#d0d3d7;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a, .link { color: var(--accent); }
+.link { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; font-size: 14px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Cabecera (una línea) ---------- */
+.top {
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 12px;
+  padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+  position: relative; z-index: 40;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; white-space: nowrap; }
+.logo { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; }
+.logo svg { width: 18px; height: 18px; }
+.local {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--ok); font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.local svg { width: 16px; height: 16px; }
+.mode { justify-self: center; }
+.seg {
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+}
+.seg button {
+  border: 0; background: transparent; border-radius: 9px; padding: 8px 16px; font-weight: 600; font-size: 15px;
+  color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px;
+}
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.mode button { min-width: 140px; font-size: 16px; }
+.theme button { padding: 8px 12px; font-size: 14px; }
+.theme .ico { display: none; }
+.theme svg { width: 17px; height: 17px; }
+
+/* ---------- Tarjetas y botones ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.card-h { display: flex; align-items: center; gap: 10px; padding: 14px 18px 0; flex-wrap: wrap; }
+.card-h h2 { margin: 0; font-size: 17px; }
+.card-b { padding: 14px 18px 18px; }
+.step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--ok); font-size: 14px; font-weight: 700; flex: none; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px 18px;
+  border-radius: 12px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text);
+  font-weight: 650; font-size: 16px; text-align: center; line-height: 1.25;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn.sec { background: var(--surface); color: var(--accent); }
+.btn.sec:hover { background: var(--accent-soft); }
+.btn.sm { min-height: 40px; padding: 6px 14px; font-size: 15px; border-radius: 10px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.swap { display: grid; }
+.swap > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+p.swap > span { justify-content: flex-start; display: block; }
+.swap > span.off { visibility: hidden; }
+
+/* ---------- Disposición: modo Anonimizar ---------- */
+main { padding: 16px; }
+.view { display: grid; gap: 16px; }
+.view[hidden] { display: none; }
+#v-anon { grid-template-columns: minmax(0,1fr); grid-template-areas: "inf" "met" "doc" "pan" "act"; }
+#v-rest { grid-template-columns: minmax(0,1fr); grid-template-areas: "ia" "sel" "res" "tab" "act2"; }
+.a-inf { grid-area: inf; } .a-met { grid-area: met; } .a-doc { grid-area: doc; } .a-pan { grid-area: pan; } .a-act { grid-area: act; }
+.a-sel { grid-area: sel; } .a-ia { grid-area: ia; } .a-res { grid-area: res; } .a-tab { grid-area: tab; } .a-act2 { grid-area: act2; }
+.a-act, .a-act2 { position: sticky; bottom: 0; z-index: 30; }
+
+@media (min-width: 760px) {
+  #v-anon { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "inf met" "doc doc" "pan pan" "act act"; }
+  #v-rest { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "ia sel" "res res" "tab tab" "act2 act2"; }
+}
+@media (min-width: 1180px) and (min-height: 600px) {
+  body { height: 100vh; overflow: hidden; }
+  .app { height: 100vh; display: grid; grid-template-rows: auto minmax(0,1fr); }
+  main { min-height: 0; }
+  .view { height: 100%; min-height: 0; }
+  #v-anon {
+    grid-template-columns: minmax(330px, 23%) minmax(0,1fr) minmax(360px, 27%);
+    grid-template-rows: auto minmax(0,1fr) auto;
+    grid-template-areas: "inf doc pan" "met doc pan" "met act pan";
+  }
+  #v-rest {
+    grid-template-columns: minmax(330px, 25%) minmax(0,1fr) minmax(330px, 25%);
+    grid-template-rows: auto minmax(0,1fr) auto;
+    grid-template-areas: "ia sel tab" "ia res tab" "ia act2 tab";
+  }
+  .a-met, .a-ia { min-height: 0; overflow: auto; }
+  .fill { display: flex; flex-direction: column; min-height: 0; }
+  .fill > .scroll { flex: 1; min-height: 0; overflow: auto; }
+  .a-act, .a-act2 { position: static; }
+}
+
+/* ---------- Informe cargado / vacío ---------- */
+.file { display: flex; gap: 12px; align-items: center; }
+.file-ico { width: 44px; height: 52px; border-radius: 6px; background: #2b5797; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none; }
+.file-name { font-weight: 650; overflow-wrap: anywhere; }
+.file-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.drop {
+  border: 2px dashed var(--border); border-radius: 14px; padding: 36px 20px; text-align: center; display: grid; gap: 12px; justify-items: center;
+  background: var(--surface-2);
+}
+.drop svg { width: 44px; height: 44px; color: var(--accent); }
+.drop h3 { margin: 0; font-size: 20px; }
+.paste { width: 100%; max-width: 640px; display: grid; gap: 10px; }
+textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 12px; resize: vertical; line-height: 1.5; }
+
+/* ---------- Cómo se sustituye ---------- */
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 4px 10px; padding: 12px 14px; border-radius: 12px;
+  border: 2px solid var(--border); background: var(--surface); text-align: left; width: 100%;
+}
+.opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; margin-top: 1px; }
+.opt[aria-checked="true"] .radio { border-color: var(--accent); }
+.radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); visibility: hidden; }
+.opt[aria-checked="true"] .radio::after { visibility: visible; }
+.opt-t { font-weight: 700; }
+.opt-s { grid-column: 2; font-size: 14px; color: var(--muted); }
+.opt-p { grid-column: 2; font-size: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 4px; line-height: 1.6; }
+.opt-p .tk { border-radius: 4px; padding: 0 3px; background: var(--bg-t); color: var(--fg-t); font-weight: 600; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 15px; cursor: pointer; }
+.note { font-size: 14px; color: var(--muted); margin: 10px 0 0; display: flex; gap: 8px; align-items: flex-start; }
+.note svg { width: 17px; height: 17px; margin-top: 2px; }
+
+/* Casilla propia: tamaño fijo, solo cambia el relleno */
+.cb { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 2px solid var(--muted); border-radius: 6px; background: var(--surface); display: grid; place-items: center; flex: none; cursor: pointer; }
+.cb::after { content: ""; width: 6px; height: 11px; border: solid var(--accent-text); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); visibility: hidden; }
+.cb:checked { background: var(--accent); border-color: var(--accent); }
+.cb:checked::after { visibility: visible; }
+
+/* ---------- Documento ---------- */
+.doc-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 18px 0; }
+.doc-tools .stat { font-size: 14px; color: var(--muted); min-width: 21ch; font-variant-numeric: tabular-nums; }
+.doc-tools .seg button { padding: 6px 12px; font-size: 14px; min-height: 36px; }
+.hint { font-size: 14px; color: var(--muted); padding: 8px 18px 0; margin: 0; display: flex; gap: 8px; align-items: flex-start; }
+.hint svg { width: 17px; height: 17px; margin-top: 2px; }
+.doc-wrap { padding: 14px 18px 18px; }
+.paper { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; line-height: 2; font-size: 16px; }
+.paper h1 { font-size: 22px; margin: 0 0 8px; line-height: 1.4; }
+.paper h2 { font-size: 17px; margin: 18px 0 2px; line-height: 1.4; }
+.paper p { margin: 0 0 6px; }
+mark.m, span.r {
+  background: var(--bg-t); color: var(--fg-t); border-radius: 5px; padding: 2px 5px; font-weight: 600; cursor: pointer;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+span.r { cursor: default; }
+.tag { white-space: nowrap; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; border-radius: 3px; padding: 0 4px; margin-right: 4px; vertical-align: 1px; background: var(--fg-t); color: var(--surface); }
+span.offm { text-decoration: underline dotted var(--muted); text-underline-offset: 4px; cursor: pointer; }
+.t-persona { --bg-t: var(--c-persona-bg); --fg-t: var(--c-persona-fg); }
+.t-direccion { --bg-t: var(--c-direccion-bg); --fg-t: var(--c-direccion-fg); }
+.t-localidad { --bg-t: var(--c-localidad-bg); --fg-t: var(--c-localidad-fg); }
+.t-dni { --bg-t: var(--c-dni-bg); --fg-t: var(--c-dni-fg); }
+.t-telefono { --bg-t: var(--c-telefono-bg); --fg-t: var(--c-telefono-fg); }
+.t-correo { --bg-t: var(--c-correo-bg); --fg-t: var(--c-correo-fg); }
+.t-fnac { --bg-t: var(--c-fnac-bg); --fg-t: var(--c-fnac-fg); }
+.t-expediente { --bg-t: var(--c-expediente-bg); --fg-t: var(--c-expediente-fg); }
+.t-centro { --bg-t: var(--c-centro-bg); --fg-t: var(--c-centro-fg); }
+.t-otro { --bg-t: var(--c-otro-bg); --fg-t: var(--c-otro-fg); }
+
+.pop {
+  position: absolute; z-index: 20; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 8px; min-width: 240px; max-width: min(320px, calc(100vw - 48px)); line-height: 1.4;
+}
+.pop-h { font-size: 14px; padding: 6px 8px 8px; border-bottom: 1px solid var(--border); margin-bottom: 6px; overflow-wrap: anywhere; }
+.pop button.item { display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; background: none; border: 0; padding: 10px 8px; border-radius: 8px; font-size: 15px; min-height: 44px; }
+.pop button.item:hover { background: var(--surface-2); }
+.tap-btn { position: absolute; z-index: 20; }
+
+/* ---------- Panel de datos ---------- */
+.sec { border-top: 1px solid var(--border); }
+.sec:first-child { border-top: 0; }
+.sec-h {
+  width: 100%; display: grid; grid-template-columns: 20px minmax(0,1fr) auto; align-items: center; gap: 10px;
+  background: none; border: 0; padding: 12px 18px; text-align: left; font-weight: 650; font-size: 16px; min-height: 52px;
+}
+.sec-h:hover { background: var(--surface-2); }
+.chev { transition: transform .15s; }
+.sec-h[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.count { min-width: 30px; text-align: center; font-size: 14px; border-radius: 999px; padding: 1px 8px; background: var(--bg-t, var(--surface-2)); color: var(--fg-t, var(--text)); font-variant-numeric: tabular-nums; }
+.sec-b { padding: 0 12px 10px; }
+.sec-b[hidden] { display: none; }
+.row { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 2px 12px; align-items: start; padding: 9px 8px; border-radius: 10px; cursor: pointer; }
+.row:hover { background: var(--surface-2); }
+.row .val { font-weight: 600; overflow-wrap: anywhere; }
+.row .meta { grid-column: 2 / 4; font-size: 13px; color: var(--muted); }
+.row .to { grid-column: 2 / 4; display: flex; gap: 6px; align-items: center; min-width: 0; font-size: 14px; }
+.row .to .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--bg-t); color: var(--fg-t); border-radius: 5px; padding: 0 6px; font-weight: 600; }
+.row .to .arrow { color: var(--muted); flex: none; }
+.row.off .val { color: var(--muted); }
+.row.off .sub { background: transparent; color: var(--muted); font-weight: 400; }
+.row .x { background: none; border: 0; border-radius: 8px; width: 36px; height: 36px; margin: -6px -4px 0 0; color: var(--muted); display: grid; place-items: center; }
+.row .x:hover { background: var(--border); }
+.always-form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; padding: 6px 8px 4px; }
+.always-form input, .always-form select { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 8px 10px; min-height: 44px; min-width: 0; }
+.always-form .full { grid-column: 1 / -1; }
+.empty-panel { padding: 24px 18px; color: var(--muted); }
+
+/* ---------- Acciones ---------- */
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.a-act .card-b, .a-act2 .card-b { padding-top: 12px; }
+@media (max-width: 1179px), (max-height: 599px) {
+  .a-act, .a-act2 { box-shadow: 0 -4px 18px rgba(0,0,0,.14); }
+}
+
+/* ---------- Restaurar ---------- */
+.picker { position: relative; }
+.picker-btn {
+  width: 100%; display: grid; grid-template-columns: 40px minmax(0,1fr) 24px; gap: 10px; align-items: center; text-align: left;
+  border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 10px 12px; min-height: 64px;
+}
+.picker-btn:hover { border-color: var(--accent); }
+.picker-btn .file-ico { width: 36px; height: 42px; font-size: 14px; }
+.picker-btn .nm { font-weight: 650; display: block; overflow-wrap: anywhere; line-height: 1.3; }
+.picker-btn .mt { font-size: 13px; color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker-btn .caret { font-size: 18px; color: var(--muted); }
+.picker-pop { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 25; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 8px; }
+.search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 0 10px; background: var(--surface-2); }
+.search input { border: 0; background: transparent; flex: 1; min-width: 0; min-height: 44px; outline: none; }
+.plist { list-style: none; margin: 6px 0 0; padding: 0; max-height: 320px; overflow: auto; }
+.plist button { width: 100%; display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 2px 8px; text-align: left; border: 0; background: none; padding: 9px 8px; border-radius: 8px; }
+.plist button:hover { background: var(--surface-2); }
+.plist .ck { color: var(--accent); visibility: hidden; }
+.plist [aria-selected="true"] .ck { visibility: visible; }
+.plist [aria-selected="true"] { background: var(--accent-soft); }
+.plist .nm { font-weight: 600; overflow-wrap: anywhere; }
+.plist .mt { grid-column: 2; font-size: 13px; color: var(--muted); }
+.plist .none { padding: 12px 8px; color: var(--muted); font-size: 15px; }
+.ia-box { display: grid; gap: 10px; }
+.ia-box textarea { min-height: 220px; font-size: 14px; }
+@media (min-width: 1180px) and (min-height: 600px) {
+  .a-ia .card-b { display: flex; flex-direction: column; height: calc(100% - 40px); }
+  .a-ia .ia-box { flex: 1; min-height: 0; grid-template-rows: auto minmax(0,1fr) auto; }
+  .a-ia textarea { min-height: 120px; height: 100%; resize: none; }
+  .a-sel .plist { max-height: 220px; }
+  .a-sel { max-height: 44vh; }
+}
+.drop-mini { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; border: 2px dashed var(--border); border-radius: 12px; padding: 8px 12px; background: var(--surface-2); font-size: 15px; }
+.drop-mini svg { color: var(--accent); }
+.res-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.warn-count {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; padding: 4px 12px; min-height: 34px; min-width: 128px;
+  border: 1px solid var(--warn-border); background: var(--warn-soft); color: var(--warn); font-weight: 650; font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.warn-count.ok { border-color: transparent; background: var(--accent-soft); color: var(--ok); cursor: default; }
+.warn-count svg { width: 16px; height: 16px; }
+.spot { background: var(--warn-soft); color: var(--warn); outline: 2px dashed var(--warn-border); outline-offset: 1px; border-radius: 4px; padding: 0 4px; font-weight: 650; }
+.spot sup { font-size: 11px; margin-left: 2px; }
+.aviso {
+  display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 10px; margin: 6px 0 12px; padding: 10px 12px; line-height: 1.45;
+  border: 1px solid var(--warn-border); border-left-width: 5px; background: var(--warn-soft); border-radius: 10px; font-size: 15px; min-height: 92px;
+}
+.aviso .n { width: 24px; height: 24px; border-radius: 50%; background: var(--warn); color: var(--surface); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.aviso p { margin: 0 0 4px; }
+.aviso .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.aviso .btns .btn { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 9px; }
+.aviso.done { border-color: var(--border); background: var(--surface-2); }
+.aviso.done .n { background: var(--ok); }
+.aviso.flash { animation: flash 1.2s; }
+@keyframes flash { 0%,60% { box-shadow: 0 0 0 4px var(--warn-border); } 100% { box-shadow: none; } }
+.tabrow { display: grid; grid-template-columns: minmax(0,auto) 16px minmax(0,1fr); gap: 8px; align-items: baseline; padding: 6px 8px; font-size: 14px; }
+.tabrow .lab { font-weight: 600; background: var(--bg-t); color: var(--fg-t); border-radius: 5px; padding: 0 6px; white-space: nowrap; }
+.tabrow .real { overflow-wrap: anywhere; }
+.placeholder { padding: 28px 18px; color: var(--muted); text-align: center; }
+
+/* Sin columnas con desplazamiento propio: visor y resultado de alto fijo, para que nada de debajo se mueva */
+@media (max-width: 1179px), (max-height: 599px) {
+  #doc-scroll, #res-scroll { height: 55vh; overflow: auto; overscroll-behavior: contain; }
+}
+
+/* ---------- Detección del original ---------- */
+.demo { margin: 0 0 0 auto; padding: 4px 8px; border: 2px dashed var(--muted); border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.demo-l { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.demo .seg button { padding: 4px 10px; font-size: 13px; min-height: 32px; }
+.det-lead { margin: 0 0 8px; font-weight: 600; }
+.det-lead.warnline { color: var(--warn); display: flex; gap: 8px; align-items: flex-start; }
+.det-lead.warnline svg { margin-top: 2px; }
+.cands { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 10px; }
+.cand { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
+.cand .file-ico { width: 36px; height: 42px; font-size: 14px; }
+.cand-b { flex: 1; min-width: 170px; }
+.cand .nm { font-weight: 650; overflow-wrap: anywhere; line-height: 1.3; }
+.cand .mt { font-size: 13px; color: var(--muted); }
+.why { font-size: 14px; margin-top: 4px; }
+.conf { display: inline-block; border-radius: 999px; padding: 0 9px; font-weight: 700; font-size: 13px; margin-right: 4px; }
+.c-hi { background: var(--accent-soft); color: var(--ok); }
+.c-mid { background: var(--warn-soft); color: var(--warn); }
+.c-lo { background: var(--surface-2); color: var(--muted); }
+.det-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.ipick { margin-top: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: var(--surface); }
+.pct { grid-column: 3; grid-row: 1 / 3; align-self: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.plist.wp button { grid-template-columns: 22px minmax(0,1fr) auto; }
+
+/* ---------- Historial ---------- */
+#v-hist { grid-template-columns: minmax(0,1fr); grid-template-areas: "hl" "hd"; }
+.a-hl { grid-area: hl; } .a-hd { grid-area: hd; }
+@media (min-width: 1180px) and (min-height: 600px) {
+  #v-hist { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "hl hd"; }
+}
+.hl-top { display: grid; gap: 10px; }
+.hl-set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; }
+.hl-set select { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 6px 10px; min-height: 40px; font-weight: 600; }
+.hrow { padding: 12px 10px; border-radius: 12px; border: 2px solid transparent; }
+.hrow + .hrow { margin-top: 4px; }
+.hrow.open { border-color: var(--accent); background: var(--accent-soft); }
+.hrow-main { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 12px; }
+.hrow .file-ico { width: 36px; height: 42px; font-size: 13px; }
+.hrow .nm { font-weight: 650; overflow-wrap: anywhere; }
+.hrow .mt { font-size: 14px; color: var(--muted); }
+.chip { display: inline-block; margin-top: 4px; border-radius: 999px; padding: 1px 10px; font-size: 13px; font-weight: 650; }
+.chip.pend { background: var(--warn-soft); color: var(--warn); }
+.chip.done { background: var(--accent-soft); color: var(--ok); }
+.hit { font-size: 13px; margin-top: 4px; color: var(--text); }
+.hit mark { background: var(--warn-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+.hrow-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 48px; }
+.btn.danger { color: #b3261e; border-color: #d9a5a0; }
+:root[data-theme="dark"] .btn.danger { color: #ffaba3; border-color: #7a3b36; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.danger { color: #ffaba3; border-color: #7a3b36; } }
+.btn.danger.solid { background: #b3261e; color: #fff; border-color: #b3261e; }
+.confirm { margin: 10px 0 0 48px; padding: 10px 12px; border: 1px solid #d9a5a0; border-left-width: 5px; border-radius: 10px; font-size: 15px; }
+.confirm .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.none-row { padding: 6px 10px 10px; color: var(--muted); font-size: 15px; }
+.det-h { display: flex; gap: 12px; align-items: flex-start; }
+.aviso.info { border-color: var(--accent); background: var(--accent-soft); min-height: 0; margin: 12px 0 0; }
+.aviso.info .n { background: var(--accent); color: var(--accent-text); }
+
+/* ---------- Cabecera en anchos medios y móvil ---------- */
+.mode button svg { width: 18px; height: 18px; }
+@media (max-width: 1100px) {
+  .local { padding: 0; width: 36px; height: 36px; justify-content: center; }
+  .local .lt { display: none; }
+  .local svg { width: 18px; height: 18px; }
+  .mode button { min-width: 0; }
+}
+@media (max-width: 860px) {
+  .brand .name { display: none; }
+  .theme .txt { display: none; }
+  .theme .ico { display: inline-flex; }
+  .theme button { padding: 8px 7px; }
+}
+@media (max-width: 700px) {
+  .top { padding: 8px 16px; gap: 6px; grid-template-columns: auto 1fr auto; }
+  .brand { display: none; }
+  .mode button { flex-direction: column; gap: 1px; padding: 4px 4px; font-size: 11px; min-height: 46px; line-height: 1.1; }
+  .mode .num { display: none; }
+  .theme button { padding: 8px 5px; }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  main { padding: 12px 16px; }
+  .demo { margin: 0; }
+  .hrow-acts, .confirm { margin-left: 0; }
+  .hrow-acts { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; }
+  .hrow-acts .btn { padding: 6px 10px; }
+  .hrow { padding: 12px 6px; }
+  .card-h { padding: 12px 14px 0; }
+  .card-b { padding: 12px 14px 14px; }
+  .doc-tools, .hint { padding-left: 14px; padding-right: 14px; }
+  .doc-wrap { padding: 12px 10px 14px; }
+  .paper { padding: 18px 14px; font-size: 15.5px; }
+  .sec-h { padding: 12px 14px; }
+  .sec-b { padding: 0 6px 8px; }
+  .a-act .card-b, .a-act2 .card-b { padding: 10px 12px; }
+  .a-act .card-h, .a-act2 .card-h { display: none; }
+  .acts .btn { min-height: 52px; font-size: 15px; padding: 8px 10px; }
+  .a-act .note, .a-act2 .note { font-size: 12.5px; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></span><span class="name">Anonimizador</span></div>
+    <span class="local" title="Todo se queda en este PC: nada se envía a internet"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="lt">Todo se queda en este PC</span></span>
+    <div class="seg mode" role="tablist" aria-label="Qué quieres hacer">
+      <button role="tab" id="tab-anon" aria-selected="true" aria-controls="v-anon" data-mode="anon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="5" rx="1"/><path d="M3 16h7M14 16h7"/></svg><span><span class="num">1. </span>Anonimizar</span></button>
+      <button role="tab" id="tab-rest" aria-selected="false" aria-controls="v-rest" data-mode="rest"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span><span class="num">2. </span>Restaurar</span></button>
+      <button role="tab" id="tab-hist" aria-selected="false" aria-controls="v-hist" data-mode="hist"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="num">3. </span>Historial</span></button>
+    </div>
+    <div class="seg theme" role="group" aria-label="Tema">
+      <button data-t="auto" aria-pressed="true" title="Tema automático"><span class="txt">Auto</span><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span class="vh">Auto</span></span></button>
+      <button data-t="light" aria-pressed="false" title="Tema claro"><span class="txt">Claro</span><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="vh">Claro</span></span></button>
+      <button data-t="dark" aria-pressed="false" title="Tema oscuro"><span class="txt">Oscuro</span><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="vh">Oscuro</span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 1. ANONIMIZAR ================= -->
+    <section class="view" id="v-anon" role="tabpanel" aria-labelledby="tab-anon">
+      <div class="card a-inf">
+        <div class="card-h"><span class="step">1</span><h2>El informe</h2></div>
+        <div class="card-b" id="inf-body"></div>
+      </div>
+
+      <div class="card a-met">
+        <div class="card-h"><span class="step">2</span><h2>Cómo se sustituye</h2></div>
+        <div class="card-b">
+          <div class="opts" role="radiogroup" aria-label="Cómo se sustituye">
+            <button class="opt" role="radio" aria-checked="true" data-mode="etq">
+              <span class="radio"></span>
+              <span class="opt-t">Etiquetas numeradas</span>
+              <span class="opt-s">La más segura al restaurar.</span>
+              <span class="opt-p"><span class="tk t-persona">[PERSONA_1]</span> vive en <span class="tk t-direccion">[DIRECCIÓN_1]</span> (<span class="tk t-localidad">[LOCALIDAD_1]</span>) con su hijo <span class="tk t-persona">[PERSONA_3]</span>, de 10 años.</span>
+            </button>
+            <button class="opt" role="radio" aria-checked="false" data-mode="pseudo">
+              <span class="radio"></span>
+              <span class="opt-t">Nombres inventados</span>
+              <span class="opt-s">Se lee natural y la IA corrige mejor. Nombres y calles inventados, del mismo sexo.</span>
+              <span class="opt-p"><span class="tk t-persona">Carmen Ortega</span> vive en <span class="tk t-direccion">C/ Las Acacias, 7</span> (<span class="tk t-localidad">Villamar de Arriba</span>) con su hijo <span class="tk t-persona">Hugo</span>, de 10 años.</span>
+            </button>
+          </div>
+          <label class="check"><input type="checkbox" class="cb" id="remember"> <span>Recordar esta forma para los próximos informes</span></label>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>¿Y tacharlo sin más (████)? No se ofrece: luego no se podría devolver cada dato a su sitio.</span></p>
+        </div>
+      </div>
+
+      <div class="card a-doc fill">
+        <div class="card-h"><span class="step">3</span><h2>Revisa lo que se tapa</h2></div>
+        <div class="doc-tools" id="doc-tools">
+          <div class="seg" role="group" aria-label="Qué ver">
+            <button data-view="orig" aria-pressed="false">Original</button>
+            <button data-view="sub" aria-pressed="true">Cómo quedará</button>
+          </div>
+          <span class="stat" id="stat"></span>
+        </div>
+        <p class="hint" id="doc-hint"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Pulsa una marca para quitarla. Si ves algo sin tapar, selecciónalo y pulsa <b>Tapar esto también</b>.</span></p>
+        <div class="doc-wrap scroll" id="doc-scroll"><div class="paper" id="doc"></div></div>
+      </div>
+
+      <div class="card a-pan fill">
+        <div class="card-h" style="padding-bottom:10px"><h2>Datos detectados</h2><span class="muted small" id="pan-sum"></span></div>
+        <div class="scroll" id="panel" style="border-top:1px solid var(--border)"></div>
+      </div>
+
+      <div class="card a-act">
+        <div class="card-h"><span class="step">4</span><h2>Llévalo a la IA</h2></div>
+        <div class="card-b">
+          <div class="acts">
+            <button class="btn" id="copy-anon"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copiar texto anonimizado</span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Copiado</span></span></button>
+            <button class="btn" id="dl-anon"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Word anonimizado</span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Descargado</span></span></button>
+          </div>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>La tabla de equivalencias se guarda solo en este PC, junto a este informe.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. RESTAURAR ================= -->
+    <section class="view" id="v-rest" role="tabpanel" aria-labelledby="tab-rest" hidden>
+      <div class="card a-ia">
+        <div class="card-h"><span class="step">1</span><h2>Lo que te ha devuelto la IA</h2></div>
+        <div class="card-b">
+          <div class="ia-box">
+            <label for="ia" class="small muted">Pega aquí su respuesta. El programa busca solo de qué informe viene.</label>
+            <textarea id="ia" spellcheck="false"></textarea>
+            <div class="drop-mini"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span style="flex:1;min-width:120px">o arrastra aquí el Word de la IA</span><button class="btn sec sm">Elegir Word</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card a-sel fill">
+        <div class="card-h"><span class="step">2</span><h2>¿De qué informe viene?</h2>
+        <div class="demo" role="group" aria-label="Solo maqueta: ver casos">
+          <span class="demo-l">Solo maqueta</span>
+          <div class="seg">
+            <button data-case="seguro" aria-pressed="true">Seguro</button>
+            <button data-case="dudoso" aria-pressed="false">Dudoso</button>
+            <button data-case="ninguno" aria-pressed="false">Sin coincidencia</button>
+          </div>
+        </div></div>
+        <div class="scroll"><div class="card-b" id="det"></div></div>
+      </div>
+
+      <div class="card a-res fill">
+        <div class="card-h res-h">
+          <span class="step">3</span><h2>Texto restaurado</h2>
+          <button class="warn-count" id="warn-count"></button>
+          <span class="muted small" id="res-stat"></span>
+        </div>
+        <div class="doc-wrap scroll" id="res-scroll"><div class="paper" id="res"></div></div>
+      </div>
+
+      <div class="card a-tab fill">
+        <div class="card-h" style="padding-bottom:4px"><h2>Tabla de este informe</h2></div>
+        <p class="hint" style="padding-top:2px;padding-bottom:10px" id="tab-note"></p>
+        <div class="scroll" id="tabla" style="border-top:1px solid var(--border)"></div>
+      </div>
+
+      <div class="card a-act2">
+        <div class="card-h"><span class="step">4</span><h2>Llévate el texto final</h2></div>
+        <div class="card-b">
+          <div class="acts">
+            <button class="btn" id="copy-rest"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copiar texto restaurado</span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Copiado</span></span></button>
+            <button class="btn" id="dl-rest"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Word restaurado</span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Descargado</span></span></button>
+          </div>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Si restauras un Word, conserva su formato. Si pegas texto, el Word se crea con títulos y negritas a partir del texto.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. HISTORIAL ================= -->
+    <section class="view" id="v-hist" role="tabpanel" aria-labelledby="tab-hist" hidden>
+      <div class="card a-hl fill">
+        <div class="card-h"><h2>Informes anonimizados</h2><span class="muted small" id="h-sum"></span></div>
+        <div class="card-b hl-top">
+          <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="h-q" type="search" placeholder="Buscar por nombre o por lo que pone (p. ej. Laura)" aria-label="Buscar en el historial"></label>
+          <div class="hl-set"><label for="h-auto">Borrar del historial automáticamente pasados</label>
+            <select id="h-auto"><option>7 días</option><option selected>30 días</option><option>90 días</option><option>1 año</option><option>Nunca</option></select></div>
+          <p class="note" style="margin:0"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>El historial y las tablas solo se guardan en este PC.</span></p>
+        </div>
+        <div class="scroll" id="h-list" style="border-top:1px solid var(--border)"></div>
+      </div>
+      <div class="card a-hd fill" id="h-det"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ======================= Datos de ejemplo (todo inventado) ======================= */
+const TYPES = {
+  persona:    { tag: 'Persona',        plural: 'Personas',                  label: 'PERSONA' },
+  direccion:  { tag: 'Dirección',      plural: 'Direcciones',               label: 'DIRECCIÓN' },
+  localidad:  { tag: 'Localidad',      plural: 'Localidades',               label: 'LOCALIDAD' },
+  dni:        { tag: 'DNI/NIE',        plural: 'DNI y NIE',                 label: 'DNI' },
+  telefono:   { tag: 'Teléfono',       plural: 'Teléfonos',                 label: 'TELÉFONO' },
+  correo:     { tag: 'Correo',         plural: 'Correos',                   label: 'CORREO' },
+  fnac:       { tag: 'F. nacimiento',  plural: 'Fechas de nacimiento',      label: 'FECHA_NAC' },
+  expediente: { tag: 'Nº expediente',  plural: 'Números de expediente',     label: 'EXPEDIENTE' },
+  centro:     { tag: 'Centro',         plural: 'Centros y organizaciones',  label: 'CENTRO' },
+  otro:       { tag: 'Otro',           plural: 'Tapado a mano',             label: 'OTRO' },
+};
+
+const DOC = [
+  ['h1', 'Informe de visita a domicilio'],
+  ['p', 'Nº de expediente: SS-2026/0418. Fecha de la visita: 10 de noviembre de 2026. Profesional: trabajadora social del CEAS Fuentecilla.'],
+  ['h2', 'Unidad familiar'],
+  ['p', 'Titular: Laura Pérez Gómez, nacida el 14/03/1982, con DNI 99999910G. Teléfono 794 218 375; correo laura.pg82@example.com. Domicilio: C/ Los Almendros, 14, 2.º B, Fuentecilla del Prado.'],
+  ['p', 'Convive con su pareja, Youssef El Amrani (NIE Z9999901N, teléfono 787 902 114), y con los dos hijos de Laura: Daniel Ruiz Pérez, nacido el 02/09/2016, y Sara Ruiz Pérez, nacida el 21/05/2019. Los dos están escolarizados en el Colegio Los Tilos.'],
+  ['h2', 'Desarrollo de la visita'],
+  ['p', 'La visita se hace a petición del Colegio Los Tilos, que comunica faltas de asistencia de Daniel durante octubre. Nos recibe Laura, que se muestra colaboradora. La familia lleva tres años en Fuentecilla. La vivienda es un piso de alquiler de dos habitaciones, con humedades en el dormitorio de los menores.'],
+  ['h2', 'Situación económica'],
+  ['p', 'Ingresos: subsidio por desempleo de Laura (480 €/mes) y trabajos temporales de Youssef en el campo. El alquiler es de 390 €/mes y refiere deudas con la compañía de la luz. En septiembre pidió una ayuda de emergencia en el CEAS Fuentecilla.'],
+  ['h2', 'Salud'],
+  ['p', 'Laura está en tratamiento por ansiedad en el Centro de Salud Fuentecilla. Sara tiene asma y usa inhalador. La abuela materna, Marta Gómez Herrero, se queda con los niños por las tardes.'],
+  ['h2', 'Valoración y propuesta'],
+  ['p', 'Situación de vulnerabilidad económica sin indicadores de desprotección grave. Se propone tramitar ayuda para suministros y hacer seguimiento con el colegio sobre la asistencia de Daniel. Próxima visita en diciembre.'],
+];
+
+// vals: formas en que aparece (la primera es la principal); pseudo: su seudónimo, en el mismo orden.
+let ENTS = [
+  { id: 'p1', type: 'persona', vals: ['Laura Pérez Gómez', 'Laura'], pseudo: ['Carmen Ortega Ruiz', 'Carmen'], pseudoB: ['Elena Marín Soto', 'Elena'] },
+  { id: 'p2', type: 'persona', vals: ['Youssef El Amrani', 'Youssef'], pseudo: ['Karim Benali', 'Karim'], pseudoB: ['Samir Haddad', 'Samir'] },
+  { id: 'p3', type: 'persona', vals: ['Daniel Ruiz Pérez', 'Daniel'], pseudo: ['Hugo Navarro Ortega', 'Hugo'], pseudoB: ['Marcos Gil Marín', 'Marcos'] },
+  { id: 'p4', type: 'persona', vals: ['Sara Ruiz Pérez', 'Sara'], pseudo: ['Lucía Navarro Ortega', 'Lucía'], pseudoB: ['Irene Gil Marín', 'Irene'] },
+  { id: 'p5', type: 'persona', vals: ['Marta Gómez Herrero'], pseudo: ['Rosa Martín Calvo'], pseudoB: ['Pilar Vidal Rey'] },
+  { id: 'd1', type: 'direccion', vals: ['C/ Los Almendros, 14, 2.º B'], pseudo: ['C/ Las Acacias, 7, 1.º A'], pseudoB: ['C/ Los Olmos, 22, 3.º C'] },
+  { id: 'l1', type: 'localidad', vals: ['Fuentecilla del Prado'], pseudo: ['Villamar de Arriba'] },
+  { id: 'n1', type: 'dni', vals: ['99999910G'], pseudo: ['99999918N'] },
+  { id: 'n2', type: 'dni', vals: ['Z9999901N'], pseudo: ['Z9999907H'] },
+  { id: 't1', type: 'telefono', vals: ['794 218 375'], pseudo: ['761 520 948'] },
+  { id: 't2', type: 'telefono', vals: ['787 902 114'], pseudo: ['772 487 301'] },
+  { id: 'e1', type: 'correo', vals: ['laura.pg82@example.com'], pseudo: ['carmen.or76@example.com'] },
+  { id: 'f1', type: 'fnac', vals: ['14/03/1982'], pseudo: ['03/04/1982'] },
+  { id: 'f2', type: 'fnac', vals: ['02/09/2016'], pseudo: ['17/08/2016'] },
+  { id: 'f3', type: 'fnac', vals: ['21/05/2019'], pseudo: ['08/06/2019'] },
+  { id: 'x1', type: 'expediente', vals: ['SS-2026/0418'], pseudo: ['SS-2026/9073'] },
+  { id: 'c1', type: 'centro', vals: ['CEAS Fuentecilla'], pseudo: ['CEAS Villamar'] },
+  { id: 'c2', type: 'centro', vals: ['Colegio Los Tilos'], pseudo: ['Colegio Las Encinas'] },
+  { id: 'c3', type: 'centro', vals: ['Centro de Salud Fuentecilla'], pseudo: ['Centro de Salud Villamar'] },
+  // «Siempre tapar»: palabras propias de la usuaria, valen para todos sus informes
+  { id: 's1', type: 'localidad', vals: ['Fuentecilla'], pseudo: ['Villamar'], siempre: true },
+  { id: 's2', type: 'centro', vals: ['Mancomunidad Ribera Norte'], pseudo: ['Mancomunidad Vega Sur'], siempre: true },
+];
+
+// Historial (todo inventado). ord: más alto = más reciente. tabla: [lo que ve la IA, dato real, tipo]
+let HIST = [
+  { name: 'Informe visita 10-11.docx', ext: 'W', g: 'semana', when: '10/11, 13:05', how: 'Etiquetas', n: 19, done: 'Restaurado el 11/11', ord: 4, tabla: null },
+  { name: 'Valoración dependencia.docx', ext: 'W', g: 'hoy', when: 'Hoy, 09:15', how: 'Nombres inventados', n: 14, done: null, ord: 7,
+    tabla: [['Ramón Iglesias Vela', 'Antonio Lozano Prieto', 'persona'], ['Carmen Vela Ruiz', 'Rosario Prieto Sanz', 'persona'], ['Villamar de Arriba', 'Fuentecilla del Prado', 'localidad'], ['762 774 019', '755 301 842', 'telefono']] },
+  { name: 'Seguimiento caso escolar.docx', ext: 'W', g: 'hoy', when: 'Hoy, 12:30', how: 'Etiquetas', n: 11, done: null, ord: 8,
+    tabla: [['[PERSONA_1]', 'Laura Pérez Gómez', 'persona'], ['[PERSONA_2]', 'Daniel Ruiz Pérez', 'persona'], ['[PERSONA_3]', 'Begoña Arranz Gil', 'persona'], ['[CENTRO_1]', 'Colegio Los Tilos', 'centro']] },
+  { name: 'Informe visita 06-11.docx', ext: 'W', g: 'semana', when: '13/11, 11:20', how: 'Nombres inventados', n: 16, done: 'Restaurado el 13/11', ord: 6,
+    tabla: [['Felipe Ramos Lara', 'Manuel Serrano Gil', 'persona'], ['Ana Lara Ramos', 'Iratxe Gil Ormaetxea', 'persona'], ['C/ Mayor, 3', 'Avda. de la Vega, 41, 1.º D', 'direccion']] },
+  { name: 'Notas reunión coordinación.txt', ext: 'T', g: 'semana', when: '12/11, 17:40', how: 'Etiquetas', n: 8, done: 'Restaurado el 12/11', ord: 5,
+    tabla: [['[PERSONA_1]', 'Pilar Domínguez Rey', 'persona'], ['[CENTRO_1]', 'Mancomunidad Ribera Norte', 'centro']] },
+  { name: 'Informe visita 28-10.docx', ext: 'W', g: 'antes', when: '29/10, 10:05', how: 'Etiquetas', n: 17, done: 'Restaurado el 30/10', ord: 3,
+    tabla: [['[PERSONA_1]', 'Jonathan Vargas Heredia', 'persona'], ['[PERSONA_2]', 'Rosa Heredia Moreno', 'persona'], ['[TELÉFONO_1]', '783 908 251', 'telefono']] },
+  { name: 'Propuesta ayuda emergencia.md', ext: 'M', g: 'antes', when: '22/10, 13:50', how: 'Nombres inventados', n: 9, done: null, ord: 2,
+    tabla: [['Carmen Ortega Ruiz', 'Laura Pérez Gómez', 'persona'], ['Villamar de Arriba', 'Fuentecilla del Prado', 'localidad'], ['CEAS Villamar', 'CEAS Fuentecilla', 'centro']] },
+  { name: 'Informe visita 15-10.docx', ext: 'W', g: 'antes', when: '16/10, 09:30', how: 'Nombres inventados', n: 15, done: 'Restaurado el 17/10', ord: 1,
+    tabla: [['Tomás Rubio Peña', 'Eusebio Calvo Nieto', 'persona'], ['Julia Peña Rubio', 'Herminia Nieto Gallego', 'persona']] },
+];
+HIST.forEach((f, i) => (f.i = i));
+// Parecido de cada informe del historial con la respuesta pegada, según el caso de demostración
+const SIM = { seguro: [87, 9, 41, 6, 5, 8, 22, 4], dudoso: [64, 7, 59, 6, 5, 8, 31, 4], ninguno: [12, 9, 14, 7, 6, 11, 8, 5] };
+const REASON = {
+  seguro: { 0: 'coincide el 87 % del texto y 14 de sus 15 etiquetas' },
+  dudoso: { 0: 'coincide el 64 % del texto y las 3 etiquetas', 2: 'coincide el 59 % del texto y las 3 etiquetas' },
+};
+const IA_DUDOSO = `La visita se realiza a petición de [CENTRO_2] por las faltas de asistencia de [PERSONA_3] en octubre. [PERSONA_1] se muestra colaboradora y acepta el seguimiento escolar.
+
+Se propone mantener la coordinación con [CENTRO_2] y revisar la asistencia de [PERSONA_3] en diciembre.`;
+const IA_NINGUNO = `Aquí tienes el texto revisado:
+
+La usuaria acude a la cita acompañada de su hermano. Se valoran las necesidades de vivienda y se le informa de las ayudas de alquiler disponibles. Queda pendiente aportar el certificado de empadronamiento.`;
+
+const IA_EJEMPLO = `# Informe de visita domiciliaria
+
+Expediente: [EXPEDIENTE_1]. Visita realizada el 10 de noviembre de 2026 por la trabajadora social de [CENTRO_1].
+
+## Unidad familiar
+
+La titular, [PERSONA_1] (nacida el [FECHA_NAC_1], DNI [DNI_1]), vive en [DIRECCIÓN_1], [LOCALIDAD_1]. Teléfono de contacto: [TELÉFONO_1]; correo: [CORREO_1].
+
+Convive con su pareja, [PERSONA_2], y con sus dos hijos: [PERSONA_3], de 10 años, y [PERSONA_4], de 7 años, ambos escolarizados en [CENTRO_2].
+
+## Desarrollo de la visita
+
+La visita se realiza a petición de [CENTRO_2] por las faltas de asistencia de [PERSONA_3] en octubre. Se acuerda coordinar el seguimiento con [PERSONA_6], tutora del menor. [PERSONA_1] se muestra colaboradora. La vivienda, en alquiler, presenta humedades en el dormitorio de los menores.
+
+## Situación económica
+
+Los ingresos proceden del subsidio por desempleo de [PERSONA_1] (480 €/mes) y de trabajos agrícolas temporales de [PERSONA_2]. El alquiler asciende a 390 €/mes y hay deudas de suministro eléctrico. En septiembre solicitó una ayuda de emergencia en [CENTRO_1].
+
+## Salud
+
+[PERSONA_1] recibe tratamiento por ansiedad en [CENTRO_3]. [PERSONA_4] padece asma. La abuela materna, Persona 5, colabora en el cuidado de los menores por las tardes.
+
+## Valoración y propuesta
+
+Se aprecia una situación de vulnerabilidad económica sin indicadores de desprotección grave. Se propone tramitar una ayuda para suministros y mantener el seguimiento escolar. Próxima visita: diciembre de 2026.`;
+
+/* ======================= Utilidades ======================= */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const CHEV = '<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+const isTouch = matchMedia('(pointer: coarse)').matches;
+function flashLabel(btn) {
+  const [a, b] = btn.querySelectorAll('.swap > span');
+  a.classList.add('off'); b.classList.remove('off');
+  setTimeout(() => { a.classList.remove('off'); b.classList.add('off'); }, 1800);
+}
+async function copiar(txt) { try { await navigator.clipboard.writeText(txt); } catch (e) { /* maqueta */ } }
+
+/* ======================= Tema ======================= */
+const root = document.documentElement;
+function pintarTema() {
+  const t = root.getAttribute('data-theme') || 'auto';
+  document.querySelectorAll('.theme button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+}
+document.querySelectorAll('.theme button').forEach((b) => b.addEventListener('click', () => {
+  const t = b.dataset.t;
+  if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+  try { localStorage.setItem('anon-tema', t); } catch (e) { /* sin almacenamiento */ }
+  pintarTema();
+}));
+pintarTema();
+
+/* ======================= Modo ======================= */
+function setMode(m) {
+  document.querySelectorAll('.mode button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+  $('#v-anon').hidden = m !== 'anon';
+  $('#v-rest').hidden = m !== 'rest';
+  $('#v-hist').hidden = m !== 'hist';
+  closePops();
+  const h = { anon: '', rest: '#restaurar', hist: '#historial' }[m];
+  try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
+}
+document.querySelectorAll('.mode button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+/* ======================= Anonimizar ======================= */
+const st = { mode: 'etq', view: 'sub', loaded: true, fileName: 'Informe visita 10-11.docx', fileMeta: 'Word · 2 páginas', doc: DOC,
+  offEnt: new Set(), offOcc: new Map(), folded: new Set(), pasting: false, dup: 'ask' };
+let RE = null, PAT = new Map();
+
+function labelOf(ent) {
+  const same = ENTS.filter((e) => e.type === ent.type);
+  return `[${TYPES[ent.type].label}_${same.indexOf(ent) + 1}]`;
+}
+function subOf(ent, i) {
+  if (st.mode === 'etq' || !ent.pseudo) return labelOf(ent);
+  const arr = (st.dup === 'new' && ent.pseudoB) || ent.pseudo;
+  return arr[i] ?? arr[0];
+}
+function buildRe() {
+  const pats = [];
+  PAT = new Map();
+  ENTS.forEach((e) => e.vals.forEach((v, i) => { pats.push(v); PAT.set(v, { e, i }); }));
+  pats.sort((a, b) => b.length - a.length);
+  RE = new RegExp('(?<![\\p{L}\\p{N}])(?:' + pats.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
+}
+// Recorre el documento: devuelve trozos {txt} o {match, e, i, key}
+function scan(text, pi) {
+  const out = []; let last = 0;
+  RE.lastIndex = 0;
+  for (const m of text.matchAll(RE)) {
+    if (m.index > last) out.push({ txt: text.slice(last, m.index) });
+    const { e, i } = PAT.get(m[0]);
+    out.push({ match: m[0], e, i, key: pi + '-' + m.index });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ txt: text.slice(last) });
+  return out;
+}
+const isOn = (p) => !st.offEnt.has(p.e.id) && !st.offOcc.has(p.key);
+
+function renderInf() {
+  const b = $('#inf-body');
+  if (st.loaded) {
+    b.innerHTML = `
+      <div class="file"><span class="file-ico">W</span><div style="min-width:0"><div class="file-name">${esc(st.fileName)}</div><div class="muted small">${esc(st.fileMeta)} · cargado ahora</div></div></div>
+      <div class="file-row"><button class="btn sec sm" id="change">Cambiar archivo</button><span class="muted small">o arrastra otro aquí</span></div>
+      ${dupHtml()}
+      <p class="small" style="margin:12px 0 0"><button class="link" id="to-empty">Ver cómo es sin informe (maqueta)</button></p>`;
+    b.querySelectorAll('[data-dup]').forEach((x) => (x.onclick = () => { st.dup = x.dataset.dup; renderInf(); renderDoc(); renderPanel(); }));
+    $('#to-empty').onclick = () => { st.loaded = false; st.pasting = false; renderAll(); };
+    $('#change').onclick = () => { st.loaded = false; st.pasting = false; renderAll(); };
+  } else {
+    b.innerHTML = `<p class="muted" style="margin:0">Todavía no hay ningún informe. Arrástralo a la zona grande o elige el archivo.</p>
+      <p class="small" style="margin:12px 0 0"><button class="link" id="to-full">Volver al informe de ejemplo (maqueta)</button></p>`;
+    $('#to-full').onclick = () => { st.loaded = true; st.doc = DOC; st.dup = 'ask'; st.fileName = 'Informe visita 10-11.docx'; st.fileMeta = 'Word · 2 páginas'; renderAll(); };
+  }
+}
+
+function dupHtml() {
+  if (!st.dup || st.fileName !== HIST[0].name) return '';
+  const d = '10/11';
+  const ico = '<span class="n"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/></svg></span>';
+  // Misma forma en los tres estados: elegir no cambia su alto ni mueve nada (textos superpuestos)
+  const t = (k, txt) => `<span class="${st.dup === k ? '' : 'off'}">${txt}</span>`;
+  return `<div class="aviso info">${ico}<div><p><b>Ya anonimizaste este informe el ${d}.</b> ¿Usar las mismas sustituciones?</p>
+      <p class="muted small swap" style="display:grid">${t('ask', 'Así la IA ve siempre los mismos nombres inventados y etiquetas.')}${t('same', '✓ Se usan las mismas que el ' + d + '. La IA verá los mismos nombres.')}${t('new', '✓ Sustituciones nuevas. Se guardará como otra entrada del historial.')}</p>
+      <div class="btns"><button class="btn${st.dup === 'same' ? '' : ' sec'}" data-dup="same" aria-pressed="${st.dup === 'same'}">Usar las mismas</button><button class="btn${st.dup === 'new' ? '' : ' sec'}" data-dup="new" aria-pressed="${st.dup === 'new'}">Empezar de nuevo</button></div></div></div>`;
+}
+
+function renderDoc() {
+  const d = $('#doc');
+  $('#doc-tools').style.visibility = st.loaded ? '' : 'hidden';
+  $('#doc-hint').style.visibility = st.loaded ? '' : 'hidden';
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === st.view)));
+  if (!st.loaded) {
+    d.innerHTML = `<div class="drop">
+      <svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+      <h3>Arrastra aquí el informe</h3>
+      <div class="muted">Word (.docx) o texto (.txt, .md)</div>
+      <button class="btn" id="pick">Elegir archivo</button>
+      <button class="link" id="paste-l" style="font-size:16px">o pega el texto</button>
+      <div class="paste" id="paste" ${st.pasting ? '' : 'hidden'}>
+        <textarea id="paste-t" rows="7" placeholder="Pega aquí el texto del informe"></textarea>
+        <button class="btn sec" id="paste-ok">Usar este texto</button>
+      </div></div>`;
+    $('#pick').onclick = () => { st.loaded = true; st.doc = DOC; st.dup = 'ask'; st.fileName = 'Informe visita 10-11.docx'; st.fileMeta = 'Word · 2 páginas'; renderAll(); };
+    $('#paste-l').onclick = () => { st.pasting = true; $('#paste').hidden = false; $('#paste-t').focus(); };
+    $('#paste-ok').onclick = () => {
+      const t = $('#paste-t').value.trim();
+      if (!t) { st.loaded = true; st.doc = DOC; }
+      else { st.loaded = true; st.doc = t.split(/\n+/).map((l) => l.startsWith('## ') ? ['h2', l.slice(3)] : l.startsWith('# ') ? ['h1', l.slice(2)] : ['p', l]); st.fileName = 'Texto pegado'; st.fileMeta = 'Texto'; st.dup = null; }
+      renderAll();
+    };
+    return;
+  }
+  let html = '', on = 0, total = 0;
+  st.doc.forEach(([k, text], pi) => {
+    let inner = '';
+    for (const p of scan(text, pi)) {
+      if (p.txt != null) { inner += esc(p.txt); continue; }
+      total++;
+      const t = p.e.type;
+      if (isOn(p)) {
+        on++;
+        const shown = st.view === 'orig' ? p.match : subOf(p.e, p.i);
+        inner += `<mark class="m t-${t}" data-key="${p.key}" data-ent="${p.e.id}" data-i="${p.i}" title="${esc(p.match)} → ${esc(subOf(p.e, p.i))}"><span class="tag">${TYPES[t].tag}</span>${esc(shown)}</mark>`;
+      } else {
+        inner += `<span class="offm" data-key="${p.key}" data-ent="${p.e.id}" title="No se tapa">${esc(p.match)}</span>`;
+      }
+    }
+    html += `<${k}>${inner}</${k}>`;
+  });
+  d.innerHTML = html;
+  $('#stat').textContent = `Se tapan ${on} de ${total} datos`;
+}
+
+function occCount() {
+  const c = {};
+  ENTS.forEach((e) => (c[e.id] = { all: 0, on: 0 }));
+  if (!st.loaded) return c;
+  st.doc.forEach(([, text], pi) => scan(text, pi).forEach((p) => { if (p.e) { c[p.e.id].all++; if (isOn(p)) c[p.e.id].on++; } }));
+  return c;
+}
+
+function rowHtml(e, c) {
+  const off = st.offEnt.has(e.id);
+  const extra = e.vals.length > 1 ? `también «${e.vals.slice(1).join('», «')}» · ` : '';
+  const veces = c.all === 0 ? 'no aparece en este informe' : c.on === c.all || off ? `${c.all} ${c.all === 1 ? 'vez' : 'veces'}` : `se tapan ${c.on} de ${c.all} veces`;
+  const sub = off ? 'no se tapa' : subOf(e, 0);
+  return `<label class="row t-${e.type}${off ? ' off' : ''}">
+    <input type="checkbox" class="cb" data-ent="${e.id}" ${off ? '' : 'checked'} aria-label="Tapar ${esc(e.vals[0])}">
+    <span class="val">${esc(e.vals[0])}</span>
+    ${e.siempre ? `<button class="x" data-del="${e.id}" title="Quitar de «Siempre tapar»" aria-label="Quitar ${esc(e.vals[0])} de Siempre tapar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : '<span></span>'}
+    <span class="meta">${extra}${veces}${e.siempre ? ` · ${TYPES[e.type].tag}` : ''}</span>
+    <span class="to"><span class="arrow">→</span><span class="sub">${esc(sub)}</span></span>
+  </label>`;
+}
+
+function section(id, title, count, typeCls, body) {
+  const open = !st.folded.has(id);
+  return `<div class="sec">
+    <button class="sec-h ${typeCls}" data-sec="${id}" aria-expanded="${open}">${CHEV}<span>${title}</span><span class="count">${count}</span></button>
+    <div class="sec-b" ${open ? '' : 'hidden'}>${body}</div></div>`;
+}
+
+function renderPanel() {
+  const p = $('#panel');
+  if (!st.loaded) { p.innerHTML = '<div class="empty-panel">Aquí aparecerán los datos detectados: nombres, direcciones, teléfonos, DNI…</div>'; $('#pan-sum').textContent = ''; return; }
+  const c = occCount();
+  let html = '';
+  for (const t of Object.keys(TYPES)) {
+    const list = ENTS.filter((e) => e.type === t && !e.siempre);
+    if (!list.length) continue;
+    html += section(t, TYPES[t].plural, list.length, 't-' + t, list.map((e) => rowHtml(e, c[e.id])).join(''));
+  }
+  const always = ENTS.filter((e) => e.siempre);
+  html += section('siempre', 'Siempre tapar', always.length, '', always.map((e) => rowHtml(e, c[e.id])).join('') + `
+    <form class="always-form" id="always-form">
+      <input id="aw" class="full" placeholder="Añade una palabra (p. ej. el nombre del pueblo)" aria-label="Palabra que tapar siempre">
+      <select id="at" aria-label="Qué es"><option value="localidad">Localidad</option><option value="centro">Centro u organización</option><option value="persona">Persona</option><option value="otro">Otro</option></select>
+      <button class="btn sm" type="submit">Añadir</button>
+      <span class="full muted small">Se tapan en todos tus informes, también en los próximos.</span>
+    </form>`);
+  p.innerHTML = html;
+  const n = ENTS.filter((e) => !e.siempre).length;
+  $('#pan-sum').textContent = `${n} encontrados`;
+}
+
+function renderAll() { buildRe(); renderInf(); renderDoc(); renderPanel(); closePops(); }
+
+// Opciones de sustitución
+document.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+  st.mode = b.dataset.mode;
+  document.querySelectorAll('.opt').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
+  renderDoc(); renderPanel();
+}));
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { st.view = b.dataset.view; closePops(); renderDoc(); }));
+
+// Panel: casillas, plegar, quitar y añadir
+$('#panel').addEventListener('click', (ev) => {
+  const sh = ev.target.closest('[data-sec]');
+  if (sh) { const id = sh.dataset.sec; st.folded.has(id) ? st.folded.delete(id) : st.folded.add(id); sh.setAttribute('aria-expanded', String(!st.folded.has(id))); sh.nextElementSibling.hidden = st.folded.has(id); return; }
+  const del = ev.target.closest('[data-del]');
+  if (del) { ev.preventDefault(); ENTS = ENTS.filter((e) => e.id !== del.dataset.del); buildRe(); renderDoc(); renderPanel(); }
+});
+$('#panel').addEventListener('change', (ev) => {
+  const cb = ev.target.closest('input[data-ent]');
+  if (!cb) return;
+  const id = cb.dataset.ent;
+  if (cb.checked) { st.offEnt.delete(id); for (const [k, v] of st.offOcc) if (v === id) st.offOcc.delete(k); }
+  else st.offEnt.add(id);
+  renderDoc(); renderPanel();
+});
+$('#panel').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const w = $('#aw').value.trim(); if (!w) return;
+  const type = $('#at').value;
+  const pools = { localidad: 'Robledal de Abajo', centro: 'Asociación El Puente', persona: 'Elena Soto' };
+  ENTS.push({ id: 'u' + Date.now(), type, vals: [w], pseudo: pools[type] ? [pools[type]] : null, siempre: true });
+  buildRe(); renderDoc(); renderPanel();
+});
+
+// Documento: menú de una marca y «Tapar esto también»
+let pop = null;
+function closePops() { if (pop) { pop.remove(); pop = null; } }
+function placePop(el, target) {
+  const box = $('#doc'), r = target.getBoundingClientRect(), b = box.getBoundingClientRect();
+  box.appendChild(el);
+  let left = r.left - b.left;
+  const maxLeft = box.clientWidth - el.offsetWidth - 4;
+  el.style.left = Math.max(4, Math.min(left, maxLeft)) + 'px';
+  el.style.top = (r.bottom - b.top + 6) + 'px';
+  pop = el;
+}
+$('#doc').addEventListener('click', (ev) => {
+  const mk = ev.target.closest('mark.m, span.offm');
+  if (!mk) return;
+  const sel = getSelection(); if (sel && !sel.isCollapsed) return;
+  closePops();
+  const e = ENTS.find((x) => x.id === mk.dataset.ent);
+  const on = mk.tagName === 'MARK';
+  const el = document.createElement('div'); el.className = 'pop';
+  const realTxt = on ? e.vals[+mk.dataset.i] : mk.textContent;
+  el.innerHTML = on
+    ? `<div class="pop-h"><b>${esc(realTxt)}</b> → ${esc(subOf(e, +mk.dataset.i))}</div>
+       <button class="item" data-a="one"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Quitar esta marca</button>
+       <button class="item" data-a="all"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Quitar todas iguales</button>`
+    : `<div class="pop-h"><b>${esc(realTxt)}</b> no se tapa aquí</div>
+       <button class="item" data-a="back"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Volver a taparlo</button>`;
+  el.addEventListener('click', (e2) => {
+    const a = e2.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'one') st.offOcc.set(mk.dataset.key, e.id);
+    if (a === 'all') st.offEnt.add(e.id);
+    if (a === 'back') { st.offOcc.delete(mk.dataset.key); if (st.offEnt.has(e.id)) { st.offEnt.delete(e.id); for (const [k, v] of st.offOcc) if (v === e.id) st.offOcc.delete(k); st.offOcc.delete(mk.dataset.key); } }
+    closePops(); renderDoc(); renderPanel();
+  });
+  placePop(el, mk);
+  ev.stopPropagation();
+});
+let selTxt = '';
+function onSelection() {
+  const sel = getSelection();
+  if (!sel || sel.isCollapsed || !st.loaded) return;
+  const box = $('#doc');
+  if (!box.contains(sel.anchorNode) || !box.contains(sel.focusNode)) return;
+  const t = sel.toString().replace(/\s+/g, ' ').trim();
+  if (t.length < 2 || t.length > 80) return;
+  selTxt = t;
+  if (pop) { pop.remove(); pop = null; }
+  const el = document.createElement('div'); el.className = 'tap-btn';
+  el.innerHTML = `<button class="btn sm"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="1" fill="currentColor"/></svg>Tapar esto también</button>`;
+  el.querySelector('button').addEventListener('mousedown', (e) => e.preventDefault());
+  el.querySelector('button').addEventListener('click', () => {
+    if (!ENTS.some((x) => x.vals.includes(selTxt))) ENTS.push({ id: 'o' + Date.now(), type: 'otro', vals: [selTxt], pseudo: null });
+    getSelection().removeAllRanges(); closePops(); buildRe(); renderDoc(); renderPanel();
+  });
+  const range = sel.getRangeAt(0), rects = range.getClientRects();
+  placePop(el, { getBoundingClientRect: () => rects[rects.length - 1] || range.getBoundingClientRect() });
+}
+$('#doc').addEventListener('mouseup', () => setTimeout(onSelection, 0));
+$('#doc').addEventListener('touchend', () => setTimeout(onSelection, 250));
+document.addEventListener('click', (ev) => {
+  if (pop && !pop.contains(ev.target) && !ev.target.closest('mark.m, span.offm') && getSelection().isCollapsed) { pop.remove(); pop = null; }
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closePops(); });
+
+function plainAnon() {
+  return st.doc.map(([k, text], pi) => {
+    const s = scan(text, pi).map((p) => p.txt != null ? p.txt : isOn(p) ? subOf(p.e, p.i) : p.match).join('');
+    return (k === 'h1' ? '# ' : k === 'h2' ? '## ' : '') + s;
+  }).join('\n\n');
+}
+$('#copy-anon').onclick = (e) => { if (!st.loaded) return; copiar(plainAnon()); flashLabel(e.currentTarget); };
+$('#dl-anon').onclick = (e) => { if (!st.loaded) return; flashLabel(e.currentTarget); };
+
+/* ======================= Restaurar ======================= */
+// Tabla del informe guardado (foto fija de cuando se anonimizó, con etiquetas)
+const TABLE = new Map();
+ENTS.forEach((e) => TABLE.set(labelOf(e).slice(1, -1), e));
+HIST[0].tabla = [...TABLE].map(([l, e]) => ['[' + l + ']', e.vals[0], e.type]);
+const norm = (x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const extIco = (f) => `<span class="file-ico" style="${f.ext !== 'W' ? 'background:#5b6470' : ''}">${f.ext === 'W' ? 'W' : f.ext === 'M' ? 'MD' : 'TXT'}</span>`;
+const alive = () => HIST.filter((f) => !f.gone);
+// Busca por nombre de archivo y por los datos reales que contiene
+function hMatch(f, q) {
+  if (!q) return { ok: true };
+  const n = norm(q);
+  if (norm(f.name).includes(n)) return { ok: true };
+  const hit = f.tabla.find((r) => norm(r[1]).includes(n));
+  return hit ? { ok: true, hit: hit[1] } : { ok: false };
+}
+const rs = { kase: 'seguro', chosen: null, via: null, open: false, q: '', fixed: new Set(), ignored: new Set(), folded: new Set() };
+const effective = () => rs.chosen ?? (rs.kase === 'seguro' ? 0 : null);
+const confOf = (p) => p >= 80 ? ['Muy probable', 'c-hi'] : p >= 50 ? ['Probable', 'c-mid'] : ['Poco probable', 'c-lo'];
+const anonWhen = (f) => f.when.startsWith('Hoy') ? 'hoy a las ' + f.when.slice(5) : 'el ' + f.when.replace(',', ' a las');
+
+function candHtml(f, why, choose, extra = '') {
+  const p = SIM[rs.kase][f.i], [w, c] = confOf(p);
+  return `<div class="cand">${extIco(f)}<div class="cand-b"><div class="nm">${esc(f.name)}</div><div class="mt">Anonimizado ${anonWhen(f)} · ${f.how}</div>
+    ${why ? `<div class="why"><span class="conf ${c}">${w}</span> ${why}</div>` : ''}</div>
+    ${choose ? `<button class="btn sm" data-pick="${f.i}">Es este</button>` : ''}${extra}</div>`;
+}
+const WARN_ICO = '<svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>';
+function renderDet() {
+  document.querySelectorAll('[data-case]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.case === rs.kase)));
+  const d = $('#det');
+  let h = '';
+  if (rs.chosen != null) {
+    h += `<p class="det-lead">${rs.via === 'hist' ? 'Elegido desde el historial:' : 'Elegido por ti:'}</p>${candHtml(HIST[rs.chosen], '', false, `<button class="btn sec sm" data-toggle aria-expanded="${rs.open}">Cambiar ▾</button>`)}
+      <div class="det-acts"><button class="link" data-auto>Que lo busque el programa</button></div>`;
+  } else if (rs.kase === 'seguro') {
+    h += `<p class="det-lead">Parece que viene de:</p>${candHtml(HIST[0], REASON.seguro[0], false, `<button class="btn sec sm" data-toggle aria-expanded="${rs.open}">No es este ▾</button>`)}`;
+  } else if (rs.kase === 'dudoso') {
+    h += `<p class="det-lead warnline">${WARN_ICO}<span>No estoy seguro: dos informes se parecen mucho. Elige cuál es.</span></p>`
+      + '<div class="cands">' + [0, 2].map((i) => candHtml(HIST[i], REASON.dudoso[i], true)).join('') + '</div>'
+      + `<div class="det-acts"><button class="btn sec sm" data-toggle aria-expanded="${rs.open}">Ninguno de los dos ▾</button></div>`;
+  } else {
+    h += `<p class="det-lead warnline">${WARN_ICO}<span>No encuentro de qué informe viene. Búscalo en la lista:</span></p>`;
+  }
+  const open = rs.open || (rs.kase === 'ninguno' && rs.chosen == null);
+  if (open) h += `<div class="ipick"><label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="picker-q" type="search" value="${esc(rs.q)}" placeholder="Buscar por nombre o por lo que pone…" aria-label="Buscar informe"></label>
+      <div class="muted small" style="padding:8px 8px 0">Ordenados por parecido con lo que has pegado</div><ul class="plist wp" id="plist" role="listbox"></ul></div>`;
+  d.innerHTML = h;
+  if (open) pickerList();
+}
+function pickerList() {
+  const sim = SIM[rs.kase], eff = effective();
+  const items = alive().filter((f) => hMatch(f, rs.q).ok).sort((a, b) => sim[b.i] - sim[a.i]);
+  $('#plist').innerHTML = items.length ? items.map((f) => `<li><button role="option" data-i="${f.i}" aria-selected="${f.i === eff}">
+      <svg class="i ck" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span class="nm">${esc(f.name)}</span><span class="pct">${sim[f.i]} %</span><span class="mt">${f.when} · ${f.how}</span></button></li>`).join('')
+    : '<li class="none">No hay ningún informe con eso.</li>';
+}
+$('#det').addEventListener('input', (ev) => { if (ev.target.id === 'picker-q') { rs.q = ev.target.value; pickerList(); } });
+$('#det').addEventListener('click', (ev) => {
+  const t = ev.target.closest('button'); if (!t) return;
+  if (t.hasAttribute('data-toggle')) {
+    rs.open = !rs.open; rs.q = ''; renderDet();
+    if (rs.open && !isTouch) $('#picker-q')?.focus();  // en móvil no: el teclado sale solo si se toca el buscador
+    return;
+  }
+  if (t.hasAttribute('data-auto')) { rs.chosen = null; rs.via = null; rs.open = false; return renderRest(); }
+  const i = t.dataset.pick ?? t.dataset.i;
+  if (i != null) { rs.chosen = +i; rs.via = 'user'; rs.open = false; rs.fixed.clear(); rs.ignored.clear(); renderRest(); }
+});
+document.querySelectorAll('[data-case]').forEach((b) => b.addEventListener('click', () => {
+  rs.kase = b.dataset.case; rs.chosen = null; rs.via = null; rs.open = false; rs.q = '';
+  $('#ia').value = { seguro: IA_EJEMPLO, dudoso: IA_DUDOSO, ninguno: IA_NINGUNO }[rs.kase];
+  rs.fixed.clear(); rs.ignored.clear(); renderRest();
+}));
+
+function tablaHtml(f, folded, attr) {
+  let h = '';
+  for (const t of Object.keys(TYPES)) {
+    const rows = f.tabla.filter((r) => r[2] === t);
+    if (!rows.length) continue;
+    const id = 'tb-' + t, open = !folded.has(id);
+    h += `<div class="sec"><button class="sec-h t-${t}" ${attr}="${id}" aria-expanded="${open}">${CHEV}<span>${TYPES[t].plural}</span><span class="count">${rows.length}</span></button>
+      <div class="sec-b" ${open ? '' : 'hidden'}>${rows.map(([a, real]) => `<div class="tabrow t-${t}"><span class="lab">${esc(a)}</span><span class="muted">→</span><span class="real">${esc(real)}</span></div>`).join('')}</div></div>`;
+  }
+  return h;
+}
+const placeholder = (t) => `<div class="placeholder">${t}</div>`;
+
+function renderRest() {
+  renderDet();
+  const res = $('#res'), txt = $('#ia').value, wc = $('#warn-count'), eff = effective();
+  if (eff == null) {
+    $('#tab-note').textContent = 'Guardada solo en este PC.';
+    $('#tabla').innerHTML = placeholder('Cuando se sepa de qué informe viene, aquí verás su tabla.');
+  } else {
+    $('#tab-note').textContent = `${HIST[eff].name} · guardada solo en este PC.`;
+    $('#tabla').innerHTML = tablaHtml(HIST[eff], rs.folded, 'data-tsec');
+  }
+  const quiet = (t) => { res.innerHTML = placeholder(t); wc.style.visibility = 'hidden'; $('#res-stat').textContent = ''; };
+  if (!txt.trim()) return quiet('Aquí verás el texto con los datos reales devueltos a su sitio.');
+  if (eff == null) return quiet('Elige en el paso 2 de qué informe viene y aquí verás el texto con los datos reales.');
+  if (eff !== 0) return quiet(`En la maqueta solo «${esc(HIST[0].name)}» tiene texto de ejemplo para restaurar.`);
+  wc.style.visibility = '';
+  const present = new Set([...txt.matchAll(/\[([A-ZÁÉÍÓÚÑ_]+_\d+)\]/gu)].map((m) => m[1]));
+  const missing = [...TABLE.keys()].filter((l) => !present.has(l));
+  // Formas estropeadas de etiquetas que faltan: «Persona 5», «persona_5», «[Persona 5]»…
+  const mangled = missing.map((l) => { const m = l.match(/^(.*)_(\d+)$/); return { l, re: '\\[?' + m[1].split('_').join('[ _]') + '[ _]?' + m[2] + '\\]?' }; });
+  const re = new RegExp('(\\[[A-ZÁÉÍÓÚÑ_]+_\\d+\\])' + mangled.map((m) => '|(?<![\\p{L}])(' + m.re + ')(?![\\p{L}\\p{N}])').join(''), 'giu');
+  let html = '', n = 0, open = 0, restored = 0, first = null;
+  const paras = txt.split(/\n\s*\n|\n/).map((s) => s.trim()).filter(Boolean);
+  for (const para of paras) {
+    let k = 'p', body = para;
+    if (para.startsWith('## ')) { k = 'h2'; body = para.slice(3); } else if (para.startsWith('# ')) { k = 'h1'; body = para.slice(2); }
+    let inner = '', last = 0, notes = '';
+    for (const m of body.matchAll(re)) {
+      inner += esc(body.slice(last, m.index)); last = m.index + m[0].length;
+      const s = m[0];
+      const exact = /^\[[A-ZÁÉÍÓÚÑ_]+_\d+\]$/u.test(s) ? s.slice(1, -1) : null;
+      if (exact && TABLE.has(exact)) { const e = TABLE.get(exact); restored++; inner += `<span class="r t-${e.type}" title="Era ${esc(s)}"><span class="tag">${TYPES[e.type].tag}</span>${esc(e.vals[0])}</span>`; continue; }
+      let lab = null; mangled.forEach((mm, j) => { if (m[j + 2]) lab = mm.l; });
+      n++;
+      if (lab) {
+        const e = TABLE.get(lab);
+        if (rs.fixed.has(s)) {
+          restored++;
+          inner += `<span class="r t-${e.type}" title="Era ${esc(s)}"><span class="tag">${TYPES[e.type].tag}</span>${esc(e.vals[0])}</span>`;
+          notes += `<div class="aviso done" id="aviso-${n}"><span class="n">${n}</span><div><p>Sustituido «${esc(s)}» por <b>${esc(e.vals[0])}</b>.</p><div class="btns"><button class="btn sec" data-unfix="${esc(s)}">Deshacer</button></div></div></div>`;
+        } else {
+          open++; first ??= n;
+          inner += `<span class="spot">${esc(s)}<sup>${n}</sup></span>`;
+          notes += `<div class="aviso" id="aviso-${n}"><span class="n">${n}</span><div><p>No encuentro <b>${esc(e.vals[0])}</b> ([${lab}]). La IA parece haberlo escrito como «${esc(s)}».</p>
+            <div class="btns"><button class="btn" data-fix="${esc(s)}">Sustituir por ${esc(e.vals[0])}</button><button class="btn sec" data-ign="${esc(s)}">Dejarlo así</button></div></div></div>`;
+        }
+      } else if (rs.ignored.has(s)) {
+        inner += `<span class="spot" style="outline-style:dotted">${esc(s)}<sup>${n}</sup></span>`;
+        notes += `<div class="aviso done" id="aviso-${n}"><span class="n">${n}</span><div><p>${esc(s)} se deja como está. Recuerda cambiarlo a mano.</p><div class="btns"><button class="btn sec" data-unign="${esc(s)}">Deshacer</button></div></div></div>`;
+      } else {
+        open++; first ??= n;
+        inner += `<span class="spot">${esc(s)}<sup>${n}</sup></span>`;
+        notes += `<div class="aviso" id="aviso-${n}"><span class="n">${n}</span><div><p><b>${esc(s)}</b> no está en la tabla de este informe.</p><p class="muted small">La IA puede haberlo inventado o haberlo traído de otro texto. Cámbialo a mano en el resultado.</p>
+          <div class="btns"><button class="btn sec" data-ign="${esc(s)}">Entendido, dejarlo así</button></div></div></div>`;
+      }
+    }
+    inner += esc(body.slice(last));
+    html += `<${k}>${inner}</${k}>${notes}`;
+  }
+  res.innerHTML = html;
+  $('#res-stat').textContent = `${restored} datos devueltos`;
+  if (open) { wc.className = 'warn-count'; wc.dataset.first = first; wc.innerHTML = `<svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span>${open} ${open === 1 ? 'aviso' : 'avisos'}</span>`; }
+  else { wc.className = 'warn-count ok'; wc.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Sin avisos</span>'; }
+}
+$('#res').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.fix) rs.fixed.add(b.dataset.fix);
+  if (b.dataset.unfix) rs.fixed.delete(b.dataset.unfix);
+  if (b.dataset.ign) rs.ignored.add(b.dataset.ign);
+  if (b.dataset.unign) rs.ignored.delete(b.dataset.unign);
+  renderRest();
+});
+$('#tabla').addEventListener('click', (ev) => {
+  const sh = ev.target.closest('[data-tsec]'); if (!sh) return;
+  const id = sh.dataset.tsec; rs.folded.has(id) ? rs.folded.delete(id) : rs.folded.add(id);
+  sh.setAttribute('aria-expanded', String(!rs.folded.has(id))); sh.nextElementSibling.hidden = rs.folded.has(id);
+});
+$('#warn-count').addEventListener('click', () => {
+  const wc = $('#warn-count'); if (wc.classList.contains('ok')) return;
+  const a = document.getElementById('aviso-' + wc.dataset.first); if (!a) return;
+  a.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  a.classList.remove('flash'); void a.offsetWidth; a.classList.add('flash');
+});
+$('#ia').addEventListener('input', () => { rs.fixed.clear(); rs.ignored.clear(); renderRest(); });
+function plainRest() {
+  return [...$('#res').children].filter((n) => !n.classList.contains('aviso')).map((n) => {
+    const c = n.cloneNode(true); c.querySelectorAll('.tag, sup').forEach((x) => x.remove());
+    return (n.tagName === 'H1' ? '# ' : n.tagName === 'H2' ? '## ' : '') + c.textContent;
+  }).join('\n\n');
+}
+$('#copy-rest').onclick = (e) => { copiar(plainRest()); flashLabel(e.currentTarget); };
+$('#dl-rest').onclick = (e) => flashLabel(e.currentTarget);
+
+/* ======================= Historial ======================= */
+const hs = { q: '', folded: new Set(), open: 0, tab: 'tabla', confirm: null, tfold: new Set() };
+const GROUPS = [['hoy', 'Hoy'], ['semana', 'Esta semana'], ['antes', 'Anteriores']];
+function hiliteHit(txt, q) {
+  const i = norm(txt).indexOf(norm(q));
+  return i < 0 ? esc(txt) : esc(txt.slice(0, i)) + '<mark>' + esc(txt.slice(i, i + q.length)) + '</mark>' + esc(txt.slice(i + q.length));
+}
+function hRow(f) {
+  const m = hMatch(f, hs.q);
+  const status = f.done ? `<span class="chip done">${f.done}</span>` : '<span class="chip pend">Pendiente de restaurar</span>';
+  return `<div class="hrow${hs.open === f.i ? ' open' : ''}" data-h="${f.i}">
+    <div class="hrow-main">${extIco(f)}<div><div class="nm">${hs.q && !m.hit ? hiliteHit(f.name, hs.q) : esc(f.name)}</div>
+      <div class="mt">${f.when} · ${f.how} · ${f.n} datos tapados</div>${status}
+      ${m.hit ? `<div class="hit">Sale «${hiliteHit(m.hit, hs.q)}» dentro del informe</div>` : ''}</div></div>
+    <div class="hrow-acts">
+      <button class="btn sec sm" data-act="open">Abrir</button>
+      <button class="btn sec sm" data-act="rest">Restaurar respuesta</button>
+      <button class="btn sec sm danger" data-act="del">Borrar</button>
+    </div>
+    ${hs.confirm === f.i ? `<div class="confirm" role="alertdialog"><b>¿Borrar «${esc(f.name)}» del historial?</b><br><span class="small muted">Se borra su tabla: ya no podrás restaurar respuestas de este informe.</span>
+      <div class="btns"><button class="btn sm danger solid" data-act="del-ok">Sí, borrar</button><button class="btn sec sm" data-act="del-no">Cancelar</button></div></div>` : ''}
+  </div>`;
+}
+function renderHistList() {
+  const list = alive().sort((a, b) => b.ord - a.ord);
+  let h = '';
+  for (const [g, title] of GROUPS) {
+    const rows = list.filter((f) => f.g === g && hMatch(f, hs.q).ok);
+    const id = 'hg-' + g, open = !hs.folded.has(id);
+    h += `<div class="sec"><button class="sec-h" data-hsec="${id}" aria-expanded="${open}">${CHEV}<span>${title}</span><span class="count">${rows.length}</span></button>
+      <div class="sec-b" ${open ? '' : 'hidden'}>${rows.length ? rows.map(hRow).join('') : `<div class="none-row">${hs.q ? 'Ninguno coincide con la búsqueda.' : 'Ninguno.'}</div>`}</div></div>`;
+  }
+  $('#h-list').innerHTML = h;
+  $('#h-sum').textContent = `${alive().length} informes`;
+}
+function anonTextHtml() {
+  return DOC.map(([k, text], pi) => `<${k}>` + scan(text, pi).map((p) => p.txt != null ? esc(p.txt) : `<span class="r t-${p.e.type}">${esc(labelOf(p.e))}</span>`).join('') + `</${k}>`).join('');
+}
+function renderHistDet() {
+  const d = $('#h-det');
+  if (hs.open == null || HIST[hs.open].gone) { d.innerHTML = placeholder('Pulsa <b>Abrir</b> en un informe para ver su tabla de equivalencias y su texto anonimizado.'); return; }
+  const f = HIST[hs.open];
+  d.innerHTML = `<div class="card-h" style="padding-bottom:12px"><div class="det-h">${extIco(f)}<div><h2 style="overflow-wrap:anywhere">${esc(f.name)}</h2><div class="muted small">Anonimizado ${anonWhen(f)} · ${f.how} · ${f.n} datos tapados</div></div></div></div>
+    <div class="doc-tools" style="padding-top:0;padding-bottom:12px"><div class="seg" role="group" aria-label="Qué ver">
+      <button data-htab="tabla" aria-pressed="${hs.tab === 'tabla'}">Tabla de equivalencias</button><button data-htab="texto" aria-pressed="${hs.tab === 'texto'}">Texto anonimizado</button></div>
+      <button class="btn sm" data-act="rest" data-h="${f.i}">Restaurar respuesta</button></div>
+    <div class="scroll" style="border-top:1px solid var(--border)">${hs.tab === 'tabla'
+      ? tablaHtml(f, hs.tfold, 'data-hts') + (f.i === 0 ? '' : '<p class="hint" style="padding-bottom:14px">Maqueta: solo se muestran unas filas de ejemplo.</p>')
+      : `<div class="doc-wrap">${f.i === 0 ? `<div class="paper">${anonTextHtml()}</div>` : placeholder('Maqueta: el texto completo solo está en «' + esc(HIST[0].name) + '».')}</div>`}</div>`;
+}
+function renderHist() { renderHistList(); renderHistDet(); }
+$('#h-q').addEventListener('input', (e) => { hs.q = e.target.value.trim(); renderHistList(); });
+function histAction(ev) {
+  const sec = ev.target.closest('[data-hsec],[data-hts]');
+  if (sec) {
+    const id = sec.dataset.hsec || sec.dataset.hts, set = sec.dataset.hsec ? hs.folded : hs.tfold;
+    set.has(id) ? set.delete(id) : set.add(id);
+    sec.setAttribute('aria-expanded', String(!set.has(id))); sec.nextElementSibling.hidden = set.has(id); return;
+  }
+  const tab = ev.target.closest('[data-htab]');
+  if (tab) { hs.tab = tab.dataset.htab; return renderHistDet(); }
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const i = +(b.dataset.h ?? b.closest('[data-h]').dataset.h), a = b.dataset.act;
+  if (a === 'open') { hs.open = i; renderHist(); if (matchMedia('(max-width: 1179px)').matches) $('#h-det').scrollIntoView({ behavior: 'smooth' }); }
+  if (a === 'del') { hs.confirm = i; renderHistList(); }
+  if (a === 'del-no') { hs.confirm = null; renderHistList(); }
+  if (a === 'del-ok') { HIST[i].gone = true; hs.confirm = null; if (hs.open === i) hs.open = null; renderHist(); }
+  if (a === 'rest') {
+    rs.chosen = i; rs.via = 'hist'; rs.open = false; rs.fixed.clear(); rs.ignored.clear();
+    $('#ia').value = i === 0 ? IA_EJEMPLO : '';
+    setMode('rest'); renderRest();
+  }
+}
+$('#h-list').addEventListener('click', histAction);
+$('#h-det').addEventListener('click', histAction);
+
+/* ======================= Arranque ======================= */
+$('#ia').value = IA_EJEMPLO;
+renderAll();
+renderRest();
+renderHist();
+const hash = location.hash;
+if (hash.startsWith('#restaurar')) {
+  setMode('rest');
+  const c = hash.split('-')[1];
+  if (c) document.querySelector(`[data-case="${c}"]`)?.click();
+}
+if (hash === '#historial') setMode('hist');
+if (hash === '#vacio') { st.loaded = false; renderAll(); }
+</script>
+
+</body>
+</html>

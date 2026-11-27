@@ -1,0 +1,10 @@
+{"datos": [
+ ["SM-0458/2024", "EXPEDIENTE"], ["Sergio Domínguez Prieto", "PERSONA"], ["99999901H", "DNI"], ["30 de agosto de 1990", "FECHA_NAC"],
+ ["Paseo de la Estación, 41, 3.º C", "DIRECCION"], ["Talavera de la Reina", "LOCALIDAD"], ["Pilar Prieto Lorenzo", "PERSONA"],
+ ["775 80 14 33", "TELEFONO"], ["pilar.prieto@example.org", "CORREO"], ["Sergio", "PERSONA"],
+ ["Centro de Salud Mental de Talavera", "CENTRO"], ["Elena Castaño", "PERSONA"], ["Domínguez", "PERSONA"], ["Pilar", "PERSONA"],
+ ["Óscar Domínguez Prieto", "PERSONA"], ["Toledo", "LOCALIDAD"], ["Centro de Rehabilitación Psicosocial Los Álamos", "CENTRO"]
+],
+ "mismas": [["Sergio Domínguez Prieto", "Sergio"], ["Pilar Prieto Lorenzo", "Pilar"], ["Sergio Domínguez Prieto", "Domínguez"]],
+ "distintas": [["Sergio Domínguez Prieto", "Óscar Domínguez Prieto"], ["Óscar Domínguez Prieto", "Domínguez"]]
+}

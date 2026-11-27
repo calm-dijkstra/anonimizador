@@ -1,0 +1,11 @@
+{"datos": [
+ ["SAD-2023-1142", "EXPEDIENTE"], ["Dolores Martín Sánchez", "PERSONA"], ["3 de febrero de 1941", "FECHA_NAC"],
+ ["99.999.908-W", "DNI"], ["57/68202938/65", "NSS"], ["Avda. de la Constitución 23, 4º izda.", "DIRECCION"],
+ ["Getafe", "LOCALIDAD"], ["76 683 22 47", "TELEFONO"], ["+34 799 12 34 56", "TELEFONO"],
+ ["Dolores", "PERSONA"], ["Ramón Iglesias", "PERSONA"], ["Rosa Iglesias Martín", "PERSONA"], ["Valencia", "LOCALIDAD"],
+ ["Fernando", "PERSONA"], ["Centro de Salud Las Margaritas", "CENTRO"], ["Ignacio Robles", "PERSONA"],
+ ["Encarna Molina", "PERSONA"], ["Martín", "PERSONA"], ["Centro de Día Los Robles", "CENTRO"], ["Rosa", "PERSONA"]
+],
+ "mismas": [["Dolores Martín Sánchez", "Dolores", "Martín"], ["Rosa Iglesias Martín", "Rosa"]],
+ "distintas": [["Dolores Martín Sánchez", "Rosa Iglesias Martín"]]
+}

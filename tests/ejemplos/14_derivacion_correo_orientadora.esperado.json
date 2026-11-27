@@ -1,0 +1,161 @@
+{
+ "datos": [
+  [
+   "Inmaculada Ferrer Soler",
+   "PERSONA"
+  ],
+  [
+   "Inma",
+   "PERSONA"
+  ],
+  [
+   "Yasmina El Amrani Benali",
+   "PERSONA"
+  ],
+  [
+   "Yasmina",
+   "PERSONA"
+  ],
+  [
+   "Fátima Benali",
+   "PERSONA"
+  ],
+  [
+   "Adam",
+   "PERSONA"
+  ],
+  [
+   "Martínez Ros",
+   "PERSONA"
+  ],
+  [
+   "Encarnación Martínez Ros",
+   "PERSONA"
+  ],
+  [
+   "Encarna",
+   "PERSONA"
+  ],
+  [
+   "Charo",
+   "PERSONA"
+  ],
+  [
+   "Rosario Cánovas",
+   "PERSONA"
+  ],
+  [
+   "Karim El Amrani",
+   "PERSONA"
+  ],
+  [
+   "Pilar Ortuño",
+   "PERSONA"
+  ],
+  [
+   "Lucía Ortuño",
+   "PERSONA"
+  ],
+  [
+   "iferrer.orienta@iesmarazul.example.org",
+   "CORREO"
+  ],
+  [
+   "uts.derivaciones@ssmurcia.example.org",
+   "CORREO"
+  ],
+  [
+   "2026/0417",
+   "EXPEDIENTE"
+  ],
+  [
+   "SS-MU-2025-3381",
+   "EXPEDIENTE"
+  ],
+  [
+   "3 de febrero de 2013",
+   "FECHA_NAC"
+  ],
+  [
+   "22/07/2019",
+   "FECHA_NAC"
+  ],
+  [
+   "Z9999908L",
+   "DNI"
+  ],
+  [
+   "762 48 93 07",
+   "TELEFONO"
+  ],
+  [
+   "768 23 45 10",
+   "TELEFONO"
+  ],
+  [
+   "c/ Pintor Villacis, 14, 3º izda., 30003",
+   "DIRECCION"
+  ],
+  [
+   "Avda. Juan de Borbón, s/n, 30007",
+   "DIRECCION"
+  ],
+  [
+   "Murcia",
+   "LOCALIDAD"
+  ],
+  [
+   "San Andrés",
+   "LOCALIDAD"
+  ],
+  [
+   "Lorca",
+   "LOCALIDAD"
+  ],
+  [
+   "IES Mar Azul",
+   "CENTRO"
+  ],
+  [
+   "Limpiezas Segura Hermanos S.L.",
+   "CENTRO"
+  ],
+  [
+   "Centro de Salud Vistalegre-La Flota",
+   "CENTRO"
+  ]
+ ],
+ "mismas": [
+  [
+   "Inmaculada Ferrer Soler",
+   "Inma"
+  ],
+  [
+   "Yasmina El Amrani Benali",
+   "Yasmina"
+  ],
+  [
+   "Encarnación Martínez Ros",
+   "Martínez Ros",
+   "Encarna"
+  ],
+  [
+   "Rosario Cánovas",
+   "Charo"
+  ]
+ ],
+ "distintas": [
+  [
+   "Pilar Ortuño",
+   "Lucía Ortuño"
+  ],
+  [
+   "Yasmina El Amrani Benali",
+   "Karim El Amrani"
+  ],
+  [
+   "Fátima Benali",
+   "Yasmina El Amrani Benali"
+  ]
+ ]
+}

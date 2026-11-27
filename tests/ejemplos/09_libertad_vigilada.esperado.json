@@ -1,0 +1,164 @@
+{
+ "datos": [
+  [
+   "SS-2026/04417",
+   "EXPEDIENTE"
+  ],
+  [
+   "María del Mar Fuentes Robledo",
+   "PERSONA"
+  ],
+  [
+   "99.999.912-Y",
+   "DNI"
+  ],
+  [
+   "22/07/1979",
+   "FECHA_NAC"
+  ],
+  [
+   "59/41827365/21",
+   "NSS"
+  ],
+  [
+   "Avda. de Portugal, 87, 4.º C, 28931",
+   "DIRECCION"
+  ],
+  [
+   "Móstoles",
+   "LOCALIDAD"
+  ],
+  [
+   "754 21 88 03",
+   "TELEFONO"
+  ],
+  [
+   "766 134 570",
+   "TELEFONO"
+  ],
+  [
+   "mdelmar.fuentes79@example.com",
+   "CORREO"
+  ],
+  [
+   "Adrián Ruiz Fuentes",
+   "PERSONA"
+  ],
+  [
+   "3 de febrero de 2010",
+   "FECHA_NAC"
+  ],
+  [
+   "IES Velázquez",
+   "CENTRO"
+  ],
+  [
+   "Lucía Ruiz Fuentes",
+   "PERSONA"
+  ],
+  [
+   "CEIP Federico García Lorca",
+   "CENTRO"
+  ],
+  [
+   "José Luis Ruiz Carmona",
+   "PERSONA"
+  ],
+  [
+   "99999914P",
+   "DNI"
+  ],
+  [
+   "Fuenlabrada",
+   "LOCALIDAD"
+  ],
+  [
+   "+34 799 410 227",
+   "TELEFONO"
+  ],
+  [
+   "Adrián",
+   "PERSONA"
+  ],
+  [
+   "312/2026",
+   "EXPEDIENTE"
+  ],
+  [
+   "Benítez",
+   "PERSONA"
+  ],
+  [
+   "Fuentes",
+   "PERSONA"
+  ],
+  [
+   "Lucía",
+   "PERSONA"
+  ],
+  [
+   "José Luis",
+   "PERSONA"
+  ],
+  [
+   "Asociación Juvenil Barrio Vivo",
+   "CENTRO"
+  ],
+  [
+   "ES23 2038 3015 7021 8754 0006",
+   "IBAN"
+  ],
+  [
+   "Limpiezas Guadarrama S.L.",
+   "CENTRO"
+  ],
+  [
+   "Centro de Salud El Soto",
+   "CENTRO"
+  ],
+  [
+   "MÓSTOLES",
+   "LOCALIDAD"
+  ]
+ ],
+ "mismas": [
+  [
+   "María del Mar Fuentes Robledo",
+   "Fuentes"
+  ],
+  [
+   "Adrián Ruiz Fuentes",
+   "Adrián"
+  ],
+  [
+   "Lucía Ruiz Fuentes",
+   "Lucía"
+  ],
+  [
+   "José Luis Ruiz Carmona",
+   "José Luis"
+  ]
+ ],
+ "distintas": [
+  [
+   "Adrián Ruiz Fuentes",
+   "Lucía Ruiz Fuentes"
+  ],
+  [
+   "Adrián Ruiz Fuentes",
+   "José Luis Ruiz Carmona"
+  ],
+  [
+   "Lucía Ruiz Fuentes",
+   "José Luis Ruiz Carmona"
+  ],
+  [
+   "María del Mar Fuentes Robledo",
+   "Adrián Ruiz Fuentes"
+  ],
+  [
+   "María del Mar Fuentes Robledo",
+   "Lucía Ruiz Fuentes"
+  ]
+ ]
+}

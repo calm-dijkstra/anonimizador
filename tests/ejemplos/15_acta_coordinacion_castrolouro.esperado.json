@@ -1,0 +1,266 @@
+{
+ "datos": [
+  [
+   "Noelia Rey Castro",
+   "PERSONA"
+  ],
+  [
+   "Rey",
+   "PERSONA"
+  ],
+  [
+   "Noelia",
+   "PERSONA"
+  ],
+  [
+   "Xosé Manuel Seoane Rivas",
+   "PERSONA"
+  ],
+  [
+   "Seoane",
+   "PERSONA"
+  ],
+  [
+   "María José Brea Pazos",
+   "PERSONA"
+  ],
+  [
+   "María José Brea",
+   "PERSONA"
+  ],
+  [
+   "Anxo Castro Iglesias",
+   "PERSONA"
+  ],
+  [
+   "Anxo",
+   "PERSONA"
+  ],
+  [
+   "Olga Novo Sanmartín",
+   "PERSONA"
+  ],
+  [
+   "Novo",
+   "PERSONA"
+  ],
+  [
+   "Ramón Otero Fariña",
+   "PERSONA"
+  ],
+  [
+   "Otero Fariña",
+   "PERSONA"
+  ],
+  [
+   "Dolores Otero Lamas",
+   "PERSONA"
+  ],
+  [
+   "Lola",
+   "PERSONA"
+  ],
+  [
+   "Dolores",
+   "PERSONA"
+  ],
+  [
+   "Manuel Vázquez Ferreiro",
+   "PERSONA"
+  ],
+  [
+   "Manolo",
+   "PERSONA"
+  ],
+  [
+   "Iria Vázquez Otero",
+   "PERSONA"
+  ],
+  [
+   "Iria",
+   "PERSONA"
+  ],
+  [
+   "Brais Vázquez Otero",
+   "PERSONA"
+  ],
+  [
+   "Brais",
+   "PERSONA"
+  ],
+  [
+   "Carmen Lamas Bouzas",
+   "PERSONA"
+  ],
+  [
+   "Carmiña",
+   "PERSONA"
+  ],
+  [
+   "SS-CTL/2026/0158",
+   "EXPEDIENTE"
+  ],
+  [
+   "99999909A",
+   "DNI"
+  ],
+  [
+   "99999919J",
+   "DNI"
+  ],
+  [
+   "14/06/1988",
+   "FECHA_NAC"
+  ],
+  [
+   "2 de enero de 1984",
+   "FECHA_NAC"
+  ],
+  [
+   "05-09-2014",
+   "FECHA_NAC"
+  ],
+  [
+   "30.11.2017",
+   "FECHA_NAC"
+  ],
+  [
+   "58/12345678/45",
+   "NSS"
+  ],
+  [
+   "ES88 2100 0418 9223 3150 0020",
+   "IBAN"
+  ],
+  [
+   "+34 798 112 437",
+   "TELEFONO"
+  ],
+  [
+   "786 78 01 25",
+   "TELEFONO"
+  ],
+  [
+   "noelia.rey@castrolouro-ss.example.org",
+   "CORREO"
+  ],
+  [
+   "Avda. da Feira, 3, 36599",
+   "DIRECCION"
+  ],
+  [
+   "Rúa Xoán Lourido, 18, 2.º B",
+   "DIRECCION"
+  ],
+  [
+   "Castrolouro",
+   "LOCALIDAD"
+  ],
+  [
+   "Pontevedra",
+   "LOCALIDAD"
+  ],
+  [
+   "Brañalonga",
+   "LOCALIDAD"
+  ],
+  [
+   "Arcoxeán",
+   "LOCALIDAD"
+  ],
+  [
+   "Ribasoutelo",
+   "LOCALIDAD"
+  ],
+  [
+   "Ponteseixas",
+   "LOCALIDAD"
+  ],
+  [
+   "Centro de Saúde de Castrolouro",
+   "CENTRO"
+  ],
+  [
+   "CEIP Plurilingüe Rosalía de Castro",
+   "CENTRO"
+  ],
+  [
+   "Asociación Xuntos pola Terra",
+   "CENTRO"
+  ],
+  [
+   "Complexo Hospitalario Universitario de Ponteseixas",
+   "CENTRO"
+  ],
+  [
+   "Granitos de Castrolouro S.L.",
+   "CENTRO"
+  ]
+ ],
+ "mismas": [
+  [
+   "Noelia Rey Castro",
+   "Rey",
+   "Noelia"
+  ],
+  [
+   "Xosé Manuel Seoane Rivas",
+   "Seoane"
+  ],
+  [
+   "María José Brea Pazos",
+   "María José Brea"
+  ],
+  [
+   "Anxo Castro Iglesias",
+   "Anxo"
+  ],
+  [
+   "Olga Novo Sanmartín",
+   "Novo"
+  ],
+  [
+   "Ramón Otero Fariña",
+   "Otero Fariña"
+  ],
+  [
+   "Dolores Otero Lamas",
+   "Lola",
+   "Dolores"
+  ],
+  [
+   "Manuel Vázquez Ferreiro",
+   "Manolo"
+  ],
+  [
+   "Iria Vázquez Otero",
+   "Iria"
+  ],
+  [
+   "Brais Vázquez Otero",
+   "Brais"
+  ],
+  [
+   "Carmen Lamas Bouzas",
+   "Carmiña"
+  ]
+ ],
+ "distintas": [
+  [
+   "Ramón Otero Fariña",
+   "Dolores Otero Lamas"
+  ],
+  [
+   "Noelia Rey Castro",
+   "Anxo Castro Iglesias"
+  ],
+  [
+   "Iria Vázquez Otero",
+   "Brais Vázquez Otero"
+  ],
+  [
+   "Carmen Lamas Bouzas",
+   "Dolores Otero Lamas"
+  ]
+ ]
+}

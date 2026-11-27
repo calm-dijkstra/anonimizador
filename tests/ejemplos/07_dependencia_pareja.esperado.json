@@ -1,0 +1,13 @@
+{"datos": [
+ ["DEP-45-2025-00213", "EXPEDIENTE"], ["Ricardo Fuentes Albarracín", "PERSONA"], ["8 de julio de 1938", "FECHA_NAC"],
+ ["99999920Z", "DNI"], ["Amparo Lucena Baños", "PERSONA"], ["1942", "FECHA_NAC"], ["Z9999905Q", "DNI"],
+ ["Ctra. de Toledo, km 3, nº 15", "DIRECCION"], ["Burguillos de Toledo", "LOCALIDAD"], ["45112", "DIRECCION"],
+ ["775.31.77.08", "TELEFONO"], ["750-112-233", "TELEFONO"], ["m.fuentes.lucena@example.org", "CORREO"],
+ ["ES0921993518507975687390", "IBAN"], ["Ricardo", "PERSONA"], ["Amparo", "PERSONA"],
+ ["Mercedes Fuentes Lucena", "PERSONA"], ["Albacete", "LOCALIDAD"], ["Consultorio Local de Burguillos", "CENTRO"],
+ ["Clara Benítez", "PERSONA"], ["Fuentes", "PERSONA"], ["Hospital Nacional de Parapléjicos", "CENTRO"],
+ ["Residencia San José de Calasanz", "CENTRO"]
+],
+ "mismas": [["Ricardo Fuentes Albarracín", "Ricardo", "Fuentes"], ["Amparo Lucena Baños", "Amparo"]],
+ "distintas": [["Ricardo Fuentes Albarracín", "Mercedes Fuentes Lucena"]]
+}

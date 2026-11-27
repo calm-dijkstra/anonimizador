@@ -1,0 +1,267 @@
+/* Maqueta «Ajustes» al estilo de Configuración de Windows 11 (Fluent / WinUI SettingsCard).
+   Cabecera: la de la app. Vista de ajustes: paleta neutra tipo Mica, acento verde de la app. */
+:root {
+  /* app */
+  --accent: #2f6f5e; --accent-hover: #2a6454; --accent-press: #275d4f; --accent-text: #ffffff; --accent-soft: #e2efe9;
+  --ok: #2f6f5e; --warn: #9d5d00; --err: #c42b1c;
+  /* Fluent claro */
+  --mica: #f3f3f3; --bar: #ffffff; --card: #fbfbfb; --card-hover: #f6f6f6; --card-press: #f5f5f5;
+  --stroke: #e5e5e5; --stroke-strong: #d1d1d1; --stroke-btn-bottom: #c4c4c4;
+  --text: #1b1b1b; --text-2: #5d5d5d; --text-3: #8a8a8a; --text-dis: #a0a0a0;
+  --ctl: #fdfdfd; --ctl-hover: #f9f9f9; --ctl-dis: #f5f5f5;
+  --nav-sel: rgba(0,0,0,.055); --nav-hover: rgba(0,0,0,.035);
+  --info-bg: #f6f6f6; --info-ico: #2f6f5e; --warn-bg: #fff4ce; --warn-stroke: #f0d58a;
+  --flyout: #f9f9f9; --shadow-fly: 0 8px 16px rgba(0,0,0,.14);
+  --track: #c4c4c4;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #6cc3a8; --accent-hover: #64b39a; --accent-press: #5ba38c; --accent-text: #0e1a16; --accent-soft: #1d3530;
+    --ok: #6cc3a8; --warn: #fce100; --err: #ff99a4;
+    --mica: #202020; --bar: #1c1c1c; --card: #2b2b2b; --card-hover: #323232; --card-press: #282828;
+    --stroke: #1d1d1d; --stroke-strong: #3a3a3a; --stroke-btn-bottom: #333;
+    --text: #ffffff; --text-2: #cfcfcf; --text-3: #9d9d9d; --text-dis: #6e6e6e;
+    --ctl: #2d2d2d; --ctl-hover: #323232; --ctl-dis: #2a2a2a;
+    --nav-sel: rgba(255,255,255,.07); --nav-hover: rgba(255,255,255,.045);
+    --info-bg: #2b2b2b; --info-ico: #6cc3a8; --warn-bg: #433519; --warn-stroke: #5c4a1d;
+    --flyout: #2c2c2c; --shadow-fly: 0 8px 16px rgba(0,0,0,.4);
+    --track: #5a5a5a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --accent: #6cc3a8; --accent-hover: #64b39a; --accent-press: #5ba38c; --accent-text: #0e1a16; --accent-soft: #1d3530;
+  --ok: #6cc3a8; --warn: #fce100; --err: #ff99a4;
+  --mica: #202020; --bar: #1c1c1c; --card: #2b2b2b; --card-hover: #323232; --card-press: #282828;
+  --stroke: #1d1d1d; --stroke-strong: #3a3a3a; --stroke-btn-bottom: #333;
+  --text: #ffffff; --text-2: #cfcfcf; --text-3: #9d9d9d; --text-dis: #6e6e6e;
+  --ctl: #2d2d2d; --ctl-hover: #323232; --ctl-dis: #2a2a2a;
+  --nav-sel: rgba(255,255,255,.07); --nav-hover: rgba(255,255,255,.045);
+  --info-bg: #2b2b2b; --info-ico: #6cc3a8; --warn-bg: #433519; --warn-stroke: #5c4a1d;
+  --flyout: #2c2c2c; --shadow-fly: 0 8px 16px rgba(0,0,0,.4);
+  --track: #5a5a5a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--mica); color: var(--text); font: 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; border-radius: 4px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Cabecera de la app (como en el programa, 13 px) ---------- */
+.top {
+  display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: 4px 10px;
+  min-height: 40px; padding: 4px 10px; background: var(--bar); border-bottom: 1px solid var(--stroke-strong); font-size: 13px; line-height: 1.45;
+}
+.brand { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.logo { width: 22px; height: 22px; border-radius: 4px; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; flex: none; }
+.logo svg { width: 14px; height: 14px; stroke-width: 2; }
+.maq { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #8f5200; border: 1px solid #e7b766; background: #fff2d8; border-radius: 3px; padding: 0 4px; }
+.local { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--ok); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.local svg { width: 13px; height: 13px; stroke-width: 2; }
+.mode { justify-self: center; }
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1px; padding: 2px; background: var(--mica); border: 1px solid var(--stroke-strong); border-radius: 4px; }
+.seg button { border: 0; background: transparent; border-radius: 3px; padding: 3px 10px; font-weight: 600; font-size: 13px; min-height: 24px; color: var(--text-2); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-selected="true"] { background: var(--bar); color: var(--text); box-shadow: 0 0 0 1px var(--stroke-strong); }
+.mode button { min-width: 116px; }
+.mode button svg { width: 14px; height: 14px; stroke-width: 2; }
+.hbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 2px 10px; border-radius: 4px; border: 1px solid var(--stroke-strong); background: var(--bar); color: var(--accent); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+.hbtn svg { width: 14px; height: 14px; stroke-width: 2; }
+.hbtn:hover { background: var(--accent-soft); }
+.hbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+
+/* ---------- Ventana de ajustes: panel de navegación + página ---------- */
+.ajustes { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: calc(100vh - 41px); }
+.nav { padding: 8px 4px 80px 8px; display: flex; flex-direction: column; gap: 2px; }
+.nav-back { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent; color: var(--text); text-align: left; margin-bottom: 6px; }
+.nav-back:hover, .nav a:hover { background: var(--nav-hover); text-decoration: none; }
+.nav-sep { height: 1px; background: var(--stroke-strong); margin: 6px 8px; }
+.nav a { position: relative; display: flex; align-items: center; gap: 14px; height: 36px; padding: 0 12px; border-radius: 4px; color: var(--text); }
+.nav a svg { width: 18px; height: 18px; }
+.nav a[aria-current="page"] { background: var(--nav-sel); }
+/* la «píldora» de acento del elemento elegido */
+.nav a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 9px; width: 3px; height: 18px; border-radius: 2px; background: var(--accent); }
+.nav .abajo { margin-top: auto; }
+.nav .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hamb { display: none; }
+
+.pagina { padding: 20px 40px 96px 28px; min-width: 0; }
+.pagina > section[hidden] { display: none; }
+.pagina > section { max-width: 1000px; }
+h1.titulo { font: 600 28px/36px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin: 0 0 20px; display: flex; align-items: center; gap: 10px; }
+.grupo { font-weight: 600; font-size: 14px; margin: 28px 0 8px; }
+h1.titulo + .grupo, .infobar + .grupo { margin-top: 0; }
+.pila { display: grid; gap: 4px; }
+
+/* ---------- SettingsCard ---------- */
+.sc { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 16px; background: var(--card); border: 1px solid var(--stroke); border-radius: 6px; }
+.sc > svg.i, .exp-h > svg.i { width: 20px; height: 20px; color: var(--text); }
+.sc .tx { flex: 1; min-width: 0; display: grid; }
+.sc .t { color: var(--text); }
+.sc .d { font-size: 12px; line-height: 16px; color: var(--text-2); overflow-wrap: anywhere; }
+.sc .ctl { display: flex; align-items: center; gap: 12px; flex: none; }
+.sc.click { width: 100%; text-align: left; color: inherit; }
+.sc.click:hover { background: var(--card-hover); }
+.sc.click .ir { color: var(--text-2); }
+.sc.dis .t, .sc.dis > svg.i { color: var(--text-dis); }
+.mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 12px; user-select: all; }
+
+/* ---------- SettingsExpander ---------- */
+.exp { background: var(--card); border: 1px solid var(--stroke); border-radius: 6px; }
+.exp-h { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 16px; }
+.exp-h .tx { flex: 1; min-width: 0; display: grid; }
+.exp-h .t { color: var(--text); }
+.exp-h .d { font-size: 12px; line-height: 16px; color: var(--text-2); }
+.exp-h .ctl { display: flex; align-items: center; gap: 12px; }
+.chev { width: 32px; height: 32px; border: 0; border-radius: 4px; background: transparent; display: grid; place-items: center; color: var(--text); }
+.chev:hover { background: var(--nav-hover); }
+.chev svg { transition: transform .15s; }
+.exp-h[data-open="true"] .chev svg { transform: rotate(180deg); }
+.exp-c { border-top: 1px solid var(--stroke-strong); }
+.exp-c[hidden] { display: none; }
+.exp-r { display: flex; gap: 16px; padding: 12px 16px 12px 52px; align-items: baseline; }
+.exp-r + .exp-r { border-top: 1px solid var(--stroke-strong); }
+.exp-r .k { flex: 0 0 170px; font-weight: 600; }
+.exp-r .v { flex: 1; color: var(--text-2); }
+.exp-r ul { margin: 2px 0 0; padding-left: 18px; color: var(--text-2); }
+.exp-r[hidden] { display: none; }
+
+/* ---------- Controles WinUI ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; min-width: 96px; padding: 5px 12px; border-radius: 4px;
+  background: var(--ctl); color: var(--text); border: 1px solid var(--stroke-strong); border-bottom-color: var(--stroke-btn-bottom); white-space: nowrap; }
+.btn:hover { background: var(--ctl-hover); }
+.btn.acento { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+.btn.acento:hover { background: var(--accent-hover); }
+.btn.rojo { background: #c42b1c; color: #fff; border-color: transparent; }
+.btn[disabled] { background: var(--ctl-dis); color: var(--text-dis); border-color: var(--stroke-strong); cursor: not-allowed; }
+.btn svg { width: 16px; height: 16px; }
+.combo { appearance: none; -webkit-appearance: none; min-width: 160px; height: 32px; padding: 0 34px 0 11px; border-radius: 4px; border: 1px solid var(--stroke-strong); border-bottom-color: var(--stroke-btn-bottom);
+  background: var(--ctl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 14px; color: var(--text); }
+.combo:hover { background-color: var(--ctl-hover); }
+.combo option { background: var(--card); color: var(--text); }
+
+/* ToggleSwitch: «Activado/Desactivado» a la izquierda, los dos textos superpuestos (no se mueve) */
+.tg { display: inline-flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 0; color: var(--text); }
+.tg .est { display: grid; text-align: right; }
+.tg .est > span { grid-area: 1 / 1; }
+.tg[aria-checked="true"] .est .no, .tg[aria-checked="false"] .est .si { visibility: hidden; }
+.tg .pista { position: relative; width: 40px; height: 20px; border-radius: 10px; border: 1px solid var(--text-2); background: var(--ctl); flex: none; }
+.tg .pista::after { content: ""; position: absolute; top: 3px; left: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--text-2); transition: transform .12s, width .12s; }
+.tg[aria-checked="true"] .pista { background: var(--accent); border-color: var(--accent); }
+.tg[aria-checked="true"] .pista::after { transform: translateX(19px); background: var(--accent-text); }
+.tg:hover:not([aria-disabled="true"]) .pista::after { width: 14px; height: 14px; top: 2px; }
+.tg[aria-disabled="true"] { cursor: not-allowed; color: var(--text-dis); }
+.tg[aria-disabled="true"] .pista { border-color: var(--text-dis); background: transparent; }
+.tg[aria-disabled="true"] .pista::after { background: var(--text-dis); }
+
+/* InfoBar (aviso de directiva) */
+.infobar { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 6px; background: var(--info-bg); border: 1px solid var(--stroke-strong); margin-bottom: 16px; }
+.infobar svg { width: 18px; height: 18px; color: var(--info-ico); margin-top: 1px; }
+.infobar b { font-weight: 600; }
+.infobar[hidden] { display: none; }
+
+/* Estado de las actualizaciones (como la cabecera de Windows Update) */
+.hero { display: flex; align-items: center; gap: 20px; padding: 20px; background: var(--card); border: 1px solid var(--stroke); border-radius: 6px; }
+.capas { display: grid; flex: 1; min-width: 0; }
+.capas > * { grid-area: 1 / 1; }
+.capas > [data-off] { visibility: hidden; }
+.est-u { display: flex; gap: 16px; align-items: center; }
+.est-u .ico { width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.est-u .ico svg { width: 44px; height: 44px; stroke-width: 1.3; }
+.est-u .ico.ok { color: var(--ok); }
+.est-u .ico.av { color: var(--warn); }
+.est-u .ico.gr { color: var(--text-2); }
+.est-u h2 { margin: 0; font: 600 20px/28px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+.est-u p { margin: 2px 0 0; color: var(--text-2); font-size: 13px; }
+.barra { height: 4px; border-radius: 2px; background: var(--track); margin-top: 8px; max-width: 360px; overflow: hidden; }
+.barra > i { display: block; height: 100%; width: 45%; background: var(--accent); border-radius: 2px; }
+.ring { width: 36px; height: 36px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--accent); border-right-color: var(--accent); animation: giro 1s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+
+/* Flyout de confirmación (en la página, sin ventanas del navegador) */
+.ancla { position: relative; }
+.flyout { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 340px; max-width: calc(100vw - 32px); padding: 16px; background: var(--flyout); border: 1px solid var(--stroke-strong); border-radius: 8px; box-shadow: var(--shadow-fly); white-space: normal; }
+.flyout[hidden] { display: none; }
+.flyout b { display: block; font-weight: 600; margin-bottom: 4px; }
+.flyout p { margin: 0; font-size: 13px; color: var(--text-2); }
+.flyout .btns { display: flex; gap: 8px; margin-top: 16px; }
+.flyout .btns .btn { flex: 1; }
+
+/* Acerca de */
+.app-id { display: flex; align-items: center; gap: 16px; padding: 20px; background: var(--card); border: 1px solid var(--stroke); border-radius: 6px; }
+.app-id .logo { width: 56px; height: 56px; border-radius: 10px; }
+.app-id .logo svg { width: 32px; height: 32px; stroke-width: 1.6; }
+.app-id .tx { flex: 1; min-width: 0; }
+.app-id .nm { font: 600 20px/28px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+.app-id .vv { color: var(--text-2); font-size: 13px; user-select: text; }
+.swap { display: inline-grid; }
+.swap > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.swap > .off { visibility: hidden; }
+
+.aviso { min-height: 20px; margin: 8px 0 0; font-size: 12px; color: var(--ok); display: flex; align-items: center; gap: 6px; }
+.extern { color: var(--text-2); }
+
+/* Panel de la maqueta (no es parte del programa) */
+.dev { position: fixed; right: 12px; bottom: 12px; z-index: 60; background: #fff2d8; border: 1px solid #e7b766; color: #1f2328; border-radius: 6px; padding: 6px 10px; font-size: 12px; line-height: 1.4; display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; max-width: calc(100vw - 24px); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.dev b { color: #8f5200; }
+.dev select { font-size: 12px; border: 1px solid #e7b766; border-radius: 3px; background: #fff; color: #1f2328; padding: 1px 4px; }
+.dev .dseg { display: inline-flex; border: 1px solid #e7b766; border-radius: 3px; overflow: hidden; }
+.dev .dseg button { border: 0; background: #fff; color: #1f2328; font-size: 12px; padding: 1px 7px; }
+.dev .dseg button[aria-pressed="true"] { background: #8f5200; color: #fff; }
+
+/* ---------- Anchos: el panel se compacta a iconos y luego pasa a hamburguesa, como Windows ---------- */
+@media (max-width: 1279px) { .local .lt { display: none; } .local { padding: 3px 5px; } }
+@media (max-width: 1050px) { .hbtn .txt { display: none; } .maq { display: none; } }
+@media (max-width: 1007px) {
+  .ajustes { grid-template-columns: 56px minmax(0, 1fr); }
+  .nav { padding-right: 4px; }
+  .nav .lbl { display: none; }
+  .nav a, .nav-back { padding: 0; justify-content: center; }
+  .pagina { padding: 20px 20px 96px 16px; }
+}
+@media (max-width: 900px) { .brand .name { display: none; } .mode button { min-width: 0; } }
+@media (max-width: 700px) {
+  .top { padding: 6px 8px; grid-template-columns: 1fr auto auto; gap: 6px; }
+  .brand, .local { display: none; }
+  .mode { justify-self: start; }
+  .mode .num { display: none; }
+  .mode button { padding: 3px 6px; }
+}
+@media (max-width: 640px) {
+  .ajustes { grid-template-columns: minmax(0, 1fr); }
+  .nav { display: none; position: fixed; z-index: 50; top: 41px; left: 0; bottom: 0; width: 280px; background: var(--mica); border-right: 1px solid var(--stroke-strong); box-shadow: var(--shadow-fly); padding: 8px; }
+  .nav.abierto { display: flex; }
+  .nav .lbl { display: inline; }
+  .nav a, .nav-back { padding: 0 12px; justify-content: flex-start; }
+  .hamb { display: inline-grid; place-items: center; width: 40px; height: 36px; border: 0; border-radius: 4px; background: transparent; color: var(--text); }
+  .hamb:hover { background: var(--nav-hover); }
+  h1.titulo { font-size: 24px; line-height: 32px; }
+  .pagina { padding: 12px 12px 96px; }
+  .sc, .exp-h { flex-wrap: wrap; }
+  .sc.click { flex-wrap: nowrap; }
+  .sc.click .tx { flex-basis: auto; }
+  .app-id .tx { flex-basis: calc(100% - 72px); }
+  .app-id .btn { margin-left: 72px; }
+  .dev .dl { display: none; }
+  .sc .tx, .exp-h .tx { flex-basis: calc(100% - 40px); }
+  .sc .ctl, .exp-h .ctl { margin-left: 36px; }
+  .hero, .app-id { flex-wrap: wrap; }
+  .exp-r { flex-wrap: wrap; padding-left: 16px; }
+  .exp-r .k { flex-basis: 100%; }
+}
+@media (max-width: 480px) {
+  .help { display: none; }
+  .top { grid-template-columns: 1fr auto; }
+  .mode button { padding: 3px 5px; font-size: 12px; gap: 3px; }
+  .mode button svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ring { animation-duration: 3s !important; } }
+.exp.dis .exp-h .t, .exp.dis .exp-h > svg.i { color: var(--text-dis); }

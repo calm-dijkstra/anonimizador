@@ -1,0 +1,279 @@
+{
+ "datos": [
+  [
+   "RUIZ PEREA",
+   "PERSONA"
+  ],
+  [
+   "M.ª Carmen",
+   "PERSONA"
+  ],
+  [
+   "Mari Carmen Ruiz Perea",
+   "PERSONA"
+  ],
+  [
+   "VIDAL OSUNA",
+   "PERSONA"
+  ],
+  [
+   "Rafael",
+   "PERSONA"
+  ],
+  [
+   "r. vidal",
+   "PERSONA"
+  ],
+  [
+   "GARCÍA LÓPEZ",
+   "PERSONA"
+  ],
+  [
+   "Ana Isabel",
+   "PERSONA"
+  ],
+  [
+   "García",
+   "PERSONA"
+  ],
+  [
+   "MORENO GARCÍA",
+   "PERSONA"
+  ],
+  [
+   "José Antonio",
+   "PERSONA"
+  ],
+  [
+   "Pepe",
+   "PERSONA"
+  ],
+  [
+   "j. a. moreno",
+   "PERSONA"
+  ],
+  [
+   "Lucía",
+   "PERSONA"
+  ],
+  [
+   "lucía",
+   "PERSONA"
+  ],
+  [
+   "LÓPEZ RAMOS",
+   "PERSONA"
+  ],
+  [
+   "Rosario",
+   "PERSONA"
+  ],
+  [
+   "Charo",
+   "PERSONA"
+  ],
+  [
+   "charo",
+   "PERSONA"
+  ],
+  [
+   "DIALLO SOW",
+   "PERSONA"
+  ],
+  [
+   "Mamadou",
+   "PERSONA"
+  ],
+  [
+   "diallo",
+   "PERSONA"
+  ],
+  [
+   "MORENO SÁNCHEZ",
+   "PERSONA"
+  ],
+  [
+   "Antonio",
+   "PERSONA"
+  ],
+  [
+   "Gómez Lara",
+   "PERSONA"
+  ],
+  [
+   "2026-SEV-00912",
+   "EXPEDIENTE"
+  ],
+  [
+   "418/2026",
+   "EXPEDIENTE"
+  ],
+  [
+   "99999911-M",
+   "DNI"
+  ],
+  [
+   "99999917B",
+   "DNI"
+  ],
+  [
+   "Z9999909C",
+   "DNI"
+  ],
+  [
+   "11/04/1979",
+   "FECHA_NAC"
+  ],
+  [
+   "19/08/2009",
+   "FECHA_NAC"
+  ],
+  [
+   "02/12/2012",
+   "FECHA_NAC"
+  ],
+  [
+   "07-05-1951",
+   "FECHA_NAC"
+  ],
+  [
+   "25.03.1982",
+   "FECHA_NAC"
+  ],
+  [
+   "Pza. Padre Jerónimo de Córdoba, 9, 1º C, 41003",
+   "DIRECCION"
+  ],
+  [
+   "754 21 38 76",
+   "TELEFONO"
+  ],
+  [
+   "777-412-905",
+   "TELEFONO"
+  ],
+  [
+   "anaisabel.gl@example.com",
+   "CORREO"
+  ],
+  [
+   "ES40 0049 1500 5229 8765 4321",
+   "IBAN"
+  ],
+  [
+   "58 20981734 94",
+   "NSS"
+  ],
+  [
+   "SEVILLA",
+   "LOCALIDAD"
+  ],
+  [
+   "Sevilla",
+   "LOCALIDAD"
+  ],
+  [
+   "MACARENA",
+   "LOCALIDAD"
+  ],
+  [
+   "Macarena",
+   "LOCALIDAD"
+  ],
+  [
+   "Mieres",
+   "LOCALIDAD"
+  ],
+  [
+   "Dakar",
+   "LOCALIDAD"
+  ],
+  [
+   "Dos Hermanas",
+   "LOCALIDAD"
+  ],
+  [
+   "Polígono Sur",
+   "LOCALIDAD"
+  ],
+  [
+   "Triana",
+   "LOCALIDAD"
+  ],
+  [
+   "IES Albero del Sur",
+   "CENTRO"
+  ],
+  [
+   "CEIP Huerta del Pilar",
+   "CENTRO"
+  ],
+  [
+   "Hostelería Giralda Express S.L.",
+   "CENTRO"
+  ],
+  [
+   "Centro de Salud El Porvenir",
+   "CENTRO"
+  ]
+ ],
+ "mismas": [
+  [
+   "Mari Carmen Ruiz Perea",
+   "RUIZ PEREA",
+   "M.ª Carmen"
+  ],
+  [
+   "VIDAL OSUNA",
+   "Rafael",
+   "r. vidal"
+  ],
+  [
+   "GARCÍA LÓPEZ",
+   "Ana Isabel",
+   "García"
+  ],
+  [
+   "José Antonio",
+   "Pepe",
+   "j. a. moreno"
+  ],
+  [
+   "Lucía",
+   "lucía"
+  ],
+  [
+   "LÓPEZ RAMOS",
+   "Rosario",
+   "Charo",
+   "charo"
+  ],
+  [
+   "DIALLO SOW",
+   "Mamadou",
+   "diallo"
+  ],
+  [
+   "MORENO SÁNCHEZ",
+   "Antonio"
+  ]
+ ],
+ "distintas": [
+  [
+   "José Antonio",
+   "Antonio"
+  ],
+  [
+   "Ana Isabel",
+   "Lucía"
+  ],
+  [
+   "Ana Isabel",
+   "Rosario"
+  ],
+  [
+   "José Antonio",
+   "Lucía"
+  ]
+ ]
+}

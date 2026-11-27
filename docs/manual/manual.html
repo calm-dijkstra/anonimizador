@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrucciones del Anonimizador</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<div class="hoja">
+<!-- Instrucciones mínimas: el concepto y cómo arrancar. El funcionamiento detallado se aprende con el tutorial del programa. -->
+<header class="cabecera">
+  <svg class="icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2f6f5e"/><rect x="8" y="14" width="16" height="12" rx="2.5" fill="#fff"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></svg>
+  <div>
+    <h1>Instrucciones del Anonimizador</h1>
+    <p class="sub">Para pedir ayuda a una IA con un informe sin darle los datos personales.</p>
+  </div>
+</header>
+
+<section class="cap">
+<h2><span class="num">1</span>Qué es y para qué sirve</h2>
+<div class="recorrido">
+  <div><b>1. Anonimizar</b>Cargas el informe. El programa tapa nombres, DNI, direcciones, teléfonos…</div>
+  <div><b>2. Revisar</b>Miras lo que ha tapado. Quitas o añades lo que haga falta.</div>
+  <div class="ia"><b>3. La IA</b>Le pasas el texto tapado y te contesta.</div>
+  <div><b>4. Restaurar</b>Pegas la respuesta. El programa vuelve a poner cada dato real en su sitio.</div>
+</div>
+<p>Cada dato se cambia por una etiqueta, como <span class="etq">[K7Q-PERSONA_1]</span>, o por un nombre inventado. Las tres primeras letras son el <b>código del informe</b>: con él, al restaurar, el programa sabe sin dudas de qué informe viene la respuesta. Si la IA lo quita, lo intenta igual por el parecido del texto.</p>
+<p><b>Todo se queda en tu ordenador.</b> El programa funciona sin internet y no envía nada a ningún sitio. Lo único que sale es lo que tú copies en la IA.</p>
+</section>
+
+<section class="cap">
+<h2><span class="num">2</span>Ponerlo en marcha</h2>
+<p class="entrada">No hace falta instalar nada ni pedir permisos especiales. Te llega un archivo comprimido, <b>Anonimizador.zip</b>.</p>
+
+<h3>Descomprimir el zip</h3>
+<div class="par">
+  <div>
+    <ol class="pasos">
+      <li>Busca <b>Anonimizador.zip</b> con el Explorador de archivos. Normalmente estará en <b>Descargas</b>.</li>
+      <li>Pulsa sobre él con el <b>botón derecho</b> y elige <span class="ui">Extraer todo…</span></li>
+      <li>En la ventana que sale, escribe dónde dejarlo, por ejemplo <b>C:\Anonimizador</b>, y pulsa <span class="ui">Extraer</span>.</li>
+    </ol>
+    <p>No lo abras desde dentro del zip, sin descomprimir: no funcionaría.</p>
+  </div>
+  <div class="dibujos">
+  <figure class="dibujo">
+    <div class="win-menu">
+      <div class="it"><span class="ic">▢</span>Abrir</div>
+      <div class="it marca"><span class="ic">⇲</span>Extraer todo…<span class="n">2</span></div>
+      <div class="it"><span class="ic">☆</span>Anclar a Acceso rápido</div>
+      <div class="sep"></div>
+      <div class="it"><span class="ic">⋯</span>Mostrar más opciones</div>
+    </div>
+    <figcaption>Botón derecho sobre Anonimizador.zip.</figcaption>
+  </figure>
+  <figure class="dibujo">
+    <div class="win-dlg">
+      <div class="tit">Extraer carpetas comprimidas (en zip)</div>
+      <p class="grande">Seleccionar un destino y extraer archivos</p>
+      <p>Los archivos se extraerán en esta carpeta:</p>
+      <div class="fila"><span class="campo marca">C:\Anonimizador</span><span class="bt">Examinar…</span></div>
+      <p class="chk">☑ Mostrar los archivos extraídos al completar</p>
+      <div class="bts"><span class="bt prim marca"><span class="n">3</span>Extraer</span><span class="bt">Cancelar</span></div>
+    </div>
+    <figcaption>Dibujos aproximados de Windows: en tu pantalla pueden verse un poco distintos.</figcaption>
+  </figure>
+  </div>
+</div>
+<div class="caja ojo">
+  <span class="tit">Dónde ponerlo: fuera de OneDrive</span>
+  <p>Vale cualquier carpeta de tu ordenador que <b>no esté dentro de OneDrive</b>, como <b>C:\Anonimizador</b>. Lo que hay en OneDrive se copia a internet y, con tantos archivos, el programa iría lento o fallaría. Ojo: en muchos ordenadores el Escritorio y Documentos están en OneDrive (si ves una nube junto al nombre de la carpeta, está sincronizada).</p>
+</div>
+<p>Se crea la carpeta <b>Anonimizador</b>. Dentro están el programa, <b>Anonimizador.exe</b> (el icono verde con un candado), la carpeta <b>Ejemplos</b> y estas instrucciones.</p>
+
+<h3>Abrirlo la primera vez</h3>
+<p>Haz doble clic en <b>Anonimizador.exe</b>. La primera vez, Windows enseña un aviso azul: <b>«Windows protegió su PC»</b>. Sale con los programas que todavía no conoce; no quiere decir que tenga un virus. Pulsa <span class="ui">Más información</span> <span class="n">1</span> y después <span class="ui">Ejecutar de todas formas</span> <span class="n">2</span>. Solo pasa la primera vez.</p>
+<div class="smart">
+  <div class="ven"><span class="n">1</span>
+    <h4>Windows protegió su PC</h4>
+    <p>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida. Ejecutar esta aplicación puede poner en riesgo su PC.</p>
+    <p><span class="lnk marca">Más información</span></p>
+    <div class="bts"><span class="bt">No ejecutar</span></div>
+  </div>
+  <div class="ven"><span class="n">2</span>
+    <h4>Windows protegió su PC</h4>
+    <p>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida. Ejecutar esta aplicación puede poner en riesgo su PC.</p>
+    <p>Aplicación: Anonimizador.exe<br>Editor: Editor desconocido</p>
+    <div class="bts"><span class="bt marca">Ejecutar de todas formas</span><span class="bt">No ejecutar</span></div>
+  </div>
+</div>
+<p class="smart-pie">Dibujo aproximado del aviso. Si solo te deja pulsar «No ejecutar», tu ordenador tiene una norma que lo impide: habla con el servicio de informática.</p>
+<div class="par">
+  <div>
+    <p>Se abre la ventana del programa. Parece una página web, pero no usa internet. La primera vez tarda unos segundos en estar listo: verás <b>«Preparando el programa…»</b>. Mientras, ya puedes elegir el informe.</p>
+    <p>Para cerrarlo, cierra la ventana con la <b>X</b>.</p>
+  </div>
+  <figure><img src="img/arranque.png" alt="La ventana del programa preparándose"><figcaption>El primer arranque: «Preparando el programa…».</figcaption></figure>
+</div>
+
+<h3>Tenerlo a mano en el escritorio</h3>
+<div class="par">
+  <div>
+    <ol class="pasos">
+      <li>En la carpeta Anonimizador, pulsa con el <b>botón derecho</b> sobre <b>Anonimizador.exe</b>.</li>
+      <li>Elige <span class="ui">Mostrar más opciones</span>. En Windows 10 no hace falta: sale directamente el paso siguiente.</li>
+      <li>Elige <span class="ui">Enviar a</span> → <span class="ui">Escritorio (crear acceso directo)</span>.</li>
+    </ol>
+    <p>A partir de ahí, ábrelo desde el escritorio. No muevas <b>Anonimizador.exe</b> fuera de su carpeta: necesita lo que tiene al lado.</p>
+  </div>
+  <figure class="dibujo">
+    <div class="win-menu clasico">
+      <div class="it">Abrir</div>
+      <div class="it">Ejecutar como administrador</div>
+      <div class="sep"></div>
+      <div class="it marca">Enviar a<span class="fl">›</span></div>
+      <div class="it">Cortar</div>
+      <div class="it">Copiar</div>
+      <div class="it">Crear acceso directo</div>
+      <div class="it">Eliminar</div>
+      <div class="sub">
+        <div class="it">Carpeta comprimida (en zip)</div>
+        <div class="it marca">Escritorio (crear acceso directo)</div>
+        <div class="it">Documentos</div>
+        <div class="it">Destinatario de correo</div>
+      </div>
+    </div>
+    <figcaption>Tras «Mostrar más opciones»: «Enviar a» y «Escritorio (crear acceso directo)».</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="cap">
+<h2><span class="num">3</span>Aprende con el tutorial</h2>
+<div class="par">
+  <div>
+    <p>La forma de aprender a usarlo es el <b>tutorial</b>: pulsa <span class="ui">¿Cómo funciona?</span>, arriba en el programa (la primera vez también sale la tarjeta <b>«¿Primera vez?»</b>). Te lleva paso a paso con un informe inventado: anonimizar, revisar, llevarlo a la IA y restaurar. Nada de lo que hagas en él se guarda.</p>
+    <p>Para practicar por tu cuenta, junto al programa está la carpeta <b>Ejemplos</b>, con un informe y una respuesta de la IA inventados. Sus pasos están en el archivo <b>LEEME.txt</b> de esa carpeta.</p>
+  </div>
+  <figure><img src="img/tutorial-primera.png" alt="La tarjeta ¿Primera vez? y el botón ¿Cómo funciona?"><figcaption>El botón «¿Cómo funciona?» está siempre arriba.</figcaption></figure>
+</div>
+<figure class="media"><img src="img/anon-cargado.png" alt="Pantalla Anonimizar con un informe cargado"><figcaption>La pantalla principal con un informe cargado: a la izquierda el informe (con su código) y la forma de sustituir; en el centro, lo que se tapa; a la derecha, los datos detectados.</figcaption></figure>
+</section>
+
+<section class="cap">
+<h2><span class="num">4</span>Cuidados clave</h2>
+<ul class="cuidados">
+  <li><b>Revisa siempre lo marcado</b> antes de copiar nada a la IA. El programa puede pasar algo por alto, y tapar los nombres no siempre basta: la edad, el barrio o lo que cuenta el informe pueden delatar a alguien. Quita lo que la IA no necesite.</li>
+  <li><b>Pide a la IA que conserve las etiquetas tal cual, con su código.</b> Por ejemplo: <q>No cambies ni quites los textos entre corchetes, como [K7Q-PERSONA_1]: déjalos exactamente igual, con sus corchetes, su código y su número.</q></li>
+  <li><b>Los Word restaurados llevan los datos reales.</b> Guárdalos solo donde corresponda (no en OneDrive ni en carpetas que se copien a internet) y borra de Descargas lo que ya no te haga falta.</li>
+  <li><b>Para quitar el programa:</b> en <span class="ui">Ajustes</span> (el engranaje de arriba) › <span class="ui">Historial</span>, pulsa <span class="ui">Borrar todo</span> (borra las tablas con los datos reales) y después borra la carpeta Anonimizador.</li>
+</ul>
+</section>
+</div>
+</body>
+</html>

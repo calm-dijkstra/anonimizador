@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo instalar el Anonimizador</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+/* Guía de instalación: letra grande, frases cortas, un paso por fila con su dibujo. */
+body { font-size: 12.6pt; line-height: 1.45; }
+p { margin: 0 0 2mm; }
+.cabecera h1 { font-size: 25pt; }
+.cabecera .sub { font-size: 13pt; }
+.cabecera .icono { width: 17mm; height: 17mm; }
+.cabecera { margin-bottom: 4mm; padding-bottom: 3mm; }
+.intro { font-size: 13.4pt; line-height: 1.4; margin: 0 0 3.5mm; }
+h2 { font-size: 17pt; margin-bottom: 3mm; }
+
+/* ---------- El dibujo de por qué es seguro ---------- */
+.seguro { margin: 0 0 3mm; break-inside: avoid; }
+.seguro svg { display: block; width: 100%; height: auto; }
+.svg-txt { font-family: "Segoe UI", system-ui, sans-serif; }
+.leyenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 0 0 3mm; font-size: 10.6pt; line-height: 1.35; }
+.leyenda div { display: flex; gap: 1.8mm; align-items: flex-start; }
+.leyenda .n { flex: none; width: 6mm; height: 6mm; font-size: 10pt; margin-top: .3mm; }
+ul.claves { list-style: none; padding: 0; margin: 0 0 3mm; }
+ul.claves li { position: relative; padding-left: 10mm; margin-bottom: 1.4mm; font-size: 13.2pt; font-weight: 600; line-height: 1.35; }
+ul.claves li svg { position: absolute; left: 0; top: .4mm; width: 7mm; height: 7mm; }
+.caja { font-size: 12pt; }
+.caja.ojo p { margin: 0; }
+.caja.ojo { margin: 2mm 0 0; padding: 2.6mm 4.5mm; }
+
+/* ---------- Pasos ---------- */
+.paso { display: grid; grid-template-columns: 11mm 1fr 74mm; gap: 2mm 5mm; padding: 4mm 0; border-top: 1px solid var(--border); break-inside: avoid; align-items: start; }
+.paso:first-of-type { border-top: 0; }
+.paso .num { width: 10mm; height: 10mm; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 16pt; display: grid; place-items: center; }
+.paso h3 { font-size: 14.4pt; margin: 1.4mm 0 2mm; line-height: 1.25; }
+.paso p { font-size: 12.6pt; }
+.paso .por { color: var(--muted); font-size: 11.6pt; }
+.paso .dib { display: grid; gap: 3mm; justify-items: start; }
+.paso.ancho { grid-template-columns: 11mm 1fr; }
+.paso.ancho .dib { grid-column: 2; }
+.paso .ui { white-space: normal; }
+.paso .dib p { font-size: inherit; line-height: 1.4; margin: 0 0 2mm; }
+.paso.mas { grid-template-columns: 11mm 1fr 86mm; }
+.paso .win-menu.clasico { width: 32mm; }
+.paso .win-menu.clasico .sub { left: 31mm; top: 8.6mm; width: auto; white-space: nowrap; }
+
+/* dibujos pequeños propios de esta guía (los de Windows vienen de manual.css) */
+.web { width: 74mm; border: 1px solid #cfcfcf; border-radius: 2mm; overflow: hidden; font: 9pt "Segoe UI", sans-serif; box-shadow: 0 1mm 3mm rgba(0,0,0,.12); background: #fff; }
+.web .barra { background: #ececec; padding: 1.6mm 2.4mm; display: flex; align-items: center; gap: 2mm; }
+.web .barra .dir { flex: 1; background: #fff; border-radius: 3mm; padding: .8mm 2.6mm; color: #555; font-size: 8.4pt; white-space: nowrap; overflow: hidden; }
+.web .herr { display: flex; gap: 3mm; padding: 2mm 3mm; border-bottom: 1px solid #e6e6e6; }
+.web .herr .bt { padding: 1mm 2.4mm; border-radius: 1mm; display: inline-flex; gap: 1.4mm; align-items: center; }
+.web .herr .bt svg { width: 3.8mm; height: 3.8mm; }
+.web .herr .marca { background: #e6eef8; outline: 2.4pt solid #ff9a4d; outline-offset: .5mm; font-weight: 600; }
+.web .fich { display: flex; align-items: center; gap: 3mm; padding: 4mm 4mm 5mm; font-size: 10pt; font-weight: 600; }
+.web .fich svg { width: 11mm; height: 11mm; }
+.bajada { display: flex; align-items: center; gap: 2.4mm; font: 9.4pt "Segoe UI", sans-serif; background: #fff; border: 1px solid #d6d6d6; border-radius: 2mm; padding: 2mm 3mm; box-shadow: 0 1mm 3mm rgba(0,0,0,.1); }
+.bajada svg { width: 7mm; height: 7mm; flex: none; }
+.bajada small { display: block; color: #666; font-size: 8.4pt; }
+
+.win-menu .it.marca { font-weight: 600; }
+.win-dlg.props { width: 74mm; }
+.win-dlg.props .seg { display: grid; grid-template-columns: auto 1fr; gap: 1mm 3mm; align-items: start; border-top: 1px solid #e2e2e2; padding-top: 2.4mm; margin-bottom: 3mm; }
+.win-dlg.props .seg .chk { grid-column: 2; display: inline-block; padding: .6mm 1.6mm; justify-self: start; }
+.win-dlg .bts .bt.prim { color: #fff; }
+.paso .dibujos .win-dlg { width: 74mm; }
+
+.explorador { width: 74mm; font: 9.2pt "Segoe UI", sans-serif; background: #fff; border: 1px solid #cfcfcf; border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(0,0,0,.12); overflow: hidden; }
+.explorador .ruta { background: #f3f3f3; padding: 1.6mm 3mm; color: #444; border-bottom: 1px solid #e2e2e2; font-size: 8.8pt; }
+.explorador .fila { display: flex; align-items: center; gap: 2.4mm; padding: 1.3mm 3mm; position: relative; }
+.explorador .fila svg { width: 5.4mm; height: 5.4mm; flex: none; }
+.explorador .fila.marca { background: #e6eef8; outline: 2.4pt solid #ff9a4d; outline-offset: -.6mm; font-weight: 600; }
+.explorador .fila .clic { margin-left: auto; color: var(--nota); font-weight: 700; font-size: 8.6pt; }
+
+.smart.peque { grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+.smart.peque .ven { min-height: 46mm; font-size: 8.4pt; padding: 4mm 4mm 3.4mm; }
+.smart.peque .ven h4 { font-size: 12pt; padding-right: 7mm; }
+.smart.peque .editor { background: #fff; color: #222; border: 1px solid #cfcfcf; box-shadow: 0 1mm 3mm rgba(0,0,0,.12); }
+.smart.peque .editor h4 { font: 600 10pt "Segoe UI", sans-serif; color: #222; margin-bottom: 2mm; }
+.smart.peque .editor .bt { border-color: #bdbdbd; background: #f7f7f7; }
+.smart.peque .editor .n { border-color: #fff; }
+.smart.peque .editor .ic { float: left; width: 8mm; height: 8mm; margin: 0 2.4mm 1mm 0; }
+
+.ventana { width: 74mm; font: 9.4pt "Segoe UI", sans-serif; background: #fff; border: 1px solid #cfcfcf; border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(0,0,0,.12); overflow: hidden; }
+.ventana .tit { display: flex; align-items: center; gap: 2mm; padding: 1.6mm 3mm; background: #f3f3f3; border-bottom: 1px solid #e2e2e2; font-weight: 600; }
+.ventana .tit svg { width: 4.6mm; height: 4.6mm; }
+.ventana .tit .x { margin-left: auto; font-weight: 400; color: #666; }
+.ventana .cuerpo { display: flex; align-items: center; gap: 3mm; justify-content: center; padding: 8mm 3mm; color: #3a4048; font-size: 10.4pt; }
+.ventana .cuerpo svg { width: 7mm; height: 7mm; }
+
+/* ---------- Más adelante y si algo falla ---------- */
+.luego { display: grid; grid-template-columns: 14mm 1fr; gap: 4mm; padding: 3mm 0; border-top: 1px solid var(--border); break-inside: avoid; }
+.luego > svg { width: 14mm; height: 14mm; }
+.luego h3 { margin: .6mm 0 1.6mm; font-size: 14pt; }
+.luego ol { margin: 0 0 2mm; padding-left: 6mm; }
+.luego li { margin-bottom: .8mm; }
+.caja.falla { background: #f4f3ef; border: 1px solid var(--border); border-left: 2mm solid var(--muted); padding: 4mm 5mm; }
+.caja.falla .tit { font-size: 14pt; color: var(--text); margin-bottom: 2mm; }
+.caja.falla p { margin: 0 0 2mm; }
+.caja.falla dt { font-weight: 700; margin-top: 2.4mm; }
+.caja.falla dd { margin: .4mm 0 0 0; }
+h2.otra { margin-top: 5mm; }
+</style>
+</head>
+<body>
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-app" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2f6f5e"/><rect x="8" y="14" width="16" height="12" rx="2.5" fill="#fff"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.6"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 32 32"><path d="M3 7a2 2 0 0 1 2-2h8l3 3h11a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#f2c94c" stroke="#b58a12" stroke-width="1.2"/><rect x="14" y="8" width="4" height="19" fill="#7a5c0c"/><path d="M14 10h4M14 13h4M14 16h4M14 19h4" stroke="#f2c94c" stroke-width="1.2"/><rect x="13" y="20" width="6" height="5" rx="1" fill="#555"/></symbol>
+  <symbol id="i-carpeta" viewBox="0 0 32 32"><path d="M3 7a2 2 0 0 1 2-2h8l3 3h11a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#f2c94c" stroke="#b58a12" stroke-width="1.2"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#c0392b" stroke-width="1.6"/><path d="M20 3v6h6" fill="none" stroke="#c0392b" stroke-width="1.6"/><rect x="4" y="15" width="17" height="8" rx="1.5" fill="#c0392b"/><text x="12.5" y="21.4" font-family="Segoe UI, sans-serif" font-size="6.4" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></symbol>
+  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5 12.6 12 15 7-2.4 12-7.5 12-15V7z" fill="#2f6f5e"/><path d="m10 16 4.5 4.5L22.5 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#d6dfdb" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#2f6f5e" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="hoja">
+<header class="cabecera">
+  <svg class="icono"><use href="#i-app"/></svg>
+  <div>
+    <h1>Cómo instalar el Anonimizador</h1>
+    <p class="sub">Y por qué es seguro usarlo con ChatGPT.</p>
+  </div>
+</header>
+
+<p class="intro">El Anonimizador cambia los nombres de un informe por etiquetas. Así puedes pedir ayuda a ChatGPT sin darle datos de nadie. Después, vuelve a poner los nombres en su respuesta.</p>
+
+<section class="cap" style="margin-top:0">
+<h2>Por qué es seguro</h2>
+<figure class="seguro">
+<svg viewBox="0 32 1000 733" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Los nombres de verdad se quedan en tu ordenador; a ChatGPT solo le llega el texto con etiquetas, que tú copias y pegas.">
+  <defs>
+    <marker id="pv" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 11 6 1 11z" fill="#2f6f5e"/></marker>
+    <marker id="po" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M1 1 11 6 1 11z" fill="#c2410c"/></marker>
+    <marker id="pg" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 11 6 1 11z" fill="#b3b7bd"/></marker>
+    <!-- un papel -->
+    <g id="papel">
+      <path d="M0 0h140l30 30v170H0z" fill="#fff" stroke="#7d828a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M140 0v30h30" fill="#ece9e1" stroke="#7d828a" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="14" y="48" width="118" height="7" rx="3.5" fill="#d9d5cc"/>
+      <rect x="14" y="108" width="140" height="7" rx="3.5" fill="#d9d5cc"/>
+      <rect x="14" y="121" width="96" height="7" rx="3.5" fill="#d9d5cc"/>
+    </g>
+    <g id="anon">
+      <rect width="100" height="100" rx="22" fill="#2f6f5e"/>
+      <rect x="25" y="44" width="50" height="38" rx="7" fill="#fff"/>
+      <path d="M34 44V34a16 16 0 0 1 32 0v10" fill="none" stroke="#fff" stroke-width="8"/>
+      <circle cx="50" cy="60" r="5" fill="#2f6f5e"/><rect x="47.5" y="61" width="5" height="11" rx="2" fill="#2f6f5e"/>
+    </g>
+    <g id="num"><circle r="17" fill="#d9480f" stroke="#fff" stroke-width="3"/></g>
+  </defs>
+
+  <!-- ===== El ordenador: borde con candado y una sola puerta ===== -->
+  <path d="M600 215V117q0-22-22-22H37q-22 0-22 22v621q0 22 22 22h541q22 0 22-22V655" fill="#f1f7f3" stroke="#2f6f5e" stroke-width="4.5" stroke-dasharray="16 10" stroke-linecap="round"/>
+  <rect x="592" y="204" width="16" height="14" rx="3" fill="#2f6f5e"/>
+  <rect x="592" y="652" width="16" height="14" rx="3" fill="#2f6f5e"/>
+  <rect x="30" y="71" width="232" height="48" rx="24" fill="#2f6f5e"/>
+  <g transform="translate(50 79)">
+    <rect x="0" y="12" width="24" height="19" rx="4" fill="#fff"/>
+    <path d="M5 12V8a7 7 0 0 1 14 0v4" fill="none" stroke="#fff" stroke-width="3.6"/>
+  </g>
+  <text class="svg-txt" x="86" y="104" font-size="25" font-weight="700" fill="#fff">Tu ordenador</text>
+
+  <!-- ===== Flecha tachada: el programa no sale a internet ===== -->
+  <path d="M310 180V80q0-28 28-28h518q28 0 28 28v250" fill="none" stroke="#b3b7bd" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round" marker-end="url(#pg)"/>
+  <circle cx="310" cy="95" r="23" fill="#fff" stroke="#c62828" stroke-width="5"/>
+  <path d="M297 82l26 26M323 82l-26 26" stroke="#c62828" stroke-width="5.5" stroke-linecap="round"/>
+  <text class="svg-txt" x="345" y="88" font-size="22" font-weight="700" fill="#b71c1c">El programa no se conecta a internet</text>
+
+  <!-- ===== Fila de ida ===== -->
+  <use href="#papel" x="40" y="135"/>
+  <text class="svg-txt" x="54" y="167" font-size="19" font-weight="700" fill="#1f2328">Tu informe</text>
+  <rect x="52" y="200" width="146" height="34" rx="7" fill="#ffe0c2"/>
+  <text class="svg-txt" x="125" y="223.5" font-size="19" font-weight="600" fill="#8a3200" text-anchor="middle">María López</text>
+  <rect x="52" y="270" width="146" height="56" rx="7" fill="#ffe0c2"/>
+  <text class="svg-txt" x="125" y="293" font-size="18" font-weight="600" fill="#8a3200" text-anchor="middle">Colegio</text>
+  <text class="svg-txt" x="125" y="316" font-size="18" font-weight="600" fill="#8a3200" text-anchor="middle">San Isidro</text>
+
+  <path d="M216 235h34" stroke="#2f6f5e" stroke-width="5" marker-end="url(#pv)"/>
+  <use href="#anon" x="260" y="185"/>
+  <text class="svg-txt" x="310" y="313" font-size="19" font-weight="700" fill="#2f6f5e" text-anchor="middle">Anonimizador</text>
+  <path d="M366 235h34" stroke="#2f6f5e" stroke-width="5" marker-end="url(#pv)"/>
+
+  <use href="#papel" x="410" y="135"/>
+  <text class="svg-txt" x="424" y="167" font-size="19" font-weight="700" fill="#1f2328">Sin nombres</text>
+  <rect x="422" y="200" width="146" height="34" rx="7" fill="#dbe7ff"/>
+  <text x="495" y="223" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#1c4b9e" text-anchor="middle">[PERSONA_1]</text>
+  <rect x="422" y="270" width="146" height="34" rx="7" fill="#dbe7ff"/>
+  <text x="495" y="293" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#1c4b9e" text-anchor="middle">[CENTRO_1]</text>
+
+  <!-- ===== La tabla, bajo llave ===== -->
+  <path d="M310 322v20M310 488v90" stroke="#7d828a" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+  <g transform="translate(268 346)">
+    <rect width="84" height="70" rx="9" fill="#5b6470"/>
+    <rect x="8" y="8" width="68" height="54" rx="5" fill="#737d8a"/>
+    <circle cx="42" cy="35" r="14" fill="#c9ced6"/><circle cx="42" cy="35" r="5" fill="#5b6470"/>
+    <path d="M42 21v6M42 43v6M28 35h6M50 35h6" stroke="#5b6470" stroke-width="2.4"/>
+    <rect x="8" y="70" width="14" height="6" rx="2" fill="#5b6470"/><rect x="62" y="70" width="14" height="6" rx="2" fill="#5b6470"/>
+  </g>
+  <text class="svg-txt" x="310" y="452" font-size="21" font-weight="700" fill="#1f2328" text-anchor="middle">La tabla de nombres se queda aquí,</text>
+  <text class="svg-txt" x="310" y="478" font-size="21" font-weight="700" fill="#1f2328" text-anchor="middle">guardada bajo llave.</text>
+
+  <!-- ===== Fila de vuelta ===== -->
+  <use href="#papel" x="410" y="535"/>
+  <text class="svg-txt" x="424" y="567" font-size="19" font-weight="700" fill="#1f2328">Respuesta</text>
+  <rect x="422" y="600" width="146" height="34" rx="7" fill="#dbe7ff"/>
+  <text x="495" y="623" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#1c4b9e" text-anchor="middle">[PERSONA_1]</text>
+  <rect x="422" y="670" width="146" height="34" rx="7" fill="#dbe7ff"/>
+  <text x="495" y="693" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#1c4b9e" text-anchor="middle">[CENTRO_1]</text>
+
+  <path d="M404 635h-34" stroke="#2f6f5e" stroke-width="5" marker-end="url(#pv)"/>
+  <use href="#anon" x="260" y="585"/>
+  <text class="svg-txt" x="310" y="713" font-size="19" font-weight="700" fill="#2f6f5e" text-anchor="middle">Anonimizador</text>
+  <path d="M254 635h-34" stroke="#2f6f5e" stroke-width="5" marker-end="url(#pv)"/>
+
+  <use href="#papel" x="40" y="535"/>
+  <text class="svg-txt" x="54" y="567" font-size="19" font-weight="700" fill="#1f2328">Con nombres</text>
+  <rect x="52" y="600" width="146" height="34" rx="7" fill="#ffe0c2"/>
+  <text class="svg-txt" x="125" y="623.5" font-size="19" font-weight="600" fill="#8a3200" text-anchor="middle">María López</text>
+  <rect x="52" y="670" width="146" height="56" rx="7" fill="#ffe0c2"/>
+  <text class="svg-txt" x="125" y="693" font-size="18" font-weight="600" fill="#8a3200" text-anchor="middle">Colegio</text>
+  <text class="svg-txt" x="125" y="716" font-size="18" font-weight="600" fill="#8a3200" text-anchor="middle">San Isidro</text>
+
+  <!-- ===== Tú, en la puerta ===== -->
+  <path d="M584 232C622 236 636 268 640 300" fill="none" stroke="#c2410c" stroke-width="5" stroke-linecap="round" marker-end="url(#po)"/>
+  <path d="M708 352C742 340 770 345 800 366" fill="none" stroke="#c2410c" stroke-width="5" stroke-linecap="round" marker-end="url(#po)"/>
+  <path d="M800 500C772 520 744 520 712 504" fill="none" stroke="#c2410c" stroke-width="5" stroke-linecap="round" marker-end="url(#po)"/>
+  <path d="M624 520C612 560 604 600 586 624" fill="none" stroke="#c2410c" stroke-width="5" stroke-linecap="round" marker-end="url(#po)"/>
+  <g>
+    <!-- cuerpo -->
+    <path d="M622 410q38-20 76 0l10 104q-48 14-96 0z" fill="#e07a5f" stroke="#a8513a" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- brazos -->
+    <path d="M628 418q-22 30-14 64" fill="none" stroke="#e07a5f" stroke-width="15" stroke-linecap="round"/>
+    <path d="M692 418q24 -20 22 -60" fill="none" stroke="#e07a5f" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="614" cy="486" r="10" fill="#f2c6a0"/>
+    <circle cx="713" cy="352" r="10" fill="#f2c6a0"/>
+    <!-- cabeza -->
+    <path d="M622 360q-4-52 38-54q42 2 38 54q-4 22-12 30h-52q-8-8-12-30z" fill="#7a5240"/>
+    <circle cx="660" cy="362" r="28" fill="#f2c6a0"/>
+    <path d="M632 356q4-30 28-30q24 0 28 30q-14-12-28-14q-16 2-28 14z" fill="#7a5240"/>
+    <circle cx="650" cy="364" r="3.2" fill="#3b2a22"/><circle cx="670" cy="364" r="3.2" fill="#3b2a22"/>
+    <path d="M650 376q10 9 20 0" fill="none" stroke="#3b2a22" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="643" cy="374" r="4" fill="#f0a98a" opacity=".8"/><circle cx="677" cy="374" r="4" fill="#f0a98a" opacity=".8"/>
+  </g>
+  <text class="svg-txt" x="745" y="425" font-size="34" font-weight="800" fill="#c2410c" text-anchor="middle">Tú</text>
+  <text class="svg-txt" x="668" y="562" font-size="20" font-weight="700" fill="#c2410c" text-anchor="middle">copias</text>
+  <text class="svg-txt" x="668" y="585" font-size="20" font-weight="700" fill="#c2410c" text-anchor="middle">y pegas</text>
+
+  <!-- ===== La nube ===== -->
+  <g stroke="#6b7a90" stroke-width="5">
+    <circle cx="840" cy="440" r="52"/><circle cx="900" cy="395" r="64"/><circle cx="952" cy="448" r="42"/><circle cx="895" cy="470" r="55"/>
+  </g>
+  <g fill="#eef2f8">
+    <circle cx="840" cy="440" r="52"/><circle cx="900" cy="395" r="64"/><circle cx="952" cy="448" r="42"/><circle cx="895" cy="470" r="55"/>
+  </g>
+  <text class="svg-txt" x="893" y="432" font-size="32" font-weight="800" fill="#1f2328" text-anchor="middle">ChatGPT</text>
+  <text class="svg-txt" x="893" y="462" font-size="20" fill="#3a4048" text-anchor="middle">(en internet)</text>
+  <rect x="838" y="478" width="112" height="28" rx="6" fill="#dbe7ff"/>
+  <text x="894" y="498" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#1c4b9e" text-anchor="middle">[PERSONA_1]</text>
+  <text class="svg-txt" x="893" y="565" font-size="20" font-weight="700" fill="#1c4b9e" text-anchor="middle">Solo ve</text>
+  <text class="svg-txt" x="893" y="589" font-size="20" font-weight="700" fill="#1c4b9e" text-anchor="middle">etiquetas</text>
+
+  <!-- ===== Números del recorrido ===== -->
+  <use href="#num" x="260" y="186"/><text class="svg-txt" x="260" y="193" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+  <use href="#num" x="757" y="333"/><text class="svg-txt" x="757" y="340" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+  <use href="#num" x="757" y="537"/><text class="svg-txt" x="757" y="544" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+  <use href="#num" x="360" y="586"/><text class="svg-txt" x="360" y="593" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+</svg>
+</figure>
+<div class="leyenda">
+  <div><span class="n">1</span><span>El programa cambia los nombres por etiquetas.</span></div>
+  <div><span class="n">2</span><span>Tú copias ese texto y lo pegas en ChatGPT.</span></div>
+  <div><span class="n">3</span><span>Copias su respuesta y la pegas en el programa.</span></div>
+  <div><span class="n">4</span><span>El programa vuelve a poner los nombres.</span></div>
+</div>
+<ul class="claves">
+  <li><svg><use href="#i-escudo"/></svg>Los nombres de verdad no salen nunca de tu ordenador.</li>
+  <li><svg><use href="#i-escudo"/></svg>A ChatGPT solo le llega lo que tú pegas, y ya va sin nombres.</li>
+  <li><svg><use href="#i-escudo"/></svg>Al volver, el programa pone los nombres en su sitio, aquí, en tu ordenador.</li>
+</ul>
+<div class="caja ojo">
+  <span class="tit">Lo único que te toca a ti</span>
+  <p>Antes de pegar, lee el texto. Mira que no quede nada que diga quién es: una edad, un barrio, un apodo… El programa te enseña el texto antes de copiarlo.</p>
+</div>
+</section>
+
+<section class="cap salto">
+<h2>Instalarlo, paso a paso</h2>
+<p class="intro" style="margin-bottom:2mm">No hace falta pedir permisos. Solo hay que bajarlo, descomprimirlo y abrirlo.</p>
+
+<div class="paso">
+  <div class="num">1</div>
+  <div>
+    <h3>Descárgalo</h3>
+    <p>Abre el enlace que te han mandado.</p>
+    <p>Pulsa <span class="ui">Descargar</span>.</p>
+    <p class="por">Se guarda el archivo <b>Anonimizador.zip</b> en tu carpeta <b>Descargas</b>.</p>
+  </div>
+  <div class="dib">
+    <div class="web">
+      <div class="barra"><span class="dir">El enlace que te han mandado</span></div>
+      <div class="herr"><span class="bt marca"><svg><use href="#i-bajar"/></svg>Descargar</span><span class="bt">Compartir</span></div>
+      <div class="fich"><svg><use href="#i-zip"/></svg>Anonimizador.zip</div>
+    </div>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="num">2</div>
+  <div>
+    <h3>Desbloquéalo</h3>
+    <p>Abre la carpeta <b>Descargas</b>.</p>
+    <p>Pulsa con el <b>botón derecho</b> sobre <b>Anonimizador.zip</b> y elige <span class="ui">Propiedades</span>.</p>
+    <p>Abajo, marca <span class="ui">Desbloquear</span>. Pulsa <span class="ui">Aceptar</span>.</p>
+    <p class="por">Así Windows no pone pegas al abrirlo. Si no ves la casilla <b>Desbloquear</b>, no pasa nada: sigue.</p>
+  </div>
+  <div class="dib">
+    <div class="win-menu">
+      <div class="it"><span class="ic">▢</span>Abrir</div>
+      <div class="it"><span class="ic">⇲</span>Extraer todo…</div>
+      <div class="it"><span class="ic">☆</span>Anclar a Acceso rápido</div>
+      <div class="it marca"><span class="ic">ⓘ</span>Propiedades</div>
+    </div>
+    <div class="win-dlg props">
+      <div class="tit">Propiedades: Anonimizador.zip</div>
+      <div class="seg">
+        <span>Seguridad:</span>
+        <span>Este archivo procede de otro equipo y podría bloquearse para ayudar a proteger el equipo.</span>
+        <span class="chk marca">☑ Desbloquear</span>
+      </div>
+      <div class="bts"><span class="bt prim marca">Aceptar</span><span class="bt">Cancelar</span><span class="bt">Aplicar</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="num">3</div>
+  <div>
+    <h3>Descomprímelo</h3>
+    <p>Botón derecho sobre <b>Anonimizador.zip</b> otra vez. Elige <span class="ui">Extraer todo…</span></p>
+    <p>Donde pone la carpeta, escribe <b>C:\Anonimizador</b>. Pulsa <span class="ui">Extraer</span>.</p>
+    <p class="por">No lo pongas en OneDrive: con tantos archivos, el programa iría lento. Ojo, a veces Documentos y el Escritorio están en OneDrive.</p>
+  </div>
+  <div class="dib">
+    <div class="win-menu">
+      <div class="it"><span class="ic">▢</span>Abrir</div>
+      <div class="it marca"><span class="ic">⇲</span>Extraer todo…</div>
+      <div class="it"><span class="ic">☆</span>Anclar a Acceso rápido</div>
+      <div class="it"><span class="ic">ⓘ</span>Propiedades</div>
+    </div>
+    <div class="win-dlg props">
+      <div class="tit">Extraer carpetas comprimidas (en zip)</div>
+      <p>Los archivos se extraerán en esta carpeta:</p>
+      <div class="fila"><span class="campo marca">C:\Anonimizador</span><span class="bt">Examinar…</span></div>
+      <div class="bts"><span class="bt prim marca">Extraer</span><span class="bt">Cancelar</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="num">4</div>
+  <div>
+    <h3>Ábrelo</h3>
+    <p>Se abre la carpeta <b>Anonimizador</b>. Dentro hay otra con el mismo nombre: ábrela también.</p>
+    <p>Haz <b>doble clic</b> en <b>Anonimizador.exe</b>. Es el icono verde con un candado.</p>
+  </div>
+  <div class="dib">
+    <div class="explorador">
+      <div class="ruta">C:\Anonimizador\Anonimizador</div>
+      <div class="fila"><svg><use href="#i-carpeta"/></svg>_internal</div>
+      <div class="fila"><svg><use href="#i-carpeta"/></svg>Ejemplos</div>
+      <div class="fila marca"><svg><use href="#i-app"/></svg>Anonimizador.exe<span class="clic">doble clic</span></div>
+      <div class="fila"><svg><use href="#i-pdf"/></svg>Instrucciones del Anonimizador.pdf</div>
+    </div>
+  </div>
+</div>
+
+<div class="paso ancho">
+  <div class="num">5</div>
+  <div>
+    <h3>Si Windows enseña un aviso</h3>
+    <p>Puede salir un aviso azul: <b>«Windows protegió su PC»</b>. Pulsa <span class="ui">Más información</span> y después <span class="ui">Ejecutar de todas formas</span>.</p>
+    <p>O puede salir otro: <b>«No se puede comprobar el editor»</b>. Pulsa <span class="ui">Ejecutar</span>.</p>
+    <p class="por">Es normal. Sale porque el programa no está «firmado» por una empresa. No quiere decir que tenga un virus. Si hiciste el paso 2, lo normal es que no salga.</p>
+  </div>
+  <div class="dib">
+    <div class="smart peque">
+      <div class="ven"><span class="n">1</span>
+        <h4>Windows protegió su PC</h4>
+        <p>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</p>
+        <p><span class="lnk marca">Más información</span></p>
+        <div class="bts"><span class="bt">No ejecutar</span></div>
+      </div>
+      <div class="ven"><span class="n">2</span>
+        <h4>Windows protegió su PC</h4>
+        <p>Aplicación: Anonimizador.exe<br>Editor: Editor desconocido</p>
+        <div class="bts"><span class="bt marca">Ejecutar de todas formas</span><span class="bt">No ejecutar</span></div>
+      </div>
+      <div class="ven editor">
+        <h4>Advertencia de seguridad</h4>
+        <p>No se puede comprobar el editor. ¿Está seguro de que desea ejecutar este software?</p>
+        <p>Nombre: Anonimizador.exe<br>Editor: Editor desconocido</p>
+        <div class="bts"><span class="bt marca">Ejecutar</span><span class="bt">Cancelar</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paso">
+  <div class="num">6</div>
+  <div>
+    <h3>La primera vez, espera un poco</h3>
+    <p>La primera vez tarda en abrir. Está preparando el detector de nombres.</p>
+    <p>Verás <b>«Preparando el programa…»</b>. Espera. Las siguientes veces irá más rápido.</p>
+  </div>
+  <div class="dib">
+    <div class="ventana">
+      <div class="tit"><svg><use href="#i-app"/></svg>Anonimizador<span class="x">✕</span></div>
+      <div class="cuerpo"><svg><use href="#i-gira"/></svg>Preparando el programa…</div>
+    </div>
+  </div>
+</div>
+
+<div class="paso mas">
+  <div class="num">7</div>
+  <div>
+    <h3>Ponlo en el escritorio</h3>
+    <p>Botón derecho sobre <b>Anonimizador.exe</b>.</p>
+    <p>Elige <span class="ui">Mostrar más opciones</span>. Luego <span class="ui">Enviar a</span> y <span class="ui">Escritorio (crear acceso directo)</span>.</p>
+    <p class="por">En Windows 10 no sale «Mostrar más opciones»: ve directa a «Enviar a».</p>
+  </div>
+  <div class="dib">
+    <figure class="dibujo" style="padding:0">
+    <div class="win-menu clasico">
+      <div class="it">Abrir</div>
+      <div class="sep"></div>
+      <div class="it marca">Enviar a<span class="fl">›</span></div>
+      <div class="it">Cortar</div>
+      <div class="it">Copiar</div>
+      <div class="it">Eliminar</div>
+      <div class="sub">
+        <div class="it">Documentos</div>
+        <div class="it marca">Escritorio (crear acceso directo)</div>
+        <div class="it">Destinatario de correo</div>
+      </div>
+    </div>
+    <figcaption>Lo que sale tras «Mostrar más opciones».</figcaption>
+    </figure>
+  </div>
+</div>
+
+<h2 class="otra">Más adelante</h2>
+<div class="luego">
+  <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#e2efe9"/><path d="M14 22a10 10 0 0 1 18-6l2 2M34 26a10 10 0 0 1-18 6l-2-2" fill="none" stroke="#2f6f5e" stroke-width="3.4" stroke-linecap="round"/><path d="M35 11v8h-8M13 37v-8h8" fill="none" stroke="#2f6f5e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div>
+    <h3>Cuando te manden una versión nueva</h3>
+    <ol>
+      <li>Cierra el programa.</li>
+      <li>Borra la carpeta <b>C:\Anonimizador</b> vieja.</li>
+      <li>Repite los pasos 1 a 4 con el zip nuevo, en el mismo sitio.</li>
+    </ol>
+    <p><b>Tu historial no se pierde.</b> No está en esa carpeta: se guarda en tu usuario de Windows. Y el acceso directo del escritorio sigue sirviendo.</p>
+  </div>
+</div>
+<div class="luego">
+  <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#e2efe9"/><use href="#i-pdf" x="10" y="9" width="30" height="30"/></svg>
+  <div>
+    <h3>Las instrucciones completas</h3>
+    <p>Están en la misma carpeta que el programa, junto a <b>Anonimizador.exe</b>: el PDF <b>«Instrucciones del Anonimizador»</b>.</p>
+    <p>Y dentro del programa, el botón <span class="ui">¿Cómo funciona?</span> te enseña a usarlo con un informe de prueba.</p>
+  </div>
+</div>
+
+<div class="caja falla">
+  <span class="tit">Si algo falla</span>
+  <p><b>Sale una ventana: «Vaya… no se puede obtener acceso a esta página».</b> Ciérrala y vuelve a abrir el programa.</p>
+  <p><b>No se abre nada.</b> Espera un minuto: la primera vez, el ordenador lo revisa entero. Después, vuelve a hacer doble clic.</p>
+  <p><b>Sale «Primero hay que descomprimir el zip».</b> Lo has abierto sin descomprimir. Vuelve al paso 3.</p>
+  <p>Si sigue sin ir, avisa a quien te mandó el enlace.</p>
+</div>
+</section>
+</div>
+</body>
+</html>

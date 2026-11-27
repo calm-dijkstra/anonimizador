@@ -1,0 +1,51 @@
+{
+ "datos": [
+  ["DEP-46-2026-00981", "EXPEDIENTE"],
+  ["Torrent", "LOCALIDAD"],
+  ["Avinguda al Vedat, 41, pta. 9, 46900", "DIRECCION"],
+  ["Valencia", "LOCALIDAD"],
+  ["76 155 32 10", "TELEFONO"],
+  ["Vicente Llorens Sanchis", "PERSONA"],
+  ["11/09/1938", "FECHA_NAC"],
+  ["99999903C", "DNI"],
+  ["58 0038274627", "NSS"],
+  ["Amparo Ferrer Bosch", "PERSONA"],
+  ["30/01/1941", "FECHA_NAC"],
+  ["99999902L", "DNI"],
+  ["59 1005719365", "NSS"],
+  ["Vicente Llorens Ferrer", "PERSONA"],
+  ["Paterna", "LOCALIDAD"],
+  ["767-40-22-58", "TELEFONO"],
+  ["vllorens.ferrer@example.org", "CORREO"],
+  ["Rosa Llorens Ferrer", "PERSONA"],
+  ["Alaquàs", "LOCALIDAD"],
+  ["0034 796 902 115", "TELEFONO"],
+  ["99.999.905-E", "DNI"],
+  ["Calatayud", "PERSONA"],
+  ["Hospital Universitario Dr. Peset", "CENTRO"],
+  ["Ramón Esteve", "PERSONA"],
+  ["Centro de Salud Torrent II", "CENTRO"],
+  ["Amparo", "PERSONA"],
+  ["Llorens", "PERSONA"],
+  ["El Vedat", "LOCALIDAD"],
+  ["Vicente", "PERSONA"],
+  ["Rosa", "PERSONA"],
+  ["Centro de Día Els Arcs", "CENTRO"],
+  ["Asociación Alzheimer L'Horta Sud", "CENTRO"],
+  ["Residencia Santa Teresa", "CENTRO"],
+  ["Picassent", "LOCALIDAD"]
+ ],
+ "mismas": [
+  ["Vicente Llorens Sanchis", "Llorens"],
+  ["Amparo Ferrer Bosch", "Amparo"],
+  ["Vicente Llorens Ferrer", "Vicente"],
+  ["Rosa Llorens Ferrer", "Rosa"]
+ ],
+ "distintas": [
+  ["Vicente Llorens Sanchis", "Vicente Llorens Ferrer"],
+  ["Vicente Llorens Ferrer", "Rosa Llorens Ferrer"],
+  ["Vicente Llorens Sanchis", "Rosa Llorens Ferrer"],
+  ["Amparo Ferrer Bosch", "Vicente Llorens Ferrer"],
+  ["Amparo Ferrer Bosch", "Rosa Llorens Ferrer"]
+ ]
+}

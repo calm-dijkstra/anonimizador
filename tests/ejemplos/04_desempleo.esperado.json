@@ -1,0 +1,10 @@
+{"datos": [
+ ["2024/3310", "EXPEDIENTE"], ["Antonio Gil Navarro", "PERSONA"], ["99999916X", "DNI"], ["21/11/1972", "FECHA_NAC"],
+ ["57 19375836 47", "NSS"], ["Plaza del Carmen, 3, 1.º D, 41005", "DIRECCION"], ["Sevilla", "LOCALIDAD"],
+ ["755.48.21.90", "TELEFONO"], ["ES85 1390 9960 2384 9182 6428", "IBAN"], ["Marisol Ortega Ríos", "PERSONA"],
+ ["99999921S", "DNI"], ["Iván Ortega", "PERSONA"], ["IES Torreblanca", "CENTRO"], ["Antonio", "PERSONA"],
+ ["Construcciones Hermanos Vela S.L.", "CENTRO"], ["Marisol", "PERSONA"], ["Gil", "PERSONA"]
+],
+ "mismas": [["Antonio Gil Navarro", "Antonio", "Gil"], ["Marisol Ortega Ríos", "Marisol"]],
+ "distintas": [["Marisol Ortega Ríos", "Iván Ortega"]]
+}

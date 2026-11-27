@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anonimizador</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="estilos.css">
+<!-- Sin defer: app.js pone el tema antes de pintar; el resto espera a DOMContentLoaded -->
+<script src="documento.js"></script>
+<script src="app.js"></script>
+<script src="tutorial.js"></script>
+<script src="tablas.js"></script>
+<script src="ajustes.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></span><span class="name">Anonimizador</span></div>
+    <span class="local" title="Todo se queda en este PC: nada se envía a internet"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="lt">Todo se queda en este PC</span></span>
+    <div class="seg mode" role="tablist" aria-label="Qué quieres hacer">
+      <button role="tab" id="tab-anon" aria-selected="true" aria-controls="v-anon" data-mode="anon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="5" rx="1"/><path d="M3 16h7M14 16h7"/></svg><span><span class="num">1. </span>Anonimizar</span></button>
+      <button role="tab" id="tab-rest" aria-selected="false" aria-controls="v-rest" data-mode="rest"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span><span class="num">2. </span>Restaurar</span></button>
+      <button role="tab" id="tab-hist" aria-selected="false" aria-controls="v-hist" data-mode="hist"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="num">3. </span>Historial</span></button>
+    </div>
+    <button class="btn sec sm help" id="tut-ayuda" aria-label="¿Cómo funciona? Recorrido guiado" title="Un recorrido guiado con un informe de ejemplo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="txt">¿Cómo funciona?</span></button>
+    <button class="btn sec sm hbtn-aj" id="b-ajustes" aria-pressed="false" aria-label="Ajustes" title="Ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="txt">Ajustes</span></button>
+    <div class="tut-bar" id="tut-bar" hidden><span class="tut-chip">Tutorial</span><span class="tut-bar-t">Nada de esto se guarda<span class="tut-larga">: es un informe inventado</span>.</span><button class="btn sec sm" id="tut-salir">Salir del tutorial</button></div>
+    <p class="cerrado" id="cerrado" role="alert" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg><span>El programa se ha cerrado. Cierra esta ventana y vuelve a abrir el Anonimizador.</span></p>
+    <p class="edge" id="edge" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span>Para más seguridad, desactiva las extensiones del navegador mientras usas el programa.</span><button class="x" id="edge-x" title="Ocultar este aviso" aria-label="Ocultar este aviso"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></p>
+  </header>
+
+  <main>
+    <!-- ================= 1. ANONIMIZAR ================= -->
+    <section class="view" id="v-anon" role="tabpanel" aria-labelledby="tab-anon">
+      <div class="card a-inf">
+        <div class="card-h"><span class="step">1</span><h2>El informe</h2></div>
+        <div class="card-b" id="inf-body"></div>
+      </div>
+
+      <div class="card a-met">
+        <div class="card-h"><span class="step">2</span><h2>Cómo se sustituye</h2></div>
+        <div class="card-b">
+          <div class="opts" role="radiogroup" aria-label="Cómo se sustituye">
+            <button class="opt" role="radio" aria-checked="true" data-modo="etiquetas">
+              <span class="radio"></span>
+              <span class="opt-t">Etiquetas numeradas</span>
+              <span class="opt-s">La más segura al restaurar.</span>
+              <span class="opt-p" id="prev-etiquetas"><span class="tk t-persona">[<span class="cod">K7Q</span>-PERSONA_1]</span> vive en <span class="tk t-direccion">[<span class="cod">K7Q</span>-DIRECCION_1]</span> con su hijo <span class="tk t-persona">[<span class="cod">K7Q</span>-PERSONA_2]</span>.</span>
+            </button>
+            <button class="opt" role="radio" aria-checked="false" data-modo="seudonimos">
+              <span class="radio"></span>
+              <span class="opt-t">Nombres inventados</span>
+              <span class="opt-s">Se lee natural y la IA corrige mejor. Nombres y calles inventados, del mismo sexo.</span>
+              <span class="opt-p" id="prev-seudonimos"><span class="tk t-persona">Carmen Ortega</span> vive en <span class="tk t-direccion">C/ Las Acacias, 7</span> con su hijo <span class="tk t-persona">Hugo</span>.</span>
+            </button>
+          </div>
+          <label class="check"><input type="checkbox" class="cb" id="remember"> <span>Recordar esta forma para los próximos informes</span></label>
+          <div class="err-slot" id="met-err"></div>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>¿Y tacharlo sin más (████)? No se ofrece: luego no se podría devolver cada dato a su sitio.</span></p>
+        </div>
+      </div>
+
+      <div class="card a-act">
+        <div class="card-h"><span class="step">4</span><h2>Llévalo a la IA</h2></div>
+        <div class="card-b">
+          <div class="acts">
+            <button class="btn" id="copy-anon"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copiar texto anonimizado</span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Copiado</span></span></button>
+            <button class="btn" id="dl-anon"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="dl-anon-l">Descargar Word anonimizado</span></span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Descargado</span></span></button>
+          </div>
+          <p class="dl-nota" id="dl-anon-nota" aria-live="polite"></p>
+          <div class="err-slot" id="act-err"></div>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>La tabla de equivalencias se guarda solo en este PC, junto a este informe.</span></p>
+        </div>
+      </div>
+
+      <div class="card a-doc fill" id="doc-card">
+        <div class="card-h doc-h">
+          <span class="step">3</span><h2>Revisa lo que se tapa</h2>
+          <div class="doc-tools" id="doc-tools">
+            <div class="seg" role="group" aria-label="Qué datos ver">
+              <button data-view="real" aria-pressed="false" title="El informe con los datos reales, marcados">Datos reales</button>
+              <button data-view="sub" aria-pressed="true" title="Lo que verá la IA">Cómo quedará</button>
+            </div>
+            <div class="marcas" data-doc="anon"></div>
+            <span class="stat" id="stat"></span>
+          </div>
+        </div>
+        <p class="hint" id="doc-hint"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Pulsa una marca para quitarla. Si ves algo sin tapar, selecciónalo y pulsa <b>Tapar esto también</b>.<span id="doc-hint-extra"> Lo tachado y los comentarios también van a la IA: revísalos igual.</span></span></p>
+        <div class="lienzo scroll" id="doc-scroll">
+          <div class="vacio-doc" id="doc-vacio"></div>
+          <div class="hoja" id="hoja-anon" hidden><div class="pagina" id="doc"></div><aside class="margen" id="mar-anon"></aside><svg class="lineas" aria-hidden="true"></svg></div>
+        </div>
+      </div>
+
+      <div class="card a-pan fill">
+        <div class="card-h"><h2>Datos detectados</h2><span class="muted small" id="pan-sum"></span></div>
+        <div class="scroll" id="panel"></div>
+      </div>
+    </section>
+
+    <!-- ================= 1. ANONIMIZAR: una tabla (CSV), lo pinta tablas.js ================= -->
+    <section class="view" id="v-tab" role="tabpanel" aria-labelledby="tab-anon" hidden>
+      <div class="card a-csv">
+        <div class="card-h"><span class="step">1</span><h2>La tabla</h2></div>
+        <div class="card-b">
+          <div class="file"><span class="file-ico csv">CSV</span><div style="min-width:0"><div class="file-name" id="tb-nom"></div><div class="muted small" id="tb-meta"></div></div></div>
+          <div class="cab-ctl"><label for="tb-cab">La cabecera está en la fila</label>
+            <select id="tb-cab"></select><span class="spin" id="tb-cab-spin" hidden></span></div>
+          <p class="note swap" id="tb-cab-nota"></p>
+          <div class="file-row"><button class="btn sec sm" id="tb-cambiar">Cambiar archivo</button><span class="muted small">o arrastra otro aquí</span></div>
+          <div class="err-slot" id="tb-csv-err"></div>
+        </div>
+      </div>
+
+      <div class="card a-via">
+        <div class="card-h"><span class="step">2</span><h2>Viaje</h2></div>
+        <div class="card-b">
+          <div class="opts" role="radiogroup" aria-label="Viaje">
+            <button class="opt" role="radio" aria-checked="true" data-viaje="ida">
+              <span class="radio"></span><span class="opt-t">Solo ida</span>
+              <span class="opt-s">No se guarda nada para deshacerlo: anonimización de verdad. No podrás restaurar respuestas.</span>
+            </button>
+            <button class="opt" role="radio" aria-checked="false" aria-disabled="true" data-viaje="vuelta" title="Todavía no disponible para tablas">
+              <span class="radio"></span><span class="opt-t">Ida y vuelta</span>
+              <span class="opt-s">Se guarda la tabla de equivalencias (solo los valores distintos, no el archivo) para devolver los datos reales a lo que te conteste la IA.</span>
+              <span class="opt-s pronto">Todavía no disponible.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card a-lle">
+        <div class="card-h"><span class="step">4</span><h2>Llévatelo</h2></div>
+        <div class="card-b">
+          <div class="acts">
+            <button class="btn" id="tb-descargar"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="swap"><span>Descargar CSV anonimizado</span><span class="off">Preparando el CSV…</span><span class="off">Descargado</span></span></button>
+          </div>
+          <p class="dl-nota swap" id="tb-dl-nota" aria-live="polite"></p>
+          <div class="err-slot" id="tb-dl-err"></div>
+          <p class="note" id="tb-via-nota"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Solo ida: al cerrar, no queda nada que lo relacione con los datos reales.</span></p>
+        </div>
+      </div>
+
+      <div class="card a-rev fill">
+        <div class="card-h doc-h">
+          <span class="step">3</span><h2>Revisa la tabla</h2>
+          <div class="doc-tools">
+            <div class="seg" role="group" aria-label="Qué datos ver">
+              <button data-vista="real" aria-pressed="false" title="La tabla tal cual, con lo que cambia marcado">Datos reales</button>
+              <button data-vista="sub" aria-pressed="true" title="Lo que verá la IA">Cómo quedará</button>
+            </div>
+            <span class="stat" id="tb-stat"></span>
+          </div>
+        </div>
+        <p class="hint"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Pulsa el nombre de una columna para ver y cambiar cómo se tapa. Lo de color es lo que cambia.</span></p>
+        <div class="err-slot" id="tb-rev-err"></div>
+        <div class="scroll rejilla" id="tb-rejilla"></div>
+      </div>
+
+      <div class="card a-cols fill">
+        <div class="card-h"><h2>Columnas</h2><span class="muted small" id="tb-cols-sum"></span></div>
+        <div class="respeta" id="tb-respeta"></div>
+        <div class="scroll" id="tb-cols"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2. RESTAURAR ================= -->
+    <section class="view" id="v-rest" role="tabpanel" aria-labelledby="tab-rest" hidden>
+      <div class="card a-ia" id="ia-card">
+        <div class="card-h"><span class="step">1</span><h2>Lo que te ha devuelto la IA</h2></div>
+        <div class="card-b">
+          <div id="ia-archivo" hidden></div>
+          <div class="ia-box" id="ia-box">
+            <label for="ia" class="small muted">Pega aquí su respuesta. El programa busca solo de qué informe viene.</label>
+            <textarea id="ia" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            <div class="drop-mini" id="ia-drop"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span id="ia-drop-t">o arrastra aquí el Word de la IA</span><button class="btn sec sm" id="ia-pick">Elegir Word</button></div>
+          </div>
+          <div class="err-slot" id="ia-err"></div>
+          <input type="file" id="ia-file" class="vh" accept=".docx,.txt,.md" tabindex="-1" aria-hidden="true">
+        </div>
+      </div>
+
+      <div class="card a-sel">
+        <div class="card-h"><span class="step">2</span><h2>¿De qué informe viene?</h2></div>
+        <div class="card-b" id="det"></div>
+      </div>
+
+      <div class="card a-act2">
+        <div class="card-h"><span class="step">4</span><h2>Llévate el texto final</h2></div>
+        <div class="card-b">
+          <div class="acts">
+            <button class="btn" id="copy-rest"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copiar texto restaurado</span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Copiado</span></span></button>
+            <button class="btn" id="dl-rest"><span class="swap"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Word restaurado</span><span class="off"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Descargado</span></span></button>
+          </div>
+          <p class="dl-nota" id="dl-rest-nota" aria-live="polite"></p>
+          <div class="err-slot" id="act2-err"></div>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><span class="nota-larga">Si restauras un Word, conserva su formato. Si pegas texto, el Word se crea con títulos y negritas a partir del texto. </span><button class="link dl-alt" id="dl-rest-txt">Descargar en texto (.txt)</button></span></p>
+        </div>
+      </div>
+
+      <div class="card a-res fill">
+        <div class="card-h doc-h">
+          <span class="step">3</span><h2>Texto restaurado</h2>
+          <button class="warn-count" id="warn-count"></button>
+          <span class="muted small stat" id="res-stat"></span>
+          <div class="doc-tools"><div class="marcas" data-doc="rest"></div></div>
+        </div>
+        <div class="lienzo scroll" id="res-scroll">
+          <div class="vacio-doc" id="res-vacio"></div>
+          <div class="hoja" id="hoja-rest" hidden><div class="pagina" id="res"></div><aside class="margen" id="mar-rest"></aside><svg class="lineas" aria-hidden="true"></svg></div>
+        </div>
+      </div>
+
+      <div class="card a-tab fill">
+        <div class="card-h"><h2>Tabla de este informe</h2></div>
+        <p class="hint" id="tab-note"></p>
+        <div class="scroll" id="tabla"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. HISTORIAL ================= -->
+    <section class="view" id="v-hist" role="tabpanel" aria-labelledby="tab-hist" hidden>
+      <div class="card a-hl fill">
+        <div class="card-h"><h2>Informes anonimizados</h2><span class="muted small" id="h-sum"></span></div>
+        <div class="card-b hl-top">
+          <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="h-q" type="search" placeholder="Buscar por nombre, código o lo que pone (p. ej. Laura)" aria-label="Buscar en el historial" spellcheck="false" autocomplete="off"></label>
+          <div class="err-slot" id="h-err"></div>
+          <p class="note" style="margin:0"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>El historial y las tablas solo se guardan en este PC. <span id="h-borrado">Se borran solos pasados 30 días</span> · <button class="link" data-ir-ajustes="historial">Cambiar en Ajustes</button></span></p>
+        </div>
+        <div class="scroll hlist" id="h-list"></div>
+      </div>
+      <div class="card a-hd fill" id="h-det"></div>
+    </section>
+    <!-- ================= AJUSTES (ajustes.js). Maqueta validada: mockup/ajustes/ ================= -->
+    <section class="view" id="v-ajus" aria-label="Ajustes" hidden>
+      <nav class="aj-nav" id="aj-nav" aria-label="Secciones de los ajustes">
+        <button class="aj-back" id="aj-volver" title="Volver a Anonimizar"><i data-i="back"></i><span class="aj-lbl" id="aj-volver-t">Volver a Anonimizar</span></button>
+        <a href="#ajustes/actualizaciones" data-aj="actualizaciones" title="Actualizaciones"><i data-i="update"></i><span class="aj-lbl">Actualizaciones</span></a>
+        <a href="#ajustes/historial" data-aj="historial" title="Historial"><i data-i="hist"></i><span class="aj-lbl">Historial</span></a>
+        <a href="#ajustes/apariencia" data-aj="apariencia" title="Apariencia"><i data-i="brush"></i><span class="aj-lbl">Apariencia</span></a>
+        <a href="#ajustes/ayuda" data-aj="ayuda" title="Ayuda"><i data-i="help"></i><span class="aj-lbl">Ayuda</span></a>
+        <div class="aj-nav-sep"></div>
+        <a href="#ajustes/acerca" data-aj="acerca" title="Acerca de"><i data-i="info"></i><span class="aj-lbl">Acerca de</span></a>
+      </nav>
+
+      <div class="aj-pag">
+        <!-- ===== Actualizaciones ===== -->
+        <section id="aj-p-actualizaciones" aria-labelledby="aj-t-act">
+          <h1 class="aj-titulo"><button class="aj-hamb" aria-label="Mostrar las secciones" aria-controls="aj-nav" aria-expanded="false"><i data-i="menu"></i></button><span id="aj-t-act">Actualizaciones</span></h1>
+
+          <div class="aj-infobar" id="aj-org-bar" role="status" hidden><i data-i="info"></i><span><b>Tu organización administra algunas de estas opciones.</b> Si necesitas una versión nueva, pídesela a tu servicio informático.</span></div>
+
+          <div class="aj-hero">
+            <div class="aj-capas" id="aj-estado" aria-live="polite">
+              <div class="aj-est" data-e="aldia" data-off><span class="aj-ico ok"><i data-i="okc"></i></span><div><h2>Estás al día</h2><p>Última comprobación: <span data-ultima></span></p></div></div>
+              <div class="aj-est" data-e="pendiente" data-off><span class="aj-ico gr"><i data-i="update"></i></span><div><h2>Aún no se ha comprobado</h2><p>Se comprobará en un momento, sin molestar.</p></div></div>
+              <div class="aj-est" data-e="buscando" data-off><span class="aj-ico"><span class="aj-ring"></span></span><div><h2>Buscando una versión nueva…</h2><p>Puedes seguir trabajando.</p></div></div>
+              <div class="aj-est" data-e="descargando" data-off><span class="aj-ico"><span class="aj-ring"></span></span><div><h2>Descargando <span data-nueva-txt>una versión nueva</span></h2><p>Puedes seguir trabajando.</p><div class="aj-barra" role="progressbar" aria-label="Descarga"><i></i></div></div></div>
+              <div class="aj-est" data-e="lista" data-off><span class="aj-ico ok"><i data-i="down"></i></span><div><h2><span data-nueva-cap>Versión nueva</span> lista</h2><p>Se instalará sola al cerrar el programa. No hace falta hacer nada. <a href="#ajustes/actualizaciones" data-aj-nov>Qué trae</a></p></div></div>
+              <div class="aj-est" data-e="error" data-off><span class="aj-ico av"><i data-i="warn"></i></span><div><h2>No se ha podido comprobar</h2><p>Puede que no haya conexión. Se volverá a intentar más tarde, sin molestar.<span data-ultimo-intento></span></p></div></div>
+              <div class="aj-est" data-e="apagado" data-off><span class="aj-ico gr"><i data-i="pause"></i></span><div><h2>Búsqueda automática desactivada</h2><p id="aj-apagado-sub">Puedes buscar cuando quieras.</p></div></div>
+              <div class="aj-est" data-e="org" data-off><span class="aj-ico gr"><i data-i="org"></i></span><div><h2>Las actualizaciones las gestiona tu organización</h2><p>Este PC no busca versiones nuevas por su cuenta.</p></div></div>
+              <div class="aj-est" data-e="sin" data-off><span class="aj-ico gr"><i data-i="pause"></i></span><div><h2>Esta copia no se actualiza sola</h2><p>Las versiones nuevas se instalan a mano.</p></div></div>
+            </div>
+            <button class="aj-btn acento" id="aj-buscar" disabled>Buscar ahora</button>
+          </div>
+          <div class="err-slot" id="aj-buscar-err"></div>
+
+          <h2 class="aj-grupo">Opciones</h2>
+          <div class="aj-pila">
+            <div class="aj-exp" id="aj-exp-auto">
+              <div class="aj-exp-h" data-open="false">
+                <i data-i="update"></i>
+                <div class="aj-tx"><span class="aj-t" id="aj-auto-t">Buscar actualizaciones automáticamente</span>
+                  <span class="aj-capas aj-d" id="aj-auto-d"><span data-x="normal">Es la única conexión a internet del programa. No envía nada de tus informes.</span><span data-x="org" data-off><i data-i="lock" class="aj-ico-txt"></i> Lo gestiona tu organización.</span><span data-x="sin" data-off>Esta copia del programa no lo incluye.</span></span></div>
+                <div class="aj-ctl">
+                  <button class="aj-tg" id="aj-tg-auto" role="switch" aria-checked="true" aria-labelledby="aj-auto-t" aria-describedby="aj-auto-d"><span class="aj-tg-est" aria-hidden="true"><span class="si">Activado</span><span class="no">Desactivado</span></span><span class="aj-pista"></span></button>
+                  <button class="aj-chev" aria-expanded="false" aria-controls="aj-auto-c" aria-label="Más detalles"><i data-i="chev"></i></button>
+                </div>
+              </div>
+              <div class="aj-exp-c" id="aj-auto-c" hidden>
+                <div class="aj-exp-r"><span class="aj-k">Qué se envía</span><span class="aj-v">Solo la pregunta de si hay una versión nueva. Nada de tus informes, ni nombres, ni cómo usas el programa.</span></div>
+                <div class="aj-exp-r"><span class="aj-k">Cuándo</span><span class="aj-v">Al abrir el programa y cada pocas horas, sin molestar. La versión nueva se instala al cerrarlo, nunca mientras trabajas.</span></div>
+                <div class="aj-exp-r"><span class="aj-k">Si lo desactivas</span><span class="aj-v">El programa no se conecta a nada. Solo buscará si pulsas «Buscar ahora».</span></div>
+                <div class="aj-exp-r" id="aj-org-fila" hidden><span class="aj-k">Tu organización</span><span class="aj-v">Tu servicio informático ha fijado este ajuste en este PC, y por eso no se puede cambiar aquí.</span></div>
+              </div>
+            </div>
+            <div class="err-slot" id="aj-auto-err"></div>
+
+            <div class="aj-exp" id="aj-novedades">
+              <div class="aj-exp-h" data-open="false">
+                <i data-i="spark"></i>
+                <div class="aj-tx"><span class="aj-t">Versión instalada</span><span class="aj-d" id="aj-version-d"></span></div>
+                <div class="aj-ctl"><span class="aj-d">Novedades</span><button class="aj-chev" aria-expanded="false" aria-controls="aj-nov-c" aria-label="Ver las novedades"><i data-i="chev"></i></button></div>
+              </div>
+              <div class="aj-exp-c" id="aj-nov-c" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Historial ===== -->
+        <section id="aj-p-historial" aria-labelledby="aj-t-hist" hidden>
+          <h1 class="aj-titulo"><button class="aj-hamb" aria-label="Mostrar las secciones" aria-controls="aj-nav" aria-expanded="false"><i data-i="menu"></i></button><span id="aj-t-hist">Historial</span></h1>
+          <h2 class="aj-grupo">Comportamiento</h2>
+          <div class="aj-pila">
+            <div class="aj-sc"><i data-i="timer"></i><div class="aj-tx"><label class="aj-t" for="aj-h-auto">Borrar informes antiguos automáticamente</label><span class="aj-d">Los informes y sus tablas se borran solos pasado este tiempo.</span></div>
+              <div class="aj-ctl"><select class="aj-combo" id="aj-h-auto"><option value="7">Pasados 7 días</option><option value="30" selected>Pasados 30 días</option><option value="90">Pasados 90 días</option><option value="365">Pasado 1 año</option><option value="0">Nunca</option></select></div></div>
+            <div class="err-slot" id="aj-h-auto-err"></div>
+          </div>
+          <h2 class="aj-grupo">Datos</h2>
+          <div class="aj-pila">
+            <div class="aj-sc"><i data-i="lock"></i><div class="aj-tx"><span class="aj-t">Informes guardados</span><span class="aj-d" id="aj-h-cuenta">Contando…</span></div></div>
+            <div class="aj-sc"><i data-i="trash"></i><div class="aj-tx"><span class="aj-t">Borrar todo el historial</span><span class="aj-d">Se borran todos los informes con sus tablas: ya no podrás restaurar sus respuestas. Tus ajustes se conservan.</span></div>
+              <div class="aj-ctl aj-ancla"><button class="aj-btn" id="aj-h-todo" aria-expanded="false" aria-controls="aj-fly-todo" aria-haspopup="dialog">Borrar todo</button>
+                <div class="aj-flyout" id="aj-fly-todo" role="dialog" aria-labelledby="aj-fly-todo-t" hidden><b id="aj-fly-todo-t">¿Borrar todo el historial?</b><p>No se puede deshacer.</p>
+                  <div class="aj-btns"><button class="aj-btn rojo" data-ok>Sí, borrar todo</button><button class="aj-btn" data-no>Cancelar</button></div></div></div></div>
+            <div class="err-slot" id="aj-h-err"></div>
+          </div>
+        </section>
+
+        <!-- ===== Apariencia ===== -->
+        <section id="aj-p-apariencia" aria-labelledby="aj-t-ap" hidden>
+          <h1 class="aj-titulo"><button class="aj-hamb" aria-label="Mostrar las secciones" aria-controls="aj-nav" aria-expanded="false"><i data-i="menu"></i></button><span id="aj-t-ap">Apariencia</span></h1>
+          <div class="aj-pila">
+            <div class="aj-sc"><i data-i="brush"></i><div class="aj-tx"><label class="aj-t" for="aj-tema">Tema</label><span class="aj-d">Claro, oscuro o el mismo que Windows.</span></div>
+              <div class="aj-ctl"><select class="aj-combo" id="aj-tema"><option value="auto">Como Windows</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></div></div>
+            <div class="aj-sc"><i data-i="text"></i><div class="aj-tx"><label class="aj-t" for="aj-texto">Tamaño del texto</label><span class="aj-d">Agranda las letras y los botones de todo el programa.</span></div>
+              <div class="aj-ctl"><select class="aj-combo" id="aj-texto"><option value="normal">Normal</option><option value="grande">Grande</option><option value="muy-grande">Muy grande</option></select></div></div>
+          </div>
+        </section>
+
+        <!-- ===== Ayuda ===== -->
+        <section id="aj-p-ayuda" aria-labelledby="aj-t-ay" hidden>
+          <h1 class="aj-titulo"><button class="aj-hamb" aria-label="Mostrar las secciones" aria-controls="aj-nav" aria-expanded="false"><i data-i="menu"></i></button><span id="aj-t-ay">Ayuda</span></h1>
+          <div class="aj-pila">
+            <button class="aj-sc click" id="aj-tutorial"><i data-i="play"></i><span class="aj-tx"><span class="aj-t">Ver el tutorial</span><span class="aj-d">Un recorrido guiado con un informe inventado. No se guarda nada.</span></span><i data-i="chevr" class="aj-ir"></i></button>
+            <button class="aj-sc click" data-abrir="manual" hidden><i data-i="doc"></i><span class="aj-tx"><span class="aj-t">Abrir las instrucciones (PDF)</span><span class="aj-d">Para leerlas o imprimirlas.</span></span><i data-i="ext" class="aj-ir"></i></button>
+            <button class="aj-sc click" data-abrir="ejemplos" hidden><i data-i="folder"></i><span class="aj-tx"><span class="aj-t">Abrir la carpeta de ejemplos</span><span class="aj-d">Un informe y una respuesta inventados, para probar el programa.</span></span><i data-i="ext" class="aj-ir"></i></button>
+          </div>
+          <p class="aj-aviso" id="aj-aviso-ayuda" aria-live="polite"></p>
+        </section>
+
+        <!-- ===== Acerca de ===== -->
+        <section id="aj-p-acerca" aria-labelledby="aj-t-ac" hidden>
+          <h1 class="aj-titulo"><button class="aj-hamb" aria-label="Mostrar las secciones" aria-controls="aj-nav" aria-expanded="false"><i data-i="menu"></i></button><span id="aj-t-ac">Acerca de</span></h1>
+          <div class="aj-app-id">
+            <span class="aj-logo"><i data-i="logo"></i></span>
+            <div class="aj-tx"><div class="aj-nm">Anonimizador</div><div class="aj-vv" id="aj-vv">Versión</div><div class="aj-vv">Software libre, licencia GPL-3.0</div></div>
+            <button class="aj-btn" id="aj-copiar"><span class="swap"><span><i data-i="copy"></i>Copiar versión</span><span class="off"><i data-i="ok"></i>Copiado</span></span></button>
+          </div>
+
+          <h2 class="aj-grupo">Privacidad</h2>
+          <div class="aj-pila">
+            <div class="aj-sc"><i data-i="shield"></i><div class="aj-tx"><span class="aj-t">Sin publicidad ni estadísticas de uso</span><span class="aj-d">El programa no envía nada sobre ti ni sobre tus informes. Lo único que se conecta es la búsqueda de actualizaciones.</span></div></div>
+            <div class="aj-sc"><i data-i="folder"></i><div class="aj-tx"><span class="aj-t">Tus datos se guardan solo en este PC</span><span class="aj-d aj-mono" id="aj-datos"></span></div>
+              <div class="aj-ctl"><button class="aj-btn" data-abrir="datos" hidden>Abrir carpeta</button></div></div>
+          </div>
+
+          <h2 class="aj-grupo">Enlaces</h2>
+          <div class="aj-pila">
+            <button class="aj-sc click" data-abrir="codigo"><i data-i="code"></i><span class="aj-tx"><span class="aj-t">Código fuente</span><span class="aj-d">Cualquiera puede revisarlo.</span></span><i data-i="ext" class="aj-ir"></i></button>
+            <button class="aj-sc click" data-abrir="licencias" hidden><i data-i="doc"></i><span class="aj-tx"><span class="aj-t">Licencias de terceros</span><span class="aj-d">Los programas libres que lleva dentro.</span></span><i data-i="ext" class="aj-ir"></i></button>
+            <button class="aj-sc click" data-abrir="problema"><i data-i="flag"></i><span class="aj-tx"><span class="aj-t">Informar de un problema</span><span class="aj-d">Se abre una página con la versión ya escrita. No se envía nada solo; no pegues datos de los informes.</span></span><i data-i="ext" class="aj-ir"></i></button>
+            <button class="aj-sc click" data-aj-nov><i data-i="spark"></i><span class="aj-tx"><span class="aj-t">Novedades</span><span class="aj-d">Qué ha cambiado en cada versión.</span></span><i data-i="chevr" class="aj-ir"></i></button>
+          </div>
+          <p class="aj-aviso" id="aj-aviso-acerca" aria-live="polite"></p>
+
+          <h2 class="aj-grupo">Restablecer</h2>
+          <div class="aj-pila">
+            <div class="aj-sc"><i data-i="reset"></i><div class="aj-tx"><span class="aj-t">Restablecer ajustes</span><span class="aj-d">Deja los ajustes como al instalar. Tu historial no se toca.</span></div>
+              <div class="aj-ctl aj-ancla"><button class="aj-btn" id="aj-reset" aria-expanded="false" aria-controls="aj-fly-reset" aria-haspopup="dialog">Restablecer</button>
+                <div class="aj-flyout" id="aj-fly-reset" role="dialog" aria-labelledby="aj-fly-reset-t" hidden><b id="aj-fly-reset-t">¿Restablecer los ajustes?</b><p>Buscar actualizaciones: activado · Borrar informes: pasados 30 días · Tema: como Windows · Texto: normal. Tus informes y la lista «Siempre tapar» se quedan como están.</p>
+                  <div class="aj-btns"><button class="aj-btn acento" data-ok>Restablecer</button><button class="aj-btn" data-no>Cancelar</button></div></div></div></div>
+            <div class="err-slot" id="aj-reset-err"></div>
+          </div>
+          <p class="aj-aviso" id="aj-aviso-reset" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<input type="file" id="anon-file" class="vh" accept=".docx,.txt,.md" tabindex="-1" aria-hidden="true">
+<div class="menu-tipo" id="tb-menu" hidden></div>
+</body>
+</html>

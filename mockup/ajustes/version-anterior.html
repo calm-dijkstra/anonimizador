@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Anonimizador: Ajustes (versión anterior)</title>
+<meta name="description" content="Versión anterior, para comparar (tarjetas en tres columnas). Maqueta de la sección Ajustes del Anonimizador (botón con engranaje en la cabecera). Validar: qué va en cada grupo (actualizaciones con sus estados, historial, apariencia, ayuda, acerca de), que la versión sale de Historial y vive aquí, el estado «Lo gestiona tu organización» y restablecer ajustes. El panel amarillo de abajo cambia el estado de las actualizaciones.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232f6f5e'/%3E%3Cpath d='M10 7h9l4 4v14H10z' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<script>
+  // Tema antes de pintar: ?tema=claro|oscuro (para capturas) o lo guardado.
+  (function () {
+    var t = null, q = new URLSearchParams(location.search).get('tema');
+    if (q === 'claro') t = 'light'; else if (q === 'oscuro') t = 'dark';
+    if (!t) { try { t = localStorage.getItem('anon-maq-tema'); } catch (e) {} }
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="version-anterior.css">
+<script src="version-anterior.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></span><span class="name">Anonimizador</span><span class="maq" title="Esto es una maqueta: no lee ni guarda nada">maqueta</span></div>
+    <span class="local" title="Todo se queda en este PC: nada se envía a internet"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="lt">Todo se queda en este PC</span></span>
+    <div class="seg mode" role="tablist" aria-label="Qué quieres hacer">
+      <button role="tab" aria-selected="false" data-v="anon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="5" rx="1"/><path d="M3 16h7M14 16h7"/></svg><span><span class="num">1. </span>Anonimizar</span></button>
+      <button role="tab" aria-selected="false" data-v="rest"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span><span class="num">2. </span>Restaurar</span></button>
+      <button role="tab" aria-selected="false" data-v="hist"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="num">3. </span>Historial</span></button>
+    </div>
+    <button class="btn sec sm help" title="Un recorrido guiado con un informe de ejemplo" aria-label="¿Cómo funciona? Recorrido guiado"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="txt">¿Cómo funciona?</span></button>
+    <button class="btn sec sm gear" id="b-ajustes" aria-pressed="true" aria-label="Ajustes" title="Ajustes: actualizaciones, historial, apariencia, ayuda"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="txt">Ajustes</span></button>
+  </header>
+
+  <main>
+    <!-- ================= AJUSTES ================= -->
+    <section class="view" id="v-aj" aria-labelledby="aj-t">
+      <div class="aj-head">
+        <h1 id="aj-t">Ajustes</h1>
+        <span class="muted small">Los cambios se guardan solos.</span>
+        <button class="btn sec sm volver" id="volver"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span id="volver-t">Volver a Anonimizar</span></button>
+      </div>
+
+      <div class="aj-grid">
+        <!-- Columna 1: actualizaciones -->
+        <div class="col">
+          <section class="card" aria-labelledby="h-act">
+            <div class="card-h"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><h2 id="h-act">Actualizaciones</h2></div>
+            <div class="card-b">
+              <div class="sw-fila" id="sw-fila">
+                <button class="sw" id="sw-act" role="switch" aria-checked="true" aria-labelledby="sw-act-l" aria-describedby="act-expl"><svg class="i tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>
+                <label id="sw-act-l" for="sw-act">Buscar actualizaciones automáticamente</label>
+              </div>
+
+              <div class="capas" id="act-expl">
+                <p class="expl" data-x="normal">Es la única conexión a internet del programa: solo mira si hay una versión nueva. No envía nada de tus informes ni de cómo usas el programa. Si lo apagas, no se conecta a nada (salvo que pulses «Buscar ahora»).</p>
+                <p class="expl" data-x="org" data-off><span class="candado"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lo gestiona tu organización.</span> En este PC no se buscan versiones nuevas: las instala tu servicio informático. Si necesitas una, pídesela a ellos.</p>
+                <p class="expl" data-x="sin" data-off>Esta copia del programa no trae actualizaciones automáticas y no se conecta a nada. Las versiones nuevas se instalan a mano.</p>
+              </div>
+
+              <div class="capas" id="act-estado" aria-live="polite">
+                <div class="estado" data-e="aldia"><svg class="i ok" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span><b>Al día</b> · comprobado <span class="hora">hoy a las 10:42</span></span></div>
+                <div class="estado" data-e="buscando" data-off><span class="spin" aria-hidden="true"></span><span><b>Buscando una versión nueva…</b><span class="sub">Puedes seguir trabajando.</span></span></div>
+                <div class="estado" data-e="descargando" data-off><span class="spin" aria-hidden="true"></span><span><b>Descargando la versión 0.1.2…</b> 45 %<span class="sub">Puedes seguir trabajando. Se instalará al cerrar el programa.</span></span></div>
+                <div class="estado" data-e="lista" data-off><svg class="i ok" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Hay una versión nueva (0.1.2):</b> se instalará al cerrar el programa.<span class="sub">No hace falta hacer nada. <a href="#novedades-012" data-aviso="act">Qué trae la 0.1.2</a></span></span></div>
+                <div class="estado" data-e="error" data-off><svg class="i av" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg><span><b>No se ha podido comprobar:</b> parece que no hay conexión.<span class="sub">Se volverá a intentar la próxima vez que abras el programa. Último intento: hoy a las 10:42.</span></span></div>
+                <div class="estado" data-e="apagado" data-off><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span><b>No se buscan versiones nuevas.</b><span class="sub">Última comprobación: 3 de noviembre.</span></span></div>
+                <div class="estado" data-e="org" data-off><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Las actualizaciones las decide tu organización.</b></span></div>
+                <div class="estado" data-e="sin" data-off><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span><b>Sin actualizaciones automáticas.</b></span></div>
+              </div>
+
+              <div class="acc">
+                <button class="btn sec" id="buscar"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Buscar ahora</button>
+                <span class="ver">Versión instalada: <b>0.1.1</b> · <a href="#novedades-011" data-aviso="act">Novedades</a></span>
+              </div>
+              <p class="aviso" id="aviso-act" aria-live="polite"></p>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="h-ap">
+            <div class="card-h"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><h2 id="h-ap">Apariencia</h2></div>
+            <div class="card-b">
+              <div class="campo" id="tema-l">Tema</div>
+              <div class="seg tema theme" role="group" aria-labelledby="tema-l">
+                <button data-t="auto" aria-pressed="true">Como Windows</button>
+                <button data-t="light" aria-pressed="false">Claro</button>
+                <button data-t="dark" aria-pressed="false">Oscuro</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna 2: historial y ayuda -->
+        <div class="col">
+          <section class="card" aria-labelledby="h-hist">
+            <div class="card-h"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h2 id="h-hist">Historial</h2></div>
+            <div class="card-b">
+              <div class="campo"><label for="h-auto">Borrar del historial automáticamente pasados</label>
+                <select id="h-auto"><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">1 año</option><option value="0">Nunca</option></select></div>
+              <p class="note"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="h-cuenta">Ahora hay 12 informes guardados, solo en este PC.</span></p>
+              <hr class="sep">
+              <div><button class="btn sec sm danger" id="h-todo" aria-expanded="false" aria-controls="h-todo-conf"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar todo el historial</button></div>
+              <div class="confirm" id="h-todo-conf" role="alertdialog" aria-label="Confirmar borrar todo el historial" hidden><b>¿Borrar todo el historial (12 informes)?</b><br>
+                <span class="small muted">Se borran todos los informes con sus tablas de equivalencias: ya no podrás restaurar las respuestas de ninguno de ellos. Tus ajustes se conservan.</span>
+                <div class="btns"><button class="btn sm danger solid" data-todo="ok">Sí, borrar todo</button><button class="btn sec sm" data-todo="no">Cancelar</button></div></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-ay">
+            <div class="card-h"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><h2 id="h-ay">Ayuda y documentos</h2></div>
+            <div class="card-b">
+              <div class="lista-acc">
+                <button class="big" data-aviso="ay" data-msg="Empezaría el recorrido guiado con un informe inventado."><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><span class="t">Ver el tutorial</span><span class="s">Un recorrido guiado con un informe inventado.</span></button>
+                <button class="big" data-aviso="ay" data-msg="Se abriría «Instrucciones del Anonimizador.pdf» en tu visor de PDF."><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg><span class="t">Abrir las instrucciones (PDF)</span><span class="s">Para leerlas o imprimirlas.</span></button>
+                <button class="big" data-aviso="ay" data-msg="Se abriría la carpeta de ejemplos en el Explorador de Windows."><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="t">Abrir la carpeta de ejemplos</span><span class="s">Un informe y una respuesta inventados, para probar.</span></button>
+              </div>
+              <p class="aviso" id="aviso-ay" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna 3: acerca de -->
+        <div class="col c3">
+
+          <section class="card" aria-labelledby="h-ac">
+            <div class="card-h"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><h2 id="h-ac">Acerca de</h2></div>
+            <div class="card-b">
+              <div class="ident"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></span>
+                <div><div class="nm">Anonimizador</div><div class="vv">Versión 0.1.1 · 12 de noviembre de 2026</div></div></div>
+              <p class="note"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span>Software libre, licencia GPL-3.0. Sin publicidad ni estadísticas de uso: el programa no envía nada sobre ti ni sobre tus informes.</span></p>
+              <div class="datos">
+                <span class="small">Tus datos se guardan solo en este PC, en:</span>
+                <span class="ruta">C:\Users\usuario\AppData\Local\Anonimizador</span>
+                <div><button class="btn sec sm" data-aviso="ac" data-msg="Se abriría esa carpeta en el Explorador de Windows."><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Abrir carpeta</button></div>
+              </div>
+              <div class="enlaces">
+                <a href="#codigo-fuente" data-aviso="ac" data-msg="Se abriría la página del código fuente en el navegador.">Código fuente</a>
+                <a href="#licencias" data-aviso="ac" data-msg="Se abrirían las licencias de los programas que lleva dentro.">Licencias de terceros</a>
+                <a href="#informar" data-aviso="ac" data-msg="Se abriría la página para informar, con la versión ya escrita. No se envía nada solo.">Informar de un problema</a>
+              </div>
+              <p class="small muted" style="margin:0">Al informar de un problema se abre una página con la versión ya escrita; nada se envía solo. No pegues datos de los informes.</p>
+              <p class="aviso" id="aviso-ac" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="aj-pie">
+        <div class="fila">
+          <button class="btn sec sm danger" id="reset" aria-expanded="false" aria-controls="reset-conf">Restablecer ajustes</button>
+          <span class="small muted">Deja los ajustes como al instalar. Tu historial no se toca.</span>
+        </div>
+        <div class="confirm" id="reset-conf" role="alertdialog" aria-label="Confirmar restablecer ajustes" hidden><b>¿Restablecer los ajustes?</b><br>
+          <span class="small muted">Buscar actualizaciones: sí · Borrar del historial pasados: 30 días · Tema: como Windows. Tus informes y sus tablas se quedan como están.</span>
+          <div class="btns"><button class="btn sm danger solid" data-reset="ok">Sí, restablecer</button><button class="btn sec sm" data-reset="no">Cancelar</button></div></div>
+      </div>
+    </section>
+
+    <!-- ================= Pestañas que no cambian (solo para navegar) ================= -->
+    <section class="view" id="v-anon" hidden><div class="card ph"><h2>1. Anonimizar</h2>Sin cambios en esta maqueta. Vuelve con el botón <b>Ajustes</b> de arriba.</div></section>
+    <section class="view" id="v-rest" hidden><div class="card ph"><h2>2. Restaurar</h2>Sin cambios en esta maqueta. Vuelve con el botón <b>Ajustes</b> de arriba.</div></section>
+    <section class="view" id="v-hist" hidden>
+      <div class="card hist">
+        <div class="card-h"><h2>Informes anonimizados</h2><span class="muted small">12 informes</span></div>
+        <div class="card-b">
+          <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Buscar por nombre, código o lo que pone (p. ej. Laura)" aria-label="Buscar en el historial"></label>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Solo en este PC. Se borran solos pasados <b id="h-dias">30 días</b>. <button class="link" id="ir-aj-hist">Cambiar en Ajustes</button></span><span class="nuevo">nuevo</span></p>
+          <div>
+            <div class="hrow"><div class="nm">Informe de seguimiento (ejemplo)</div><div class="mt">Hoy, 9:15 · respuesta restaurada</div></div>
+            <div class="hrow"><div class="nm">Valoración inicial, expediente inventado</div><div class="mt">Ayer, 12:40 · falta restaurar</div></div>
+            <div class="hrow"><div class="nm">Acta de coordinación (Castrolouro)</div><div class="mt">14 de noviembre · respuesta restaurada</div></div>
+          </div>
+          <p class="small muted" style="margin:0">«Borrar del historial automáticamente», «Borrar todo el historial» y la versión ya no están aquí: pasan a Ajustes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="dev" role="region" aria-label="Controles de la maqueta">
+  <b>Solo maqueta</b>
+  <label for="dev-estado">Actualizaciones:</label>
+  <select id="dev-estado">
+    <option value="aldia">Al día</option>
+    <option value="buscando">Buscando</option>
+    <option value="descargando">Descargando</option>
+    <option value="lista">Lista para instalar al cerrar</option>
+    <option value="error">Sin conexión</option>
+    <option value="apagado">Apagadas por la persona</option>
+    <option value="org">Bloqueadas por la organización</option>
+    <option value="sin">Copia sin actualizaciones</option>
+  </select>
+</div>
+</body>
+</html>

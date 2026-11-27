@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Cambiar desde el aviso</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+  body { background: var(--bg); color: var(--text); font: 13px/1.45 "Segoe UI", system-ui, sans-serif; margin: 0; padding: 16px; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  .intro { color: var(--muted); max-width: 760px; margin: 0 0 16px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .paso { width: 240px; }
+  .paso h2 { font-size: 12.5px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+  .paso .bal { position: static; font-size: 12px; line-height: 1.4; }
+  .campo { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+  .campo label { font-size: 11.5px; color: var(--muted); }
+  .campo select, .campo input { font: inherit; font-size: 12px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); color: var(--text); padding: 3px 5px; min-height: 24px; width: 100%; box-sizing: border-box; }
+  .nota { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .hoja-mini { background: #fff; color: #1f2328; border: 1px solid var(--border); padding: 14px 18px; width: 420px; max-width: 100%; box-sizing: border-box; font: 13px/1.6 Calibri, "Segoe UI", sans-serif; }
+  .hoja-mini .spot { background: var(--warn-soft); border-bottom: 2px solid var(--warn); }
+  .hoja-mini .cambio { background: var(--c-persona-bg); color: var(--c-persona-fg); border-radius: 2px; padding: 0 2px; }
+  .hoja-mini sup { color: var(--warn); font-weight: 700; }
+  section { margin-bottom: 22px; }
+</style>
+</head>
+<body>
+<h1>Cambiar el dato desde el propio aviso</h1>
+<p class="intro">Cuando la IA deja una etiqueta que no está en la tabla, el globo del aviso ofrece «Cambiar por…». Se elige un dato del informe o se escribe otro texto. El cambio se aplica en todas las veces que aparece esa etiqueta, también en el Word que se descarga. El globo queda como «Arreglado», con «Deshacer».</p>
+
+<section>
+<div class="fila">
+  <div class="paso">
+    <h2>1 · Llega el aviso</h2>
+    <div class="bal aviso"><div class="bal-h"><span class="n">1</span><b>No está en la tabla</b></div>
+      <div class="bal-t"><b>[C7Z-PERSONA_12]</b> no está en la tabla de este informe. La IA puede haberlo inventado o haberlo traído de otro texto.</div>
+      <div class="btns"><button class="btn sm">Cambiar por…</button><button class="btn sec sm">Dejarlo así</button></div>
+    </div>
+  </div>
+
+  <div class="paso">
+    <h2>2 · Elige un dato del informe</h2>
+    <div class="bal aviso"><div class="bal-h"><span class="n">1</span><b>No está en la tabla</b></div>
+      <div class="bal-t"><b>[C7Z-PERSONA_12]</b> no está en la tabla de este informe.</div>
+      <div class="campo"><label>Cambiar por</label>
+        <select>
+          <optgroup label="Personas de este informe">
+            <option>Rosalía Ferrer Ibáñez</option>
+            <option selected>Pilar Ibáñez Soler</option>
+            <option>Marta Salinas Vega</option>
+            <option>Javier Molina Ruiz</option>
+          </optgroup>
+          <optgroup label="Otros datos de este informe">
+            <option>CEIP Los Almendros</option>
+            <option>C/ del Pinar 12, 3.º A</option>
+          </optgroup>
+          <option>Otro texto…</option>
+        </select>
+      </div>
+      <div class="nota">Aparece 2 veces. Se cambian las dos.</div>
+      <div class="btns"><button class="btn sm">Cambiar</button><button class="btn sec sm">Cancelar</button></div>
+    </div>
+  </div>
+
+  <div class="paso">
+    <h2>2 bis · O escribe otro texto</h2>
+    <div class="bal aviso"><div class="bal-h"><span class="n">1</span><b>No está en la tabla</b></div>
+      <div class="bal-t"><b>[C7Z-PERSONA_12]</b> no está en la tabla de este informe.</div>
+      <div class="campo"><label>Cambiar por</label>
+        <select><option>Otro texto…</option></select>
+        <input value="la educadora del centro" aria-label="Texto nuevo">
+      </div>
+      <div class="nota">Aparece 2 veces. Se cambian las dos.</div>
+      <div class="btns"><button class="btn sm">Cambiar</button><button class="btn sec sm">Cancelar</button></div>
+    </div>
+  </div>
+
+  <div class="paso">
+    <h2>3 · Queda arreglado</h2>
+    <div class="bal aviso done"><div class="bal-h"><span class="n">1</span><b>Arreglado</b></div>
+      <div class="bal-t">Cambiado «[C7Z-PERSONA_12]» por <b>Pilar Ibáñez Soler</b> (2 veces).</div>
+      <div class="btns"><button class="btn sec sm">Deshacer</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="fila">
+  <div class="paso">
+    <h2>Etiqueta deformada con propuesta</h2>
+    <div class="bal aviso"><div class="bal-h"><span class="n">2</span><b>Etiqueta deformada</b></div>
+      <div class="bal-t">No encuentro <b>Iker</b> ([C7Z-PERSONA_2]). La IA parece haberlo escrito como «[PERSONA_2]».</div>
+      <div class="btns"><button class="btn sm">Sustituir por Iker</button><button class="btn sec sm">Otro…</button><button class="btn sec sm">Dejarlo así</button></div>
+    </div>
+  </div>
+  <div class="paso" style="width:auto">
+    <h2>En la página, antes y después</h2>
+    <div class="hoja-mini">
+      <p style="margin:0 0 8px">…se valora positivamente el apoyo de <span class="spot">[C7Z-PERSONA_12]<sup>1</sup></span> en las tardes.</p>
+      <p style="margin:0">…se valora positivamente el apoyo de <span class="cambio">Pilar Ibáñez Soler</span> en las tardes.</p>
+    </div>
+  </div>
+</div>
+</section>
+</body>
+</html>

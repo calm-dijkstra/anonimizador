@@ -1,0 +1,41 @@
+{
+ "datos": [
+  ["41/2026/1187", "EXPEDIENTE"],
+  ["dos hermanas", "LOCALIDAD"],
+  ["manuel ortega pineda", "PERSONA"],
+  ["manolo", "PERSONA"],
+  ["99999907r", "DNI"],
+  ["17-6-1974", "FECHA_NAC"],
+  ["59 10234567 26", "NSS"],
+  ["755.30.21.44", "TELEFONO"],
+  ["754 72 18 06", "TELEFONO"],
+  ["manolortega74@example.com", "CORREO"],
+  ["c/ esparraguera 9, 2º dcha", "DIRECCION"],
+  ["montequinto", "LOCALIDAD"],
+  ["kevin", "PERSONA"],
+  ["aitana ortega", "PERSONA"],
+  ["yolanda", "PERSONA"],
+  ["ES3821000418922391670020", "IBAN"],
+  ["talleres hnos. marquez sl", "CENTRO"],
+  ["ies torre de los herberos", "CENTRO"],
+  ["rocio", "PERSONA"],
+  ["aitana", "PERSONA"],
+  ["vazquez", "PERSONA"],
+  ["c.s. santa ana", "CENTRO"],
+  ["paco ortega", "PERSONA"],
+  ["avda. de andalucia 112, 1º izq", "DIRECCION"],
+  ["utrera", "LOCALIDAD"],
+  ["+34750112233", "TELEFONO"],
+  ["carmen", "PERSONA"],
+  ["sevilla", "LOCALIDAD"]
+ ],
+ "mismas": [
+  ["manuel ortega pineda", "manolo"],
+  ["aitana ortega", "aitana"]
+ ],
+ "distintas": [
+  ["manuel ortega pineda", "paco ortega"],
+  ["manuel ortega pineda", "aitana ortega"],
+  ["aitana ortega", "paco ortega"]
+ ]
+}

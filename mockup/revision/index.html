@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anonimizador: vista tipo Word</title>
+<meta name="description" content="Maqueta de la siguiente versión del anonimizador. Validar: aspecto de PC más denso (letra y botones pequeños, esquinas rectas, más sitio para el informe); vista tipo Word con cambios marcados (tachado, subrayado por autor), comentarios en globos al margen y selector de marcas (Todas las marcas / Sin marcas / Original); datos detectados encima de todo eso; respuesta de ChatGPT con sus propios cambios, comentarios y formato (resaltado, color, negrita) y el aviso de la etiqueta deformada.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232f6f5e'/%3E%3Cpath d='M10 7h9l4 4v14H10z' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<script>
+  // Tema antes de pintar: ?tema=claro|oscuro (para capturas) o lo guardado.
+  (function () {
+    var t = null, q = new URLSearchParams(location.search).get('tema');
+    if (q === 'claro') t = 'light'; else if (q === 'oscuro') t = 'dark';
+    if (!t) { try { t = localStorage.getItem('anon-maq-tema'); } catch (e) {} }
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="estilos.css">
+<script src="maqueta.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></span><span class="name">Anonimizador</span><span class="maq" title="Esto es una maqueta: no lee ni guarda nada">maqueta</span></div>
+    <span class="local" title="Todo se queda en este PC: nada se envía a internet"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="lt">Todo se queda en este PC</span></span>
+    <div class="seg mode" role="tablist" aria-label="Qué quieres hacer">
+      <button role="tab" id="tab-anon" aria-selected="true" data-mode="anon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="5" rx="1"/><path d="M3 16h7M14 16h7"/></svg><span><span class="num">1. </span>Anonimizar</span></button>
+      <button role="tab" id="tab-rest" aria-selected="false" data-mode="rest"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span><span class="num">2. </span>Restaurar</span></button>
+      <button role="tab" id="tab-hist" aria-selected="false" data-mode="hist"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="num">3. </span>Historial</span></button>
+    </div>
+    <button class="btn sec sm help" title="Un recorrido guiado con un informe de ejemplo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span class="txt">¿Cómo funciona?</span></button>
+    <div class="seg theme" role="group" aria-label="Tema">
+      <button data-t="auto" aria-pressed="true" title="Tema automático"><span class="txt">Auto</span><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span></button>
+      <button data-t="light" aria-pressed="false" title="Tema claro"><span class="txt">Claro</span><span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+      <button data-t="dark" aria-pressed="false" title="Tema oscuro"><span class="txt">Oscuro</span><span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 1. ANONIMIZAR ================= -->
+    <section class="view" id="v-anon">
+      <div class="card a-inf">
+        <div class="card-h"><span class="step">1</span><h2>El informe</h2></div>
+        <div class="card-b">
+          <div class="file"><span class="file-ico">W</span><div style="min-width:0"><div class="file-name">Informe social de seguimiento (ejemplo).docx</div><div class="muted small">Word · 398 palabras · cargado a las 10:42</div></div></div>
+          <p class="trae"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span>Trae <b>5 cambios marcados</b> y <b>2 comentarios</b> de 2 personas. También se tapan.</span></p>
+          <div class="codigo"><span class="cod-chip" title="Código de este informe">Código <b>C7Z</b></span><span class="muted small">Va delante de cada etiqueta (<span class="nw">[C7Z-PERSONA_1]</span>): así se sabe de qué informe viene la respuesta.</span></div>
+          <div class="file-row"><button class="btn sec sm">Cambiar archivo</button><span class="muted small">o arrastra otro aquí</span></div>
+        </div>
+      </div>
+
+      <div class="card a-met">
+        <div class="card-h"><span class="step">2</span><h2>Cómo se sustituye</h2></div>
+        <div class="card-b">
+          <div class="opts" role="radiogroup" aria-label="Cómo se sustituye">
+            <button class="opt" role="radio" aria-checked="true" data-modo="etiquetas">
+              <span class="radio"></span><span class="opt-t">Etiquetas numeradas</span>
+              <span class="opt-s">La más segura al restaurar.</span>
+              <span class="opt-p"><span class="tk t-persona">[C7Z-PERSONA_1]</span> vive en <span class="tk t-direccion">[C7Z-DIRECCION_1]</span> con su hijo <span class="tk t-persona">[C7Z-PERSONA_2]</span>.</span>
+            </button>
+            <button class="opt" role="radio" aria-checked="false" data-modo="seudonimos">
+              <span class="radio"></span><span class="opt-t">Nombres inventados</span>
+              <span class="opt-s">Se lee natural y la IA corrige mejor. Nombres y calles inventados, del mismo sexo.</span>
+              <span class="opt-p"><span class="tk t-persona">Carmen Ortega</span> vive en <span class="tk t-direccion">C/ Las Acacias, 7</span> con su hijo <span class="tk t-persona">Hugo</span>.</span>
+            </button>
+          </div>
+          <label class="check"><input type="checkbox" class="cb"> <span>Recordar esta forma para los próximos informes</span></label>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>¿Y tacharlo sin más (████)? No se ofrece: luego no se podría devolver cada dato a su sitio.</span></p>
+        </div>
+      </div>
+
+      <div class="card a-act">
+        <div class="card-h"><span class="step">4</span><h2>Llévalo a la IA</h2></div>
+        <div class="card-b">
+          <div class="acts">
+            <button class="btn" data-swap="Copiado"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="swap"><span>Copiar texto anonimizado</span><span class="off">Copiado</span></span></button>
+            <button class="btn" data-swap="Descargado" data-nota="dl-anon-nota" data-fich="Informe social de seguimiento (ejemplo) - anonimizado.docx"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="swap"><span>Descargar Word anonimizado</span><span class="off">Descargado</span></span></button>
+          </div>
+          <p class="dl-nota" id="dl-anon-nota"><span>Al descargarlo, se guarda en la carpeta Descargas. Lleva los cambios marcados y los comentarios, con «Revisor 1» y «Revisor 2».</span></p>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>La tabla de equivalencias se guarda solo en este PC, junto a este informe.</span></p>
+        </div>
+      </div>
+
+      <div class="card a-doc fill">
+        <div class="card-h doc-h">
+          <span class="step">3</span><h2>Revisa lo que se tapa</h2>
+          <div class="doc-tools">
+            <div class="seg" role="group" aria-label="Qué datos ver">
+              <button data-vista="real" aria-pressed="false" title="El informe con los datos reales, marcados">Datos reales</button>
+              <button data-vista="sub" aria-pressed="true" title="Lo que verá la IA">Cómo quedará</button>
+            </div>
+            <div class="marcas" data-doc="anon"></div>
+            <span class="stat" id="stat-anon"></span>
+          </div>
+        </div>
+        <p class="hint"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Pulsa una marca para quitarla. Si ves algo sin tapar, selecciónalo y pulsa <b>Tapar esto también</b>. Lo tachado y los comentarios también van a la IA: revísalos igual.</span></p>
+        <div class="lienzo scroll"><div class="hoja" id="hoja-anon"><div class="pagina" id="pag-anon"></div><aside class="margen" id="mar-anon"></aside><svg class="lineas" aria-hidden="true"></svg></div></div>
+      </div>
+
+      <div class="card a-pan fill">
+        <div class="card-h"><h2>Datos detectados</h2><span class="muted small" id="pan-sum"></span></div>
+        <div class="scroll" id="panel"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2. RESTAURAR ================= -->
+    <section class="view" id="v-rest" hidden>
+      <div class="card a-ia">
+        <div class="card-h"><span class="step">1</span><h2>Lo que te ha devuelto la IA</h2></div>
+        <div class="card-b">
+          <div class="file"><span class="file-ico">W</span><div style="min-width:0"><div class="file-name">Respuesta de la IA (ejemplo).docx</div><div class="muted small">Word · arrastrado a las 11:05</div></div></div>
+          <p class="trae"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span>Trae <b>4 cambios de ChatGPT</b> con <b>3 comentarios</b> suyos, y los 5 cambios y 2 comentarios del equipo.</span></p>
+          <div class="file-row"><button class="btn sec sm">Elegir otro Word</button><button class="link">o pega el texto</button></div>
+        </div>
+      </div>
+
+      <div class="card a-sel">
+        <div class="card-h"><span class="step">2</span><h2>¿De qué informe viene?</h2></div>
+        <div class="card-b">
+          <p class="det-lead">Viene de:</p>
+          <div class="cand"><span class="file-ico">W</span><div class="cand-b"><div class="nm">Informe social de seguimiento (ejemplo).docx <span class="cod-n">(código C7Z)</span></div><div class="mt">Anonimizado hoy a las 10:42 · Etiquetas</div><div class="why"><span class="conf c-hi">Seguro</span> 24 etiquetas con su código</div></div><button class="btn sec sm">No es este ▾</button></div>
+        </div>
+      </div>
+
+      <div class="card a-act2">
+        <div class="card-h"><span class="step">4</span><h2>Llévate el texto final</h2></div>
+        <div class="card-b">
+          <div class="acts">
+            <button class="btn" data-swap="Copiado"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="swap"><span>Copiar texto restaurado</span><span class="off">Copiado</span></span></button>
+            <button class="btn" data-swap="Descargado" data-nota="dl-rest-nota" data-fich="Respuesta de la IA (ejemplo) - restaurado.docx" data-reales="1"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="swap"><span>Descargar Word restaurado</span><span class="off">Descargado</span></span></button>
+          </div>
+          <p class="dl-nota" id="dl-rest-nota"><span>Al descargarlo, se guarda en la carpeta Descargas. Conserva el formato, los cambios marcados y los comentarios, sea cual sea la vista.</span></p>
+          <p class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><button class="link">Descargar en texto (.txt)</button></span></p>
+        </div>
+      </div>
+
+      <div class="card a-res fill">
+        <div class="card-h doc-h">
+          <span class="step">3</span><h2>Texto restaurado</h2>
+          <button class="warn-count" id="warn-count"></button>
+          <span class="muted small stat" id="res-stat"></span>
+          <div class="doc-tools"><div class="marcas" data-doc="rest"></div></div>
+        </div>
+        <div class="lienzo scroll"><div class="hoja" id="hoja-rest"><div class="pagina" id="pag-rest"></div><aside class="margen" id="mar-rest"></aside><svg class="lineas" aria-hidden="true"></svg></div></div>
+      </div>
+
+      <div class="card a-tab fill">
+        <div class="card-h"><h2>Tabla de este informe</h2></div>
+        <p class="hint" style="padding-bottom:6px">Informe social de seguimiento (ejemplo).docx · código C7Z · guardada solo en este PC.</p>
+        <div class="scroll" id="tabla"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. HISTORIAL ================= -->
+    <section class="view" id="v-hist" hidden>
+      <div class="card a-hl fill">
+        <div class="card-h"><h2>Informes anonimizados</h2><span class="muted small">4 informes</span></div>
+        <div class="card-b hl-top">
+          <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Buscar por nombre, código o lo que pone (p. ej. Laura)" aria-label="Buscar en el historial" spellcheck="false"></label>
+          <div class="hl-set"><label for="h-auto">Borrar del historial automáticamente pasados</label>
+            <select id="h-auto"><option>7 días</option><option selected>30 días</option><option>90 días</option><option>1 año</option><option>Nunca</option></select>
+            <button class="btn sec sm danger" id="h-todo">Borrar todo el historial</button></div>
+          <p class="note" style="margin:0"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>El historial y las tablas solo se guardan en este PC.</span></p>
+        </div>
+        <div class="scroll hlist">
+          <div class="hrow open">
+            <span class="file-ico">W</span>
+            <div class="hrow-b"><div class="nm">Informe social de seguimiento (ejemplo).docx</div><div class="mt">hoy, 10:42 · Etiquetas · 16 datos tapados · código C7Z</div><span class="chip done">Restaurado el 18/11</span></div>
+            <div class="hrow-acts"><button class="btn sec sm">Abrir</button><button class="btn sec sm">Restaurar respuesta</button><button class="btn sec sm danger">Borrar</button></div>
+          </div>
+          <div class="hrow">
+            <span class="file-ico">W</span>
+            <div class="hrow-b"><div class="nm">Derivación a salud mental.docx</div><div class="mt">14/11, 9:15 · Nombres inventados · 9 datos tapados · código P4M</div><span class="chip pend">Pendiente de restaurar</span></div>
+            <div class="hrow-acts"><button class="btn sec sm">Abrir</button><button class="btn sec sm">Restaurar respuesta</button><button class="btn sec sm danger">Borrar</button></div>
+          </div>
+          <div class="hrow">
+            <span class="file-ico">W</span>
+            <div class="hrow-b"><div class="nm">Seguimiento PAI octubre.docx</div><div class="mt">12/11, 12:30 · Etiquetas · 22 datos tapados · código 8KD</div><span class="chip done">Restaurado el 12/11</span></div>
+            <div class="hrow-acts"><button class="btn sec sm">Abrir</button><button class="btn sec sm">Restaurar respuesta</button><button class="btn sec sm danger">Borrar</button></div>
+          </div>
+          <div class="hrow">
+            <span class="file-ico txt">T</span>
+            <div class="hrow-b"><div class="nm">Texto pegado</div><div class="mt">05/11, 17:02 · Etiquetas · 4 datos tapados · código W2R</div><span class="chip pend">Pendiente de restaurar</span></div>
+            <div class="hrow-acts"><button class="btn sec sm">Abrir</button><button class="btn sec sm">Restaurar respuesta</button><button class="btn sec sm danger">Borrar</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="card a-hd fill">
+        <div class="card-h det-h"><span class="file-ico">W</span><div><h2>Informe social de seguimiento (ejemplo).docx</h2><div class="muted small">Anonimizado hoy a las 10:42 · Etiquetas · 16 datos tapados · código C7Z</div></div></div>
+        <div class="doc-tools" style="padding:8px 10px"><div class="seg" role="group" aria-label="Qué ver"><button aria-pressed="true">Tabla de equivalencias</button><button aria-pressed="false">Texto anonimizado</button></div><button class="btn sm">Restaurar respuesta</button></div>
+        <div class="scroll" id="tabla-hist"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="pop" id="pop" hidden></div>
+</body>
+</html>

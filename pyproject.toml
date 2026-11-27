@@ -1,0 +1,39 @@
+[project]
+name = "anonimizador"
+version = "0.1.4"
+description = "Seudonimiza informes de servicios sociales en el propio PC antes de pasarlos a una IA y restaura la respuesta con los datos reales"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [
+    { name = "calm dijkstra", email = "43544576+calm-dijkstra@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "es-core-news-md",
+    "fastapi>=0.163.1",
+    "presidio-analyzer>=2.2.366",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.33",
+    "rapidfuzz>=3.14.6",
+    "spacy>=3.8.18",
+    "uvicorn[standard]>=0.54.0",
+    "velopack==1.2.161",
+]
+
+[project.scripts]
+anonimizador = "anonimizador:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pyinstaller>=6.22.3",
+    "pytest>=9.2.0",
+]
+
+[tool.uv.sources]
+es-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl" }

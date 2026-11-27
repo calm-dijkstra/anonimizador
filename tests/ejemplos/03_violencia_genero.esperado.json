@@ -1,0 +1,84 @@
+{
+ "datos": [
+  [
+   "VG/2025/017",
+   "EXPEDIENTE"
+  ],
+  [
+   "Fátima Benali",
+   "PERSONA"
+  ],
+  [
+   "Z9999904S",
+   "DNI"
+  ],
+  [
+   "02-09-1993",
+   "FECHA_NAC"
+  ],
+  [
+   "0034 781-55-90-12",
+   "TELEFONO"
+  ],
+  [
+   "fbenali93@example.net",
+   "CORREO"
+  ],
+  [
+   "Fátima",
+   "PERSONA"
+  ],
+  [
+   "Centro de Salud de El Bercial",
+   "CENTRO"
+  ],
+  [
+   "Karim El Idrissi",
+   "PERSONA"
+  ],
+  [
+   "calle Pino Silvestre, 7, bajo A",
+   "DIRECCION"
+  ],
+  [
+   "Getafe",
+   "LOCALIDAD"
+  ],
+  [
+   "Adam El Idrissi Benali",
+   "PERSONA"
+  ],
+  [
+   "Escuela Infantil Los Gorriones",
+   "CENTRO"
+  ],
+  [
+   "Marcos Villalba",
+   "PERSONA"
+  ],
+  [
+   "Samira Benali",
+   "PERSONA"
+  ],
+  [
+   "Leganés",
+   "LOCALIDAD"
+  ]
+ ],
+ "mismas": [
+  [
+   "Fátima Benali",
+   "Fátima"
+  ]
+ ],
+ "distintas": [
+  [
+   "Fátima Benali",
+   "Samira Benali"
+  ],
+  [
+   "Karim El Idrissi",
+   "Adam El Idrissi Benali"
+  ]
+ ]
+}

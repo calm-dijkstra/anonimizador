@@ -1,0 +1,14 @@
+{"datos": [
+ ["AB-112/2025", "EXPEDIENTE"], ["IES Ramiro de Maeztu Sur", "CENTRO"],
+ ["Jonathan Heredia Cortés", "PERSONA"], ["11/06/2011", "FECHA_NAC"],
+ ["Yaiza Heredia Cortés", "PERSONA"], ["25-03-2014", "FECHA_NAC"], ["CEIP Virgen de la Paloma", "CENTRO"],
+ ["Encarnación Cortés Amador", "PERSONA"], ["99999904K", "DNI"], ["778 90 12 34", "TELEFONO"],
+ ["Travesía de San Roque, 9, bajo", "DIRECCION"], ["Parla", "LOCALIDAD"], ["28981", "DIRECCION"],
+ ["Vanesa Cortés", "PERSONA"], ["Hospital Universitario Infanta Cristina", "CENTRO"], ["Manuel Heredia", "PERSONA"],
+ ["Centro Penitenciario Madrid VI", "CENTRO"], ["Cortés Amador", "PERSONA"], ["Jonathan", "PERSONA"],
+ ["Alberto Sanz", "PERSONA"], ["Yaiza", "PERSONA"], ["Nuria Campos", "PERSONA"], ["Encarnación", "PERSONA"],
+ ["Asociación Barró", "CENTRO"], ["calle Fuenlabrada", "DIRECCION"]
+],
+ "mismas": [["Jonathan Heredia Cortés", "Jonathan"], ["Encarnación Cortés Amador", "Cortés Amador", "Encarnación"]],
+ "distintas": [["Jonathan Heredia Cortés", "Yaiza Heredia Cortés"], ["Vanesa Cortés", "Encarnación Cortés Amador"]]
+}

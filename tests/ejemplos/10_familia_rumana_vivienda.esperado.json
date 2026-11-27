@@ -1,0 +1,43 @@
+{
+ "datos": [
+  ["2026/COS/0352", "EXPEDIENTE"],
+  ["Popescu", "PERSONA"],
+  ["calle Doctor Fleming 23, bajo izquierda", "DIRECCION"],
+  ["La Rambla", "LOCALIDAD"],
+  ["Coslada", "LOCALIDAD"],
+  ["Andreea Dumitru", "PERSONA"],
+  ["Ionuț Popescu", "PERSONA"],
+  ["Z9999903Z", "DNI"],
+  ["Andreea", "PERSONA"],
+  ["z9999912t", "DNI"],
+  ["14.05.1988", "FECHA_NAC"],
+  ["Bacău", "LOCALIDAD"],
+  ["Mihai", "PERSONA"],
+  ["Elena Popescu", "PERSONA"],
+  ["CEIP Valle Inclán", "CENTRO"],
+  ["Elena", "PERSONA"],
+  ["Escuela Infantil Los Pinos", "CENTRO"],
+  ["Ionuț", "PERSONA"],
+  ["San Fernando de Henares", "LOCALIDAD"],
+  ["Centro de Salud Ciudad San Pablo", "CENTRO"],
+  ["Ballesteros", "PERSONA"],
+  ["Construcciones Henares 2004 S.L.", "CENTRO"],
+  ["ES3701822471744588361020", "IBAN"],
+  ["0034 772 18 40 96", "TELEFONO"],
+  ["andreea.dumitru88@example.net", "CORREO"],
+  ["Ioana Dumitru", "PERSONA"],
+  ["avenida de la Constitución 140, 3.º A", "DIRECCION"],
+  ["Torrejón de Ardoz", "LOCALIDAD"],
+  ["28850", "DIRECCION"]
+ ],
+ "mismas": [
+  ["Andreea Dumitru", "Andreea"],
+  ["Ionuț Popescu", "Ionuț"],
+  ["Elena Popescu", "Elena"]
+ ],
+ "distintas": [
+  ["Andreea Dumitru", "Ioana Dumitru"],
+  ["Ionuț Popescu", "Elena Popescu"],
+  ["Mihai", "Elena Popescu"]
+ ]
+}

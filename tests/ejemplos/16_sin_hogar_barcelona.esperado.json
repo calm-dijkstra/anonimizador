@@ -1,0 +1,208 @@
+{
+ "datos": [
+  [
+   "Montserrat Puig i Ferrer",
+   "PERSONA"
+  ],
+  [
+   "Montse Puig",
+   "PERSONA"
+  ],
+  [
+   "Francisco Javier Ruiz Montoya",
+   "PERSONA"
+  ],
+  [
+   "Paco",
+   "PERSONA"
+  ],
+  [
+   "Rubio",
+   "PERSONA"
+  ],
+  [
+   "Tomasz Kowalski",
+   "PERSONA"
+  ],
+  [
+   "Ainhoa Bertran Soler",
+   "PERSONA"
+  ],
+  [
+   "Encarnación Ruiz Montoya",
+   "PERSONA"
+  ],
+  [
+   "Encarni",
+   "PERSONA"
+  ],
+  [
+   "Joan Ruiz Pla",
+   "PERSONA"
+  ],
+  [
+   "Ruiz Pla",
+   "PERSONA"
+  ],
+  [
+   "Pep Garriga",
+   "PERSONA"
+  ],
+  [
+   "Jordi Casals Roig",
+   "PERSONA"
+  ],
+  [
+   "Jordi",
+   "PERSONA"
+  ],
+  [
+   "SIS-BCN-26-07731",
+   "EXPEDIENTE"
+  ],
+  [
+   "99999913F",
+   "DNI"
+  ],
+  [
+   "Z9999902J",
+   "DNI"
+  ],
+  [
+   "17-03-1971",
+   "FECHA_NAC"
+  ],
+  [
+   "57 31847265 89",
+   "NSS"
+  ],
+  [
+   "0034 795 30 21 88",
+   "TELEFONO"
+  ],
+  [
+   "78 387 41 26",
+   "TELEFONO"
+  ],
+  [
+   "mpuig@sostrecomu.example.org",
+   "CORREO"
+  ],
+  [
+   "Gran Via de les Corts Catalanes, 585",
+   "DIRECCION"
+  ],
+  [
+   "Avda. Martí Pujol, 340, 5º 2ª, 08911",
+   "DIRECCION"
+  ],
+  [
+   "c/ del Progrés, 41, 2n 1a",
+   "DIRECCION"
+  ],
+  [
+   "Carrer de la Riereta, 7, baixos, 08001",
+   "DIRECCION"
+  ],
+  [
+   "Ciutat Vella",
+   "LOCALIDAD"
+  ],
+  [
+   "Linares",
+   "LOCALIDAD"
+  ],
+  [
+   "Jaén",
+   "LOCALIDAD"
+  ],
+  [
+   "Sant Antoni",
+   "LOCALIDAD"
+  ],
+  [
+   "Raval",
+   "LOCALIDAD"
+  ],
+  [
+   "Gòtic",
+   "LOCALIDAD"
+  ],
+  [
+   "Badalona",
+   "LOCALIDAD"
+  ],
+  [
+   "Llefià",
+   "LOCALIDAD"
+  ],
+  [
+   "Poblenou",
+   "LOCALIDAD"
+  ],
+  [
+   "L'Hospitalet de Llobregat",
+   "LOCALIDAD"
+  ],
+  [
+   "Barcelona",
+   "LOCALIDAD"
+  ],
+  [
+   "Fundació Sostre Comú",
+   "CENTRO"
+  ],
+  [
+   "Hospital del Mar",
+   "CENTRO"
+  ],
+  [
+   "CAP Drassanes",
+   "CENTRO"
+  ],
+  [
+   "Bar Can Pep",
+   "CENTRO"
+  ]
+ ],
+ "mismas": [
+  [
+   "Montserrat Puig i Ferrer",
+   "Montse Puig"
+  ],
+  [
+   "Francisco Javier Ruiz Montoya",
+   "Paco"
+  ],
+  [
+   "Tomasz Kowalski",
+   "Rubio"
+  ],
+  [
+   "Encarnación Ruiz Montoya",
+   "Encarni"
+  ],
+  [
+   "Joan Ruiz Pla",
+   "Ruiz Pla"
+  ],
+  [
+   "Jordi Casals Roig",
+   "Jordi"
+  ]
+ ],
+ "distintas": [
+  [
+   "Francisco Javier Ruiz Montoya",
+   "Joan Ruiz Pla"
+  ],
+  [
+   "Paco",
+   "Pep Garriga"
+  ],
+  [
+   "Francisco Javier Ruiz Montoya",
+   "Encarnación Ruiz Montoya"
+  ]
+ ]
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Anonimizador: Ajustes</title>
+<meta name="description" content="Maqueta de los Ajustes del Anonimizador al estilo de Configuración de Windows 11: panel de navegación a la izquierda y filas de ajustes con el control a la derecha. Validar: grupos y textos, estados de las actualizaciones (panel amarillo), aviso «Tu organización administra…», tamaño del texto, borrar y restablecer con confirmación, y Acerca de. Comparar con version-anterior.html.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232f6f5e'/%3E%3Cpath d='M10 7h9l4 4v14H10z' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<script>
+  // Tema y tamaño antes de pintar: ?tema=claro|oscuro (para capturas) o lo guardado.
+  (function () {
+    var t = null, q = new URLSearchParams(location.search).get('tema');
+    if (q === 'claro') t = 'light'; else if (q === 'oscuro') t = 'dark';
+    if (!t) { try { t = localStorage.getItem('anon-maq-tema'); } catch (e) {} }
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="estilos.css">
+<script src="maqueta.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><i data-i="doc"></i></span><span class="name">Anonimizador</span><span class="maq" title="Esto es una maqueta: no lee ni guarda nada">maqueta</span></div>
+  <span class="local" title="Todo se queda en este PC: nada se envía a internet"><i data-i="lock"></i><span class="lt">Todo se queda en este PC</span></span>
+  <div class="seg mode" role="tablist" aria-label="Qué quieres hacer">
+    <button role="tab" aria-selected="false"><i data-i="anon"></i><span><span class="num">1. </span>Anonimizar</span></button>
+    <button role="tab" aria-selected="false"><i data-i="rest"></i><span><span class="num">2. </span>Restaurar</span></button>
+    <button role="tab" aria-selected="false"><i data-i="hist"></i><span><span class="num">3. </span>Historial</span></button>
+  </div>
+  <button class="hbtn help" title="Un recorrido guiado con un informe de ejemplo" aria-label="¿Cómo funciona? Recorrido guiado"><i data-i="help"></i><span class="txt">¿Cómo funciona?</span></button>
+  <button class="hbtn" aria-pressed="true" aria-label="Ajustes" title="Ajustes"><i data-i="gear"></i><span class="txt">Ajustes</span></button>
+</header>
+
+<div class="ajustes">
+  <nav class="nav" id="nav" aria-label="Secciones de los ajustes">
+    <button class="nav-back" title="Volver a Anonimizar"><i data-i="back"></i><span class="lbl">Volver a Anonimizar</span></button>
+    <a href="#actualizaciones" data-p="actualizaciones" title="Actualizaciones"><i data-i="update"></i><span class="lbl">Actualizaciones</span></a>
+    <a href="#historial" data-p="historial" title="Historial"><i data-i="hist"></i><span class="lbl">Historial</span></a>
+    <a href="#apariencia" data-p="apariencia" title="Apariencia"><i data-i="brush"></i><span class="lbl">Apariencia</span></a>
+    <a href="#ayuda" data-p="ayuda" title="Ayuda"><i data-i="help"></i><span class="lbl">Ayuda</span></a>
+    <div class="nav-sep abajo"></div>
+    <a href="#acerca" data-p="acerca" title="Acerca de"><i data-i="info"></i><span class="lbl">Acerca de</span></a>
+  </nav>
+
+  <main class="pagina">
+    <!-- ================= ACTUALIZACIONES ================= -->
+    <section id="p-actualizaciones" aria-labelledby="t-act">
+      <h1 class="titulo"><button class="hamb" aria-label="Mostrar las secciones" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button><span id="t-act">Actualizaciones</span></h1>
+
+      <div class="infobar" id="org-bar" role="status" hidden><i data-i="info"></i><span><b>Tu organización administra algunas de estas opciones.</b> Si necesitas una versión nueva, pídesela a tu servicio informático.</span></div>
+
+      <div class="hero">
+        <div class="capas" id="estado" aria-live="polite">
+          <div class="est-u" data-e="aldia"><span class="ico ok"><i data-i="okc"></i></span><div><h2>Estás al día</h2><p>Última comprobación: <span class="hora">hoy a las 10:42</span></p></div></div>
+          <div class="est-u" data-e="buscando" data-off><span class="ico"><span class="ring"></span></span><div><h2>Buscando una versión nueva…</h2><p>Puedes seguir trabajando.</p></div></div>
+          <div class="est-u" data-e="descargando" data-off><span class="ico"><span class="ring"></span></span><div><h2>Descargando la versión 0.1.2</h2><p>45 % · Puedes seguir trabajando.</p><div class="barra" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Descarga"><i></i></div></div></div>
+          <div class="est-u" data-e="lista" data-off><span class="ico ok"><i data-i="down"></i></span><div><h2>Versión 0.1.2 lista</h2><p>Se instalará sola al cerrar el programa. No hace falta hacer nada. <a href="#novedades" data-abre-nov>Qué trae</a></p></div></div>
+          <div class="est-u" data-e="error" data-off><span class="ico av"><i data-i="warn"></i></span><div><h2>No se ha podido comprobar</h2><p>Parece que no hay conexión. Se volverá a intentar la próxima vez que abras el programa. Último intento: hoy a las 10:42.</p></div></div>
+          <div class="est-u" data-e="apagado" data-off><span class="ico gr"><i data-i="pause"></i></span><div><h2>Búsqueda automática desactivada</h2><p id="apagado-sub">Última comprobación: 3 de noviembre. Puedes buscar cuando quieras.</p></div></div>
+          <div class="est-u" data-e="org" data-off><span class="ico gr"><i data-i="org"></i></span><div><h2>Las actualizaciones las gestiona tu organización</h2><p>Este PC no busca versiones nuevas por su cuenta.</p></div></div>
+          <div class="est-u" data-e="sin" data-off><span class="ico gr"><i data-i="pause"></i></span><div><h2>Esta copia no se actualiza sola</h2><p>Las versiones nuevas se instalan a mano.</p></div></div>
+        </div>
+        <button class="btn acento" id="buscar">Buscar ahora</button>
+      </div>
+
+      <h2 class="grupo">Opciones</h2>
+      <div class="pila">
+        <div class="exp" id="exp-auto">
+          <div class="exp-h" data-open="false">
+            <i data-i="update"></i>
+            <div class="tx"><span class="t" id="auto-t">Buscar actualizaciones automáticamente</span>
+              <span class="capas d" id="auto-d"><span data-x="normal">Es la única conexión a internet del programa. No envía nada de tus informes.</span><span data-x="org" data-off><i data-i="lock" style="width:12px;height:12px;vertical-align:-1px"></i> Lo gestiona tu organización.</span><span data-x="sin" data-off>Esta copia del programa no lo incluye.</span></span></div>
+            <div class="ctl">
+              <button class="tg" id="tg-auto" role="switch" aria-checked="true" aria-labelledby="auto-t" aria-describedby="auto-d"><span class="est"><span class="si">Activado</span><span class="no">Desactivado</span></span><span class="pista"></span></button>
+              <button class="chev" aria-expanded="false" aria-controls="auto-c" aria-label="Más detalles"><i data-i="chev"></i></button>
+            </div>
+          </div>
+          <div class="exp-c" id="auto-c" hidden>
+            <div class="exp-r"><span class="k">Qué se envía</span><span class="v">Solo la pregunta de si hay una versión nueva. Nada de tus informes, ni nombres, ni cómo usas el programa.</span></div>
+            <div class="exp-r"><span class="k">Cuándo</span><span class="v">Al abrir el programa, sin molestar. La versión nueva se instala al cerrarlo, nunca mientras trabajas.</span></div>
+            <div class="exp-r"><span class="k">Si lo desactivas</span><span class="v">El programa no se conecta a nada. Solo buscará si pulsas «Buscar ahora».</span></div>
+            <div class="exp-r" id="org-fila" hidden><span class="k">Tu organización</span><span class="v">Tu servicio informático ha fijado este ajuste en este PC, y por eso no se puede cambiar aquí.</span></div>
+          </div>
+        </div>
+
+        <div class="exp" id="novedades">
+          <div class="exp-h" data-open="false">
+            <i data-i="spark"></i>
+            <div class="tx"><span class="t">Versión instalada</span><span class="d">0.1.1 · 12 de noviembre de 2026</span></div>
+            <div class="ctl"><span class="d" style="color:var(--text-2)">Novedades</span><button class="chev" aria-expanded="false" aria-controls="nov-c" aria-label="Ver las novedades"><i data-i="chev"></i></button></div>
+          </div>
+          <div class="exp-c" id="nov-c" hidden>
+            <div class="exp-r" id="nov-012" hidden><span class="k">0.1.2 (al cerrar)</span><span class="v"><ul><li>Esta pantalla de Ajustes.</li><li>Las instrucciones y los ejemplos, a un clic desde Ayuda.</li></ul></span></div>
+            <div class="exp-r"><span class="k">0.1.1 (la tuya)</span><span class="v"><ul><li>Se instala con un clic, sin pedir permisos de administrador.</li><li>Se actualiza sola al cerrar el programa.</li></ul></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORIAL ================= -->
+    <section id="p-historial" aria-labelledby="t-hist" hidden>
+      <h1 class="titulo"><button class="hamb" aria-label="Mostrar las secciones" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button><span id="t-hist">Historial</span></h1>
+      <h2 class="grupo">Comportamiento</h2>
+      <div class="pila">
+        <div class="sc"><i data-i="timer"></i><div class="tx"><label class="t" for="h-auto">Borrar informes antiguos automáticamente</label><span class="d">Los informes y sus tablas se borran solos pasado este tiempo.</span></div>
+          <div class="ctl"><select class="combo" id="h-auto"><option value="7">Pasados 7 días</option><option value="30" selected>Pasados 30 días</option><option value="90">Pasados 90 días</option><option value="365">Pasado 1 año</option><option value="0">Nunca</option></select></div></div>
+      </div>
+      <h2 class="grupo">Datos</h2>
+      <div class="pila">
+        <div class="sc"><i data-i="lock"></i><div class="tx"><span class="t">Informes guardados</span><span class="d" id="h-cuenta">12 informes, guardados solo en este PC.</span></div></div>
+        <div class="sc"><i data-i="trash"></i><div class="tx"><span class="t">Borrar todo el historial</span><span class="d">Se borran todos los informes con sus tablas: ya no podrás restaurar sus respuestas. Tus ajustes se conservan.</span></div>
+          <div class="ctl ancla"><button class="btn" id="h-todo" aria-expanded="false" aria-controls="fly-todo" aria-haspopup="dialog">Borrar todo</button>
+            <div class="flyout" id="fly-todo" role="dialog" aria-labelledby="fly-todo-t" hidden><b id="fly-todo-t">¿Borrar todo el historial (12 informes)?</b><p>No se puede deshacer.</p>
+              <div class="btns"><button class="btn rojo" data-ok>Sí, borrar todo</button><button class="btn" data-no>Cancelar</button></div></div></div></div>
+      </div>
+    </section>
+
+    <!-- ================= APARIENCIA ================= -->
+    <section id="p-apariencia" aria-labelledby="t-ap" hidden>
+      <h1 class="titulo"><button class="hamb" aria-label="Mostrar las secciones" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button><span id="t-ap">Apariencia</span></h1>
+      <div class="pila">
+        <div class="sc"><i data-i="brush"></i><div class="tx"><label class="t" for="tema">Tema</label><span class="d">Claro, oscuro o el mismo que Windows.</span></div>
+          <div class="ctl"><select class="combo" id="tema"><option value="auto">Como Windows</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></div></div>
+        <div class="sc"><i data-i="text"></i><div class="tx"><label class="t" for="tamano">Tamaño del texto</label><span class="d">Agranda las letras y los botones de todo el programa.</span></div>
+          <div class="ctl"><select class="combo" id="tamano"><option value="1">Normal</option><option value="1.15">Grande</option><option value="1.3">Muy grande</option></select></div></div>
+      </div>
+    </section>
+
+    <!-- ================= AYUDA ================= -->
+    <section id="p-ayuda" aria-labelledby="t-ay" hidden>
+      <h1 class="titulo"><button class="hamb" aria-label="Mostrar las secciones" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button><span id="t-ay">Ayuda</span></h1>
+      <div class="pila">
+        <button class="sc click" data-aviso="ay" data-msg="Empezaría el recorrido guiado con un informe inventado."><i data-i="play"></i><span class="tx"><span class="t">Ver el tutorial</span><span class="d">Un recorrido guiado con un informe inventado.</span></span><i data-i="chevr" class="ir"></i></button>
+        <button class="sc click" data-aviso="ay" data-msg="Se abriría «Instrucciones del Anonimizador.pdf» en tu visor de PDF."><i data-i="doc"></i><span class="tx"><span class="t">Instrucciones (PDF)</span><span class="d">Para leerlas o imprimirlas.</span></span><i data-i="ext" class="ir"></i></button>
+        <button class="sc click" data-aviso="ay" data-msg="Se abriría la carpeta de ejemplos en el Explorador de archivos."><i data-i="folder"></i><span class="tx"><span class="t">Carpeta de ejemplos</span><span class="d">Un informe y una respuesta inventados, para probar el programa.</span></span><i data-i="ext" class="ir"></i></button>
+      </div>
+      <p class="aviso" id="aviso-ay" aria-live="polite"></p>
+    </section>
+
+    <!-- ================= ACERCA DE ================= -->
+    <section id="p-acerca" aria-labelledby="t-ac" hidden>
+      <h1 class="titulo"><button class="hamb" aria-label="Mostrar las secciones" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button><span id="t-ac">Acerca de</span></h1>
+      <div class="app-id">
+        <span class="logo"><i data-i="doc"></i></span>
+        <div class="tx"><div class="nm">Anonimizador</div><div class="vv">Versión 0.1.1 · compilada el 12 de noviembre de 2026</div><div class="vv">Software libre, licencia GPL-3.0</div></div>
+        <button class="btn" id="copiar" aria-live="polite"><span class="swap"><span><i data-i="copy"></i>Copiar versión</span><span class="off"><i data-i="ok"></i>Copiado</span></span></button>
+      </div>
+
+      <h2 class="grupo">Privacidad</h2>
+      <div class="pila">
+        <div class="sc"><i data-i="shield"></i><div class="tx"><span class="t">Sin publicidad ni estadísticas de uso</span><span class="d">El programa no envía nada sobre ti ni sobre tus informes. Lo único que se conecta es la búsqueda de actualizaciones.</span></div></div>
+        <div class="sc"><i data-i="folder"></i><div class="tx"><span class="t">Tus datos se guardan solo en este PC</span><span class="d mono">C:\Users\usuario\AppData\Local\Anonimizador</span></div>
+          <div class="ctl"><button class="btn" data-aviso="ac" data-msg="Se abriría esa carpeta en el Explorador de archivos.">Abrir carpeta</button></div></div>
+      </div>
+
+      <h2 class="grupo">Enlaces</h2>
+      <div class="pila">
+        <button class="sc click" data-aviso="ac" data-msg="Se abriría la página del código fuente en el navegador."><i data-i="code"></i><span class="tx"><span class="t">Código fuente</span><span class="d">Cualquiera puede revisarlo.</span></span><i data-i="ext" class="ir"></i></button>
+        <button class="sc click" data-aviso="ac" data-msg="Se abrirían las licencias de los programas que lleva dentro."><i data-i="doc"></i><span class="tx"><span class="t">Licencias de terceros</span><span class="d">Los programas libres que lleva dentro.</span></span><i data-i="ext" class="ir"></i></button>
+        <button class="sc click" data-aviso="ac" data-msg="Se abriría la página para informar, con la versión ya escrita. No se envía nada solo."><i data-i="flag"></i><span class="tx"><span class="t">Informar de un problema</span><span class="d">Se abre una página con la versión ya escrita. No se envía nada solo; no pegues datos de los informes.</span></span><i data-i="ext" class="ir"></i></button>
+        <button class="sc click" data-ir-nov><i data-i="spark"></i><span class="tx"><span class="t">Novedades</span><span class="d">Qué ha cambiado en cada versión.</span></span><i data-i="chevr" class="ir"></i></button>
+      </div>
+      <p class="aviso" id="aviso-ac" aria-live="polite"></p>
+
+      <h2 class="grupo">Restablecer</h2>
+      <div class="pila">
+        <div class="sc"><i data-i="reset"></i><div class="tx"><span class="t">Restablecer ajustes</span><span class="d">Deja los ajustes como al instalar. Tu historial no se toca.</span></div>
+          <div class="ctl ancla"><button class="btn" id="reset" aria-expanded="false" aria-controls="fly-reset" aria-haspopup="dialog">Restablecer</button>
+            <div class="flyout" id="fly-reset" role="dialog" aria-labelledby="fly-reset-t" hidden><b id="fly-reset-t">¿Restablecer los ajustes?</b><p>Buscar actualizaciones: activado · Borrar informes: pasados 30 días · Tema: como Windows · Texto: normal. Tus informes se quedan como están.</p>
+              <div class="btns"><button class="btn acento" data-ok>Restablecer</button><button class="btn" data-no>Cancelar</button></div></div></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="dev" role="region" aria-label="Controles de la maqueta">
+  <b>Solo maqueta</b>
+  <label for="dev-estado"><span class="dl">Actualizaciones:</span><span class="vh">Estado de las actualizaciones</span></label>
+  <select id="dev-estado">
+    <option value="aldia">Al día</option>
+    <option value="buscando">Buscando</option>
+    <option value="descargando">Descargando</option>
+    <option value="lista">Lista para instalar al cerrar</option>
+    <option value="error">Sin conexión</option>
+    <option value="apagado">Desactivadas por la persona</option>
+    <option value="org">Bloqueadas por la organización</option>
+    <option value="sin">Copia sin actualizaciones</option>
+  </select>
+  <span class="dl">Tema:</span>
+  <span class="dseg" role="group" aria-label="Tema de la maqueta"><button data-t="auto" aria-pressed="true">Auto</button><button data-t="light" aria-pressed="false">Claro</button><button data-t="dark" aria-pressed="false">Oscuro</button></span>
+</div>
+</body>
+</html>

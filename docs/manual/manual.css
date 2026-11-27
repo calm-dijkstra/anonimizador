@@ -1,0 +1,137 @@
+/* Manual del Anonimizador: pensado para imprimir en A4 (Edge sin ventana → PDF). */
+@page { size: A4; margin: 16mm 17mm 20mm; }
+:root {
+  --text: #1f2328; --muted: #5b626d; --accent: #2f6f5e; --accent-soft: #e2efe9; --border: #dad6cc;
+  --warn: #8f5200; --warn-soft: #fff2d8; --warn-border: #e7b766; --nota: #d9480f;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #fff; color: var(--text); font: 10.6pt/1.5 "Segoe UI", system-ui, sans-serif; }
+p { margin: 0 0 2.4mm; }
+b, strong { font-weight: 650; }
+ul, ol { margin: 0 0 2.6mm; padding-left: 6mm; }
+li { margin: 0 0 1.2mm; }
+.ui { font-weight: 650; color: var(--accent); white-space: nowrap; }   /* lo que pone en un botón */
+code, .etq { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.6pt; background: #dbe7ff; color: #1c4b9e; padding: 0 1mm; border-radius: 1mm; white-space: nowrap; }
+kbd { font: 600 9pt "Segoe UI", sans-serif; border: 1px solid #b9b4a8; border-bottom-width: 2px; border-radius: 1.2mm; padding: 0 1.2mm; background: #f7f6f2; }
+
+/* ---------- Cabecera (sin portada ni índice: son 1-2 páginas) ---------- */
+.cabecera { display: flex; gap: 5mm; align-items: center; margin: 0 0 6mm; padding-bottom: 4mm; border-bottom: 1.4pt solid var(--accent); }
+.cabecera .icono { width: 15mm; height: 15mm; flex: none; }
+.cabecera h1 { font-size: 22pt; line-height: 1.1; margin: 0 0 1mm; letter-spacing: -.2pt; }
+.cabecera .sub { font-size: 11.5pt; color: var(--muted); margin: 0; }
+ul.cuidados li { margin-bottom: 2mm; }
+q { quotes: "«" "»"; font-style: italic; }
+
+/* ---------- Apartados ---------- */
+section.cap { margin-top: 6mm; }
+section.cap.salto { break-before: page; margin-top: 0; }
+h2 { font-size: 15pt; line-height: 1.2; color: var(--accent); margin: 0 0 4mm; break-after: avoid; }
+h2 .num { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11pt; margin-right: 2.5mm; vertical-align: .6mm; }
+h3 { font-size: 12.6pt; margin: 5.5mm 0 2mm; break-after: avoid; }
+h3 + p, h3 + ul, h3 + ol { break-before: avoid; }
+.entrada { font-size: 11.6pt; color: #3a4048; margin-bottom: 4mm; }
+
+/* ---------- Figuras ---------- */
+figure { margin: 3mm 0 4mm; break-inside: avoid; }
+figure img { display: block; max-width: 100%; border: 1px solid var(--border); border-radius: 2mm; }
+figure.ancha img { width: 80%; margin: 0 auto; }
+figure.media img { width: 62%; margin: 0 auto; }
+figure.estrecha img { width: 52%; margin: 0 auto; }
+figcaption { font-size: 9.2pt; color: var(--muted); margin-top: 1.6mm; line-height: 1.4; }
+figure.ancha figcaption, figure.media figcaption, figure.estrecha figcaption { text-align: center; }
+figure.media figcaption { padding: 0 19%; }
+figure.ancha figcaption { padding: 0 7%; }
+.flota { float: right; width: 56mm; margin: 1mm 0 3mm 6mm; }
+.flota.mas { width: 68mm; }
+.flota.ancho { width: 84mm; }
+.limpia { clear: both; }
+.junto { break-inside: avoid; }
+.entrada { break-after: avoid; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; break-inside: avoid; }
+.par figure { margin: 0; }
+
+/* hueco de captura pendiente */
+.hueco { border: 2px dashed #b9b4a8; border-radius: 3mm; background: #faf9f6; height: 55mm; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 10pt; padding: 6mm; }
+.hueco b { color: var(--nota); display: block; font-size: 11pt; margin-bottom: 1mm; }
+
+/* ---------- Avisos y consejos ---------- */
+.caja { border-radius: 2.5mm; padding: 3.5mm 4.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.caja > :last-child { margin-bottom: 0; }
+.caja .tit { font-weight: 700; display: block; margin-bottom: 1mm; }
+.caja.ojo { background: var(--warn-soft); border: 1px solid var(--warn-border); border-left: 2mm solid #d08a1a; }
+.caja.ojo .tit { color: var(--warn); }
+.caja.idea { background: var(--accent-soft); border-left: 2mm solid var(--accent); }
+.caja.idea .tit { color: var(--accent); }
+.caja.frase { background: #f4f3ef; border: 1px solid var(--border); font-size: 10.6pt; }
+.caja.frase .tit { color: var(--muted); font-size: 9pt; text-transform: uppercase; letter-spacing: .4pt; }
+.caja.frase q { quotes: "«" "»"; font-style: italic; }
+
+/* ---------- Pasos ---------- */
+ol.pasos { list-style: none; padding: 0; counter-reset: paso; }
+ol.pasos > li { counter-increment: paso; position: relative; padding-left: 10mm; margin-bottom: 2.6mm; }
+ol.pasos > li::before { content: counter(paso); position: absolute; left: 0; top: .2mm; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 9.6pt; display: grid; place-items: center; }
+.n { display: inline-grid; place-items: center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: var(--nota); color: #fff; font-weight: 700; font-size: 8.6pt; vertical-align: .2mm; }
+
+/* ---------- Recorrido (apartado 1) ---------- */
+.recorrido { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 5mm; break-inside: avoid; }
+.recorrido div { border: 1px solid var(--border); border-radius: 2.5mm; padding: 3mm 3.4mm; position: relative; font-size: 9.6pt; line-height: 1.4; background: #fbfaf7; }
+.recorrido div:not(:last-child)::after { content: "→"; position: absolute; right: -3.1mm; top: 40%; color: var(--accent); font-weight: 700; font-size: 11pt; background: #fff; }
+.recorrido b { display: block; color: var(--accent); font-size: 10.6pt; margin-bottom: .8mm; }
+.recorrido .ia { background: #f4f3ef; }
+
+/* ---------- Comparar formas ---------- */
+table.formas { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.8pt; break-inside: avoid; }
+table.formas th, table.formas td { border: 1px solid var(--border); padding: 2mm 3mm; vertical-align: top; text-align: left; }
+table.formas th { background: #f4f3ef; font-size: 10.4pt; }
+table.formas td:first-child { width: 22mm; color: var(--muted); font-weight: 600; }
+
+/* ---------- Aviso de Windows (dibujo) ---------- */
+.smart { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 3mm 0 2mm; break-inside: avoid; }
+.smart .ven { background: #0f5fa8; color: #fff; padding: 5mm 5mm 4mm; border-radius: 1.5mm; font-size: 8.8pt; line-height: 1.45; position: relative; min-height: 42mm; display: flex; flex-direction: column; }
+.smart .ven h4 { font: 300 15pt/1.2 "Segoe UI", sans-serif; margin: 0 0 3mm; }
+.smart .ven p { margin: 0 0 2mm; }
+.smart .ven .lnk { text-decoration: underline; font-weight: 600; }
+.smart .ven .bts { margin-top: auto; display: flex; gap: 2mm; justify-content: flex-end; }
+.smart .ven .bt { border: 1px solid #fff; padding: 1.2mm 3mm; font-size: 8.6pt; }
+.smart .marca { outline: 2.4pt solid #ff9a4d; outline-offset: 1mm; border-radius: .6mm; }
+.smart .ven .n { position: absolute; top: 2mm; right: 2mm; width: 6.4mm; height: 6.4mm; font-size: 10pt; border: 1.5pt solid #fff; }
+.smart-pie { font-size: 9.2pt; color: var(--muted); text-align: center; margin-bottom: 4mm; }
+
+/* ---------- Problemas ---------- */
+.prob { break-inside: avoid; margin-bottom: 4mm; }
+.prob h3 { margin: 0 0 1.2mm; font-size: 11.6pt; }
+.prob h3::before { content: "▸ "; color: var(--accent); }
+
+@media screen {
+  body { background: #e9e7e1; }
+  .hoja { max-width: 210mm; margin: 8mm auto; background: #fff; padding: 16mm 17mm 20mm; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+}
+
+/* ---------- Dibujos de Windows 11 (menús y ventanas del sistema: se dibujan, no se capturan) ---------- */
+figure.dibujo { margin: 0; padding: 1mm 9mm 0 0; }
+figure.dibujo.ancho { margin: 1mm auto 3mm; width: 104mm; padding: 0; }
+.win-menu { position: relative; font: 9pt "Segoe UI", sans-serif; background: #f9f9f9; border: 1px solid #d6d6d6; border-radius: 2mm; box-shadow: 0 1.5mm 4mm rgba(0,0,0,.18); padding: 1.5mm; width: 60mm; }
+.win-menu .it { position: relative; display: flex; align-items: center; gap: 2.4mm; padding: 1.5mm 2.4mm; border-radius: 1.2mm; }
+.win-menu .ic { width: 4.5mm; text-align: center; color: #555; }
+.win-menu .sep { height: 1px; background: #e2e2e2; margin: 1mm 0; }
+.win-menu .marca, .win-dlg .marca { background: #e6eef8; outline: 2.4pt solid #ff9a4d; outline-offset: .5mm; }
+.win-menu .fl { margin-left: auto; color: #666; }
+.win-menu .n { position: absolute; right: -8.5mm; top: 50%; transform: translateY(-50%); }
+.win-menu.clasico { border-radius: 0; width: 39mm; padding: 1mm 0; margin-bottom: 2mm; font-size: 8.4pt; }
+.win-menu.clasico .it { border-radius: 0; padding: 1.1mm 3.5mm; }
+.win-menu.clasico .sub { position: absolute; left: 38mm; top: 13.5mm; width: 42mm; background: #f9f9f9; border: 1px solid #d6d6d6; box-shadow: 0 1.5mm 4mm rgba(0,0,0,.18); padding: 1mm 0; }
+.win-dlg { font: 8.6pt "Segoe UI", sans-serif; background: #fff; border: 1px solid #cfcfcf; border-radius: 2mm; box-shadow: 0 1.5mm 4mm rgba(0,0,0,.15); padding: 2.5mm 4mm 3mm; }
+.win-dlg p { margin: 0 0 2mm; }
+.win-dlg .tit { font-size: 8.6pt; color: #444; margin: -1mm 0 3mm; }
+.win-dlg .grande { font-size: 11pt; color: #1e3a8a; margin-bottom: 2mm; }
+.win-dlg .fila { display: flex; gap: 3mm; align-items: center; margin-bottom: 3mm; }
+.win-dlg .campo { flex: 1; border: 1px solid #8a8a8a; border-bottom: 2px solid #005fb8; padding: 1.2mm 2mm; background: #fff; }
+.win-dlg .bt { position: relative; border: 1px solid #cfcfcf; border-radius: 1mm; padding: 1.2mm 4mm; background: #fbfbfb; }
+.win-dlg .bt.prim { background: #005fb8; color: #fff; border-color: #005fb8; outline-offset: .8mm; }
+.win-dlg .bt .n { position: absolute; left: -8.5mm; top: 50%; transform: translateY(-50%); }
+.win-dlg .bts { display: flex; gap: 3mm; justify-content: flex-end; }
+.win-dlg .chk { color: #333; }
+.par .dibujo figcaption { margin-top: 2mm; }
+.dibujos { display: grid; gap: 3mm; }
+.dibujos .win-dlg { width: 78mm; }

@@ -1,0 +1,12 @@
+{"datos": [
+ ["778/2025", "EXPEDIENTE"], ["Navarro Esteban", "PERSONA"], ["Raúl Navarro Esteban", "PERSONA"], ["99999906T", "DNI"],
+ ["02/02/1980", "FECHA_NAC"], ["Lucía Esteban Moreno", "PERSONA"], ["17.10.1984", "FECHA_NAC"], ["Z9999911E", "DNI"],
+ ["Hugo", "PERSONA"], ["Martina", "PERSONA"], ["Leo Navarro Esteban", "PERSONA"], ["colegio Santa Teresa de Jesús", "CENTRO"],
+ ["Ronda de Atocha 22, 5º A", "DIRECCION"], ["Madrid", "LOCALIDAD"], ["Benjamín Ortiz", "PERSONA"],
+ ["Raúl", "PERSONA"], ["761223344", "TELEFONO"], ["Lucía", "PERSONA"], ["+34 772 334 455", "TELEFONO"],
+ ["raul.navarro.e@example.com", "CORREO"], ["Carmen Moreno", "PERSONA"], ["Alcalá de Henares", "LOCALIDAD"],
+ ["Bar Los Mellizos", "CENTRO"], ["Navarro", "PERSONA"], ["Patricia Gil", "PERSONA"], ["Vallecas", "LOCALIDAD"]
+],
+ "mismas": [["Raúl Navarro Esteban", "Raúl"], ["Lucía Esteban Moreno", "Lucía"]],
+ "distintas": [["Raúl Navarro Esteban", "Leo Navarro Esteban"], ["Lucía Esteban Moreno", "Carmen Moreno"]]
+}
