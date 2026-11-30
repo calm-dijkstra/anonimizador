@@ -45,7 +45,7 @@ El botón «¿Cómo funciona?» abre un recorrido guiado con un informe inventad
 
 Python 3.12 con [uv](https://docs.astral.sh/uv/). Piezas: FastAPI + uvicorn (servidor), spaCy + Presidio + reglas propias (detección), python-docx/lxml (Word), una página en HTML/JS sin dependencias externas. El contrato entre piezas está en `docs/contrato.md` (y `docs/contrato-tablas.md` para el módulo de tablas).
 
-- Pruebas: `uv run pytest` (incluye `tests/test_integracion.py`, de punta a punta con las piezas reales y vigilando que no se abre ningún socket fuera de 127.0.0.1).
+- Pruebas: `uv run pytest` (incluye `tests/test_integracion.py`, de punta a punta con las piezas reales y vigilando que no se abre ningún socket fuera de 127.0.0.1). GitHub Actions las pasa en Windows en cada push y *pull request* a `main` (`.github/workflows/pruebas.yml`).
 - Arrancar como el usuario final (Edge en modo aplicación, puerto y token nuevos): `uv run anonimizador`.
 - Cada informe lleva un código de 3 caracteres delante de sus etiquetas (`[K7Q-PERSONA_1]`): al restaurar, dice sin dudas de qué informe viene la respuesta; si la IA lo quita, se busca por parecido (ver `docs/contrato.md`).
 - Con la ventana del programa (Edge), las descargas van siempre a la carpeta Descargas del usuario (el lanzador lo fija en su perfil de Edge) y la página dice dónde se ha guardado cada archivo.
@@ -94,7 +94,7 @@ uv run python empaquetado/publicar.py --version 0.1.1 --origen carpeta --ubicaci
 uv run python empaquetado/publicar.py --version 0.2.0 --origen github --ubicacion https://github.com/<cuenta>/<repo> --anterior <carpeta con la versión anterior>
 ```
 
-- Deja en `dist/velopack-<versión>/` (o `--salida`) `Anonimizador-<versión>-Setup.exe`, `AnonimizadorApp-<versión>-full.nupkg`, el `-delta.nupkg` si se le da `--anterior` (la carpeta con las versiones ya publicadas), `releases.win.json` y `assets.win.json`. Publicar una versión es copiar esos ficheros al origen (para GitHub, subirlos a un *Release*).
+- Deja en `dist/velopack-<versión>/` (o `--salida`) `Anonimizador-<versión>-Setup.exe`, `AnonimizadorApp-<versión>-full.nupkg`, el `-delta.nupkg` si se le da `--anterior` (la carpeta con las versiones ya publicadas), `releases.win.json` y `assets.win.json`. Publicar una versión es copiar esos ficheros al origen (con una carpeta); las de GitHub las publica GitHub Actions (ver «Publicar una versión» abajo).
 - **El packId es `AnonimizadorApp`, a propósito.** Velopack instala en `%LOCALAPPDATA%\<packId>\` y al desinstalar borra esa carpeta; los datos del programa (historial cifrado, perfil de Edge, registro) viven en `%LOCALAPPDATA%\Anonimizador\` y la desinstalación no los toca. El nombre visible (accesos directos, «Aplicaciones instaladas») sí es «Anonimizador».
 - **El origen de las actualizaciones se fija al compilar** (`--origen` y `--ubicacion`): va dentro como `anonimizador/actualizaciones.json` y las `%VARIABLES%` se expanden en el PC donde corre. Sin `--origen` (o con `uv run pyinstaller empaquetar.spec`) va `{"origen": null}` y el programa no busca nada. Tipos: `carpeta` (ruta local o sincronizada, sin red) y `github` (los *Releases* de un repositorio público). No se admite un servidor web cualquiera a propósito: el origen web genérico de Velopack añade a la petición la versión instalada y un identificador propio de cada instalación; el de GitHub solo pide la lista de *Releases* y sus ficheros.
 - **Cómo se actualiza** (`src/anonimizador/actualizaciones.py`): solo instalado con `Setup.exe`. Lo primero que hace el .exe es `velopack.App().run()` (en `empaquetado/arranque.py`), que atiende los avisos de instalación, actualización y desinstalación.
@@ -110,7 +110,20 @@ uv run python empaquetado/publicar.py --version 0.2.0 --origen github --ubicacio
 - Probar una sesión larga sin ventana ni servidor (opción oculta, solo instalado): `--simular-sesion 200` busca y descarga como al abrir el programa, sigue vivo 200 s diciendo si hay algo pendiente y aplica al terminar, como al cerrar.
 - Comprobarlo sin abrir la ventana: `& "$env:LOCALAPPDATA\AnonimizadorApp\current\Anonimizador.exe" --comprobar-actualizaciones` escribe la versión instalada y lo que encuentra (y, si hay una nueva, la descarga y la deja para cuando termine).
 - Instalar sin preguntas ni abrir el programa (para probar): `Anonimizador-X.Y.Z-Setup.exe --silent`. Desinstalar: desde «Aplicaciones instaladas» o `& "$env:LOCALAPPDATA\AnonimizadorApp\Update.exe" uninstall --silent`.
-- El `Setup.exe` no va firmado: SmartScreen avisa la primera vez («Más información» → «Ejecutar de todas formas»).
+- El `Setup.exe` no va firmado: SmartScreen avisa la primera vez («Más información» → «Ejecutar de todas formas»). La firma con SignPath está preparada y apagada: ver [docs/firma.md](docs/firma.md).
+
+### Publicar una versión (GitHub Actions)
+
+Las versiones de GitHub ya no se compilan a mano: las compila y publica `.github/workflows/publicar.yml` desde la etiqueta, en un runner de GitHub (así se puede comprobar de qué código sale cada binario, que es lo que pide SignPath Foundation para firmar).
+
+1. Subir la versión en `pyproject.toml` (y `uv lock`), y pasar la sección `## [Sin publicar]` de `CHANGELOG.md` a `## [X.Y.Z] - AAAA-MM-DD`.
+2. Commit en `main`, etiqueta y push: `git tag vX.Y.Z` y `git push origin main vX.Y.Z`.
+3. El workflow comprueba que la etiqueta es la de `pyproject.toml`, que `CHANGELOG.md` tiene su sección y que `velopack` de `uv.lock` es el de `pyproject.toml`; pasa las pruebas; instala .NET 8 y vpk de esa misma versión; compila con `publicar.py` (origen `github`, delta contra el último *Release* con `vpk download github`); firma si SignPath está configurado; comprueba el juego exacto de ficheros (`empaquetado/release.py activos`) y genera atestaciones de procedencia del `Setup.exe` y del paquete completo.
+4. Crea el *Release* como borrador con las notas de `CHANGELOG.md`, la nota de descarga y el enlace a la *Code signing policy*; sube `Anonimizador-X.Y.Z-Setup.exe`, los `.nupkg` de esa versión, `releases.win.json`, `assets.win.json` y `RELEASES`; comprueba que en GitHub están justo esos y con el mismo SHA-256, y solo entonces lo publica. Los programas instalados no ven un borrador. Si se repite con el *Release* ya publicado, no hace nada; nunca reescribe uno publicado.
+
+- **Ensayo sin publicar:** *Actions › Publicar versión › Run workflow*. Deja lo compilado como artefacto del workflow. La versión tiene que ser nueva (el delta se hace contra el último *Release*): si `pyproject.toml` aún tiene la publicada, se pone otra en «version».
+- **Comprobar de dónde sale un fichero descargado:** `gh attestation verify Anonimizador-X.Y.Z-Setup.exe -R calm-dijkstra/anonimizador`.
+- `publicar.py` sigue sirviendo a mano (y para un origen de tipo carpeta); con `--solo-pyinstaller` / `--sin-pyinstaller` se parte en dos para firmar el `.exe` entre medias.
 
 ### Modo preview (para probarlo desde otro aparato)
 
