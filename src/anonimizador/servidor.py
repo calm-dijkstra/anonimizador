@@ -641,11 +641,16 @@ def crear_app(historial: Historial, token: str | None = None,
         if actualizaciones is not None:
             e = dict(actualizaciones.estado())
         else:
-            e = {"disponible": False, "gestionado": None, "estado": "no_disponible", "ultima_comprobacion": None,
-                 "version_nueva": None, "notas_nueva": "", "error": None,
+            e = {"disponible": False, "red": False, "gestionado": None, "estado": "no_disponible",
+                 "ultima_comprobacion": None, "version_nueva": None, "notas_nueva": "", "error": None,
                  "automatico": historial.ajustes()["buscar_actualizaciones"]}
         e["version_actual"] = version_programa
         e["novedades"] = novedades(version_programa)
+        # El aviso de la primera vez, solo si de verdad va a salir a internet: instalado, con origen de
+        # GitHub, sin la directiva de la organización, con la búsqueda automática puesta y sin haberlo
+        # quitado ya con «Entendido». Siempre con el historial real (no el del tutorial).
+        e["aviso_red"] = bool(e.get("disponible") and e.get("red") and not e.get("gestionado")
+                              and e.get("automatico") and not historial.ajustes()["aviso_red_visto"])
         return e
 
     @app.get("/api/actualizaciones")
@@ -656,6 +661,12 @@ def crear_app(historial: Historial, token: str | None = None,
     def buscar_actualizaciones():
         if actualizaciones is not None:
             actualizaciones.buscar_ahora()
+        return _estado_actualizaciones()
+
+    @app.post("/api/actualizaciones/aviso-visto")
+    def aviso_red_visto():
+        """«Entendido» en el aviso de la primera vez: no vuelve a salir (se guarda en los ajustes)."""
+        historial.guardar_ajustes({"aviso_red_visto": True})
         return _estado_actualizaciones()
 
     # --- otro arranque pide cerrar esta sesión para aplicar la actualización descargada (lanzador)

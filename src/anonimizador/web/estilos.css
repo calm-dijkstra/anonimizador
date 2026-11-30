@@ -567,6 +567,14 @@ svg.lineas path { fill: none; stroke-width: 1.5; }
 .cerrado[hidden] { display: none; }
 .cerrado svg { width: 16px; height: 16px; flex: none; }
 
+/* Aviso de la primera vez: la única conexión a internet (ajustes.js; se quita con «Entendido») */
+.aviso-red { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin: 0; padding: 7px 10px;
+  border: 1px solid var(--accent); border-radius: var(--r); background: var(--accent-soft); font-size: .84375rem; line-height: 1.45; }
+.aviso-red[hidden], .tut-on .aviso-red { display: none; }
+.aviso-red > svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
+.aviso-red p { flex: 1; min-width: 220px; margin: 0; }
+.aviso-red .btn { flex: none; }
+
 /* ======================= Modo tutorial ======================= */
 .tut-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; font-size: .78125rem; color: var(--muted); }
 .tut-bar[hidden] { display: none; }

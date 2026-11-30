@@ -30,6 +30,7 @@
     <div class="tut-bar" id="tut-bar" hidden><span class="tut-chip">Tutorial</span><span class="tut-bar-t">Nada de esto se guarda<span class="tut-larga">: es un informe inventado</span>.</span><button class="btn sec sm" id="tut-salir">Salir del tutorial</button></div>
     <p class="cerrado" id="cerrado" role="alert" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg><span>El programa se ha cerrado. Cierra esta ventana y vuelve a abrir el Anonimizador.</span></p>
     <p class="edge" id="edge" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span>Para más seguridad, desactiva las extensiones del navegador mientras usas el programa.</span><button class="x" id="edge-x" title="Ocultar este aviso" aria-label="Ocultar este aviso"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></p>
+    <div class="aviso-red" id="aviso-red" role="region" aria-labelledby="aviso-red-t" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><p id="aviso-red-t">Este programa solo se conecta a internet para ver si hay una versión nueva (en GitHub). Tus documentos nunca salen del PC. Puedes desactivarlo en <a href="#ajustes/actualizaciones" data-ir-ajustes="actualizaciones">Ajustes › Actualizaciones</a>.</p><button class="btn sec sm" id="aviso-red-ok">Entendido</button></div>
   </header>
 
   <main>
@@ -275,7 +276,7 @@
               <div class="aj-exp-h" data-open="false">
                 <i data-i="update"></i>
                 <div class="aj-tx"><span class="aj-t" id="aj-auto-t">Buscar actualizaciones automáticamente</span>
-                  <span class="aj-capas aj-d" id="aj-auto-d"><span data-x="normal">Es la única conexión a internet del programa. No envía nada de tus informes.</span><span data-x="org" data-off><i data-i="lock" class="aj-ico-txt"></i> Lo gestiona tu organización.</span><span data-x="sin" data-off>Esta copia del programa no lo incluye.</span></span></div>
+                  <span class="aj-capas aj-d" id="aj-auto-d"><span data-x="normal">Es la única conexión a internet del programa: pregunta a GitHub si hay una versión nueva. No envía nada de tus informes.</span><span data-x="org" data-off><i data-i="lock" class="aj-ico-txt"></i> Lo gestiona tu organización.</span><span data-x="sin" data-off>Esta copia del programa no lo incluye.</span></span></div>
                 <div class="aj-ctl">
                   <button class="aj-tg" id="aj-tg-auto" role="switch" aria-checked="true" aria-labelledby="aj-auto-t" aria-describedby="aj-auto-d"><span class="aj-tg-est" aria-hidden="true"><span class="si">Activado</span><span class="no">Desactivado</span></span><span class="aj-pista"></span></button>
                   <button class="aj-chev" aria-expanded="false" aria-controls="aj-auto-c" aria-label="Más detalles"><i data-i="chev"></i></button>
@@ -283,6 +284,7 @@
               </div>
               <div class="aj-exp-c" id="aj-auto-c" hidden>
                 <div class="aj-exp-r"><span class="aj-k">Qué se envía</span><span class="aj-v">Solo la pregunta de si hay una versión nueva. Nada de tus informes, ni nombres, ni cómo usas el programa.</span></div>
+                <div class="aj-exp-r"><span class="aj-k">A quién</span><span class="aj-v">A GitHub, donde se publican las versiones del programa. Como en cualquier descarga, GitHub ve la dirección de internet de tu conexión.</span></div>
                 <div class="aj-exp-r"><span class="aj-k">Cuándo</span><span class="aj-v">Al abrir el programa y cada pocas horas, sin molestar. La versión nueva se instala al cerrarlo, nunca mientras trabajas.</span></div>
                 <div class="aj-exp-r"><span class="aj-k">Si lo desactivas</span><span class="aj-v">El programa no se conecta a nada. Solo buscará si pulsas «Buscar ahora».</span></div>
                 <div class="aj-exp-r" id="aj-org-fila" hidden><span class="aj-k">Tu organización</span><span class="aj-v">Tu servicio informático ha fijado este ajuste en este PC, y por eso no se puede cambiar aquí.</span></div>

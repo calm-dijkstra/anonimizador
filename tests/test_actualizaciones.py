@@ -613,3 +613,102 @@ def test_la_version_sale_en_el_estado_y_en_la_pagina(tmp_path):
     # se ve en Ajustes › Acerca de (y en Actualizaciones › Versión instalada)
     assert 'id="aj-vv"' in (SRC / "web" / "index.html").read_text(encoding="utf-8")
     assert "`Versión ${a.version" in (SRC / "web" / "ajustes.js").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- el aviso de la primera vez
+
+GITHUB = Origen("github", "https://github.com/cuenta/repo")
+
+
+def _cliente_aviso(tmp_path, origen=GITHUB, politica=lambda: None):
+    """Como el lanzador: el actualizador lee la búsqueda automática de los ajustes del historial."""
+    from fastapi.testclient import TestClient
+
+    from anonimizador.historial import CifradorNulo, Historial
+    from anonimizador.servidor import crear_app
+
+    def sin_motor():
+        raise RuntimeError("sin motor en esta prueba")
+
+    h = Historial(tmp_path / "historial.sqlite", CifradorNulo())
+    a = act.Actualizador(origen, lambda: h.ajustes()["buscar_actualizaciones"], politica=politica,
+                         gestor_de=_Gestor(), espera_inicial=3600)
+    return h, TestClient(base_url="http://127.0.0.1", app=crear_app(h, "t", sin_motor, actualizaciones=a),
+                         headers={"X-Token": "t"})
+
+
+def test_solo_github_sale_a_internet():
+    assert act.Actualizador(GITHUB).estado()["red"] is True
+    assert act.Actualizador(ORIGEN).estado()["red"] is False      # carpeta: sin red
+    assert act.Actualizador(None).estado()["red"] is False
+
+
+def test_el_aviso_sale_instalado_con_github_y_se_quita_con_entendido(tmp_path):
+    h, c = _cliente_aviso(tmp_path)
+    try:
+        with c:
+            assert c.get("/api/actualizaciones").json()["aviso_red"] is True
+            e = c.post("/api/actualizaciones/aviso-visto").json()
+            assert e["aviso_red"] is False and c.get("/api/actualizaciones").json()["aviso_red"] is False
+            assert c.get("/api/ajustes").json()["aviso_red_visto"] is True
+            # «Restablecer ajustes» no lo vuelve a sacar; guardar otro ajuste tampoco
+            c.post("/api/ajustes/restablecer")
+            c.put("/api/ajustes", json={"borrar_tras_dias": 7})
+            assert c.get("/api/actualizaciones").json()["aviso_red"] is False
+        assert h.ajustes()["aviso_red_visto"] is True   # guardado con los ajustes del historial
+    finally:
+        h.cerrar()
+
+
+def test_el_aviso_no_sale_si_no_va_a_salir_a_internet(tmp_path):
+    casos = [
+        (None, lambda: None, True),          # sin instalar o compilación sin origen
+        (ORIGEN, lambda: None, True),        # origen carpeta: sin red
+        (GITHUB, lambda: "equipo", True),    # directiva de la organización
+        (GITHUB, lambda: "usuario", True),
+        (GITHUB, lambda: None, False),       # búsqueda automática desactivada
+    ]
+    for n, (origen, politica, auto) in enumerate(casos):
+        (tmp_path / str(n)).mkdir()
+        h, c = _cliente_aviso(tmp_path / str(n), origen, politica)
+        try:
+            with c:
+                c.put("/api/ajustes", json={"buscar_actualizaciones": auto})
+                assert c.get("/api/actualizaciones").json()["aviso_red"] is False, n
+        finally:
+            h.cerrar()
+
+
+def test_sin_actualizador_no_hay_aviso_y_el_ajuste_se_valida(tmp_path):
+    h, c = _cliente(tmp_path)
+    try:
+        with c:
+            assert c.get("/api/actualizaciones").json()["aviso_red"] is False
+            assert c.get("/api/ajustes").json()["aviso_red_visto"] is False
+            assert c.put("/api/ajustes", json={"aviso_red_visto": "si"}).status_code == 422
+    finally:
+        h.cerrar()
+
+
+def test_entendido_va_siempre_a_los_ajustes_reales(tmp_path):
+    h, c = _cliente_aviso(tmp_path)
+    try:
+        with c:
+            c.post("/api/tutorial")
+            c.post("/api/actualizaciones/aviso-visto", headers={"X-Tutorial": "1"})
+            assert h.ajustes()["aviso_red_visto"] is True
+            assert c.get("/api/ajustes", headers={"X-Tutorial": "1"}).json()["aviso_red_visto"] is False
+            c.delete("/api/tutorial")
+    finally:
+        h.cerrar()
+
+
+def test_el_aviso_esta_en_la_pagina_con_su_enlace_y_su_boton():
+    html = (SRC / "web" / "index.html").read_text(encoding="utf-8")
+    assert 'id="aviso-red"' in html and 'id="aviso-red-ok"' in html and ">Entendido<" in html
+    assert "solo se conecta a internet para ver si hay una versión nueva (en GitHub)" in html
+    assert "Tus documentos nunca salen del PC." in html
+    assert 'data-ir-ajustes="actualizaciones"' in html
+    js = (SRC / "web" / "ajustes.js").read_text(encoding="utf-8")
+    assert "/api/actualizaciones/aviso-visto" in js and "a.aviso_red" in js
+    assert ".tut-on .aviso-red" in (SRC / "web" / "estilos.css").read_text(encoding="utf-8")

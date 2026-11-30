@@ -4,13 +4,15 @@ Programa para Windows que seudonimiza informes (Word, .txt, .md) antes de pasarl
 
 > **English.** Anonimizador is a portable Windows tool, in Spanish, that pseudonymizes social-services reports (Word, .txt, .md) locally before they are pasted into an AI chatbot, and restores the real data into the AI's reply. Nothing leaves the PC: a local server bound to 127.0.0.1 with a per-launch token, no network calls at runtime (the only exception is the optional update check of the installed version, which requests nothing but the list of versions from the configured feed), and an integration test that fails if any socket is opened outside 127.0.0.1. Licensed under GPL-3.0-or-later. See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
+[Code signing policy](CODE_SIGNING_POLICY.md) · [Privacidad](PRIVACY.md) · [Seguridad](SECURITY.md)
+
 ## Privacidad: ningún dato sale del PC
 
 Es la promesa del programa y el código está hecho para cumplirla:
 
 - **Servidor solo local.** El programa es un pequeño servidor web que escucha únicamente en `127.0.0.1` (no es accesible desde otros equipos de la red), en un puerto libre elegido al azar y con un **token aleatorio nuevo en cada arranque**: sin ese token, la API responde 403.
 - **Sin llamadas de red.** No descarga nada al arrancar (el modelo de lenguaje en español, `es_core_news_md`, va dentro), no tiene telemetría ni usa recursos de Internet (CDN, fuentes, etc.).
-- **Única excepción: las actualizaciones del programa instalado.** Solo si se ha instalado con el `Setup.exe` y la compilación trae un origen de actualizaciones, el programa pide a ese origen la lista de versiones (y, si hay una nueva, la descarga). No envía nada más: ni documentos, ni el historial, ni datos de uso. Quien aloja el origen (por ejemplo GitHub) ve la IP del PC, como con cualquier descarga. Lo hace el lanzador, en segundo plano, nunca el servidor que trata los documentos; la versión portable (zip), el modo preview y las pruebas no lo hacen nunca. Con un origen de tipo carpeta (una carpeta del propio PC o sincronizada) no hay conexión de red.
+- **Única excepción: las actualizaciones del programa instalado.** Solo si se ha instalado con el `Setup.exe` y la compilación trae un origen de actualizaciones, el programa pide a ese origen la lista de versiones (y, si hay una nueva, la descarga). No envía nada más: ni documentos, ni el historial, ni datos de uso. Quien aloja el origen (por ejemplo GitHub) ve la IP del PC, como con cualquier descarga. Lo hace el lanzador, en segundo plano, nunca el servidor que trata los documentos; la versión portable (zip), el modo preview y las pruebas no lo hacen nunca. Con un origen de tipo carpeta (una carpeta del propio PC o sincronizada) no hay conexión de red. Qué ve GitHub, el aviso de la primera vez y cómo apagarlo: [Privacidad](PRIVACY.md).
 - **Comprobado en las pruebas.** `tests/test_integracion.py` hace el recorrido completo con las piezas reales (modelo incluido) vigilando la red: falla si se abre algún socket o se resuelve algún nombre fuera de `127.0.0.1`.
 - **La ventana es Edge en modo aplicación**, con un perfil propio y con desactivado lo que manda texto a servicios externos (traducción, corrector en la nube, sincronización, inicio de sesión, sugerencias de búsqueda). Si no hay Edge, se abre el navegador por defecto y la página lo avisa.
 - **Lo que se guarda, cifrado.** El historial (para poder restaurar las respuestas) vive en `%LOCALAPPDATA%\Anonimizador\`, nunca en la carpeta del programa. Todo lo que lleva datos reales se cifra con DPAPI de Windows: otro usuario del PC, o una copia del fichero en otra máquina, no puede leerlo. Por defecto se borra a los 30 días (ajustable en Ajustes › Historial).
@@ -24,6 +26,8 @@ Para informar de un problema de seguridad: [SECURITY.md](SECURITY.md).
 Descarga el `.zip` de la última versión en la página de versiones (*Releases*) de este repositorio. Es portable: se descomprime y se abre `Anonimizador.exe`, sin instalar ni permisos de administrador. Dentro van unas instrucciones en PDF y unos archivos de ejemplo para practicar.
 
 Hay también un instalador de un clic (`Anonimizador-X.Y.Z-Setup.exe`, en pruebas): se instala para el usuario, sin administrador ni preguntas, deja accesos directos «Anonimizador» en el escritorio y en el menú Inicio y, si la compilación trae un origen de actualizaciones, se actualiza solo (ver «Privacidad» arriba y «Instalador con actualizaciones» abajo). La versión, con su fecha de compilación, está en Ajustes (el engranaje de arriba) › Acerca de.
+
+Qué se firma y cómo se aprueba cada versión: [Code signing policy](CODE_SIGNING_POLICY.md). Qué se conecta a internet (solo la búsqueda de versiones nuevas del programa instalado) y cómo desactivarlo: [Privacidad](PRIVACY.md).
 
 ## Cómo funciona
 

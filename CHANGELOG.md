@@ -2,6 +2,12 @@
 
 Todos los cambios que se notan del Anonimizador. Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versiones [SemVer](https://semver.org/lang/es/). Cada sección es lo que el programa enseña como «Novedades» de esa versión: frases cortas, para quien lo usa.
 
+## [Sin publicar]
+
+### Añadido
+- La primera vez que se abre el programa instalado, un aviso arriba explica que solo se conecta a internet para ver si hay una versión nueva (en GitHub), con un enlace a Ajustes › Actualizaciones para desactivarlo. Se quita con «Entendido».
+- Ajustes › Actualizaciones dice a quién se pregunta (GitHub) y qué ve.
+
 ## [0.1.4] - 2026-11-27
 
 ### Añadido

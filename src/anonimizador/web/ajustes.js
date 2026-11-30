@@ -54,7 +54,7 @@ $$('i[data-i]', V).forEach((el) => {
 });
 
 /* ======================= Estado ======================= */
-const AJ = { pagina: 'actualizaciones', act: null, acerca: null, cuenta: null, sondeo: null, avisos: {} };
+const AJ = { pagina: 'actualizaciones', act: null, acerca: null, cuenta: null, sondeo: null, avisos: {}, avisoQuitado: false };
 const PAGINAS = ['actualizaciones', 'historial', 'apariencia', 'ayuda', 'acerca'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 function fechaLarga(iso) {   // «2026-11-12» → «12 de noviembre de 2026»
@@ -154,6 +154,9 @@ function notasHtml(md) {
 function pintarAct() {
   const a = AJ.act;
   const tg = $('#aj-tg-auto'), buscar = $('#aj-buscar');
+  // Aviso de la primera vez (cabecera): el servidor dice si toca (instalado, origen GitHub, sin
+  // directiva, búsqueda automática puesta y sin «Entendido»). Si se apaga la búsqueda, se va.
+  $('#aviso-red').hidden = !(a && a.aviso_red) || AJ.avisoQuitado;
   if (!a) { buscar.disabled = true; return; }
   const e = estadoHero(a);
   const bloq = e === 'org' || e === 'sin';
@@ -206,6 +209,15 @@ $('#aj-tg-auto').addEventListener('click', async () => {
   tg.setAttribute('aria-checked', String(nuevo));   // al momento; si no se guarda, vuelve
   await X.guardarAjustes({ buscar_actualizaciones: nuevo }, '#aj-auto-err');
   await cargarAct();
+});
+
+$('#aviso-red-ok').addEventListener('click', async () => {
+  AJ.avisoQuitado = true; $('#aviso-red').hidden = true;   // al momento; si no se guarda, sale otra vez la próxima vez
+  try {
+    AJ.act = await api('/api/actualizaciones/aviso-visto', { method: 'POST' });
+    S.ajustes = { ...S.ajustes, aviso_red_visto: true };   // que un PUT de los ajustes no lo deshaga
+  } catch (e) { /* sin guardar: no se molesta con un error */ }
+  pintarAct();
 });
 
 /* ======================= Historial ======================= */
@@ -332,6 +344,7 @@ function pintar() {
 
 window.__ajustes = { abrir, pintar };
 pintar();
+cargarAct();   // también para el aviso de la primera vez
 const h = /^#ajustes(?:\/([a-z]+))?$/.exec(location.hash);
 if (h) abrir(h[1] || 'actualizaciones');
 });

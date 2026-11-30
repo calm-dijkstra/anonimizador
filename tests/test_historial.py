@@ -92,7 +92,7 @@ def test_seudonimos_ocupados_no_incluye_etiquetas(tmp_path):
 def test_ajustes(tmp_path):
     h = _hist(tmp_path)
     assert h.ajustes() == {"modo_defecto": "etiquetas", "recordar_modo": False, "borrar_tras_dias": 30,
-                           "siempre_tapar": [], "buscar_actualizaciones": True}
+                           "siempre_tapar": [], "buscar_actualizaciones": True, "aviso_red_visto": False}
     r = h.guardar_ajustes({"modo_defecto": "seudonimos", "siempre_tapar": [" Fuentecilla ", "fuentecilla", ""],
                            "desconocido": 1})
     assert r["modo_defecto"] == "seudonimos" and r["siempre_tapar"] == ["Fuentecilla"]

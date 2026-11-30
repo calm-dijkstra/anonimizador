@@ -139,6 +139,9 @@ AJUSTES_DEFECTO = {
     "borrar_tras_dias": 30,
     "siempre_tapar": [],
     "buscar_actualizaciones": True,   # solo cuenta instalado con Setup.exe (actualizaciones.py)
+    # El aviso de la primera vez («solo se conecta a internet para ver si hay una versión nueva»):
+    # se quita con «Entendido» y no vuelve. No se restablece: es un aviso, no una opción.
+    "aviso_red_visto": False,
 }
 # «Restablecer ajustes» (Ajustes › Acerca de): lo de la pantalla de Ajustes. La lista «Siempre tapar» y
 # la forma recordada se quedan (son de la pantalla de anonimizar y quitarlas destaparía datos).
@@ -311,6 +314,8 @@ class Historial:
         nuevos["recordar_modo"] = bool(nuevos["recordar_modo"])
         if not isinstance(nuevos["buscar_actualizaciones"], bool):
             raise ValueError("No se ha podido guardar si se buscan actualizaciones. Vuelve a intentarlo.")
+        if not isinstance(nuevos["aviso_red_visto"], bool):
+            raise ValueError("No se ha podido guardar el aviso. Vuelve a intentarlo.")
         dias = nuevos["borrar_tras_dias"]
         if dias is not None and (isinstance(dias, bool) or not isinstance(dias, int) or dias < 0):
             raise ValueError("Elige en la lista cada cuánto se borra el historial.")

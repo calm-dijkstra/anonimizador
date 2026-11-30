@@ -415,6 +415,8 @@ class Actualizador:
         with self._cerrojo:
             return {
                 "disponible": self.origen is not None,
+                # ¿Buscar sale a internet? Solo con el origen de GitHub; una carpeta no es red
+                "red": self.origen is not None and self.origen.tipo == "github",
                 "gestionado": self.gestionado(),          # «equipo» / «usuario» / None
                 "automatico": self.automatico(),
                 "estado": self._estado,
