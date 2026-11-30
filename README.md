@@ -23,9 +23,9 @@ Para informar de un problema de seguridad: [SECURITY.md](SECURITY.md).
 
 ## Cómo conseguirlo
 
-Descarga el `.zip` de la última versión en la página de versiones (*Releases*) de este repositorio. Es portable: se descomprime y se abre `Anonimizador.exe`, sin instalar ni permisos de administrador. Dentro van unas instrucciones en PDF y unos archivos de ejemplo para practicar.
+Descarga `Anonimizador-X.Y.Z-Setup.exe` de la [última versión](https://github.com/calm-dijkstra/anonimizador/releases/latest) y ábrelo. Se instala para el usuario, sin administrador ni preguntas, deja accesos directos «Anonimizador» en el escritorio y en el menú Inicio y se actualiza solo desde las versiones de este repositorio (ver «Privacidad» arriba y «Instalador con actualizaciones» abajo). La versión, con su fecha de compilación, está en Ajustes (el engranaje de arriba) › Acerca de.
 
-Hay también un instalador de un clic (`Anonimizador-X.Y.Z-Setup.exe`, en pruebas): se instala para el usuario, sin administrador ni preguntas, deja accesos directos «Anonimizador» en el escritorio y en el menú Inicio y, si la compilación trae un origen de actualizaciones, se actualiza solo (ver «Privacidad» arriba y «Instalador con actualizaciones» abajo). La versión, con su fecha de compilación, está en Ajustes (el engranaje de arriba) › Acerca de.
+También se puede compilar una versión portable (carpeta o `.zip`, sin instalar; ver «Desarrollo» abajo), que no busca actualizaciones. No se publica en *Releases*.
 
 Qué se firma y cómo se aprueba cada versión: [Code signing policy](CODE_SIGNING_POLICY.md). Qué se conecta a internet (solo la búsqueda de versiones nuevas del programa instalado) y cómo desactivarlo: [Privacidad](PRIVACY.md).
 
