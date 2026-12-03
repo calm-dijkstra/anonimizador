@@ -1,6 +1,6 @@
 # Firma de código con SignPath
 
-Preparado y apagado. `.github/workflows/publicar.yml` firma solo si el repositorio tiene la variable `SIGNPATH_ORGANIZATION_ID`; sin ella compila y publica como hasta ahora, sin firmar. La política pública está en [CODE_SIGNING_POLICY.md](../CODE_SIGNING_POLICY.md).
+Preparado y apagado: no hay certificado. SignPath Foundation (firma gratuita para código abierto) solo admite proyectos con cierta visibilidad pública; se puede volver a pedir más adelante, o usar otro proveedor. `.github/workflows/publicar.yml` firma solo si el repositorio tiene la variable `SIGNPATH_ORGANIZATION_ID`; sin ella compila y publica sin firmar. La política pública está en [CODE_SIGNING_POLICY.md](../CODE_SIGNING_POLICY.md).
 
 ## Qué se firma y en qué orden
 
