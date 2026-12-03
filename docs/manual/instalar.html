@@ -102,6 +102,11 @@ ul.claves li svg { position: absolute; left: 0; top: .4mm; width: 7mm; height: 7
 .caja.falla dt { font-weight: 700; margin-top: 2.4mm; }
 .caja.falla dd { margin: .4mm 0 0 0; }
 h2.otra { margin-top: 5mm; }
+.captura { display: block; max-width: 100%; border: 1px solid #cfcfcf; border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(0,0,0,.12); }
+.captura.peque { width: 74mm; }
+.paso.ancho .captura { width: 125mm; }
+.enlace { font-size: 13.4pt; font-weight: 600; word-break: break-all; }
+.enlace a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -130,7 +135,7 @@ h2.otra { margin-top: 5mm; }
 <section class="cap" style="margin-top:0">
 <h2>Por qué es seguro</h2>
 <figure class="seguro">
-<svg viewBox="0 32 1000 733" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Los nombres de verdad se quedan en tu ordenador; a ChatGPT solo le llega el texto con etiquetas, que tú copias y pegas.">
+<svg viewBox="0 32 1000 733" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="El programa nunca envía tus informes. Los nombres de verdad se quedan en tu ordenador; a ChatGPT solo le llega el texto con etiquetas, que tú copias y pegas.">
   <defs>
     <marker id="pv" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 11 6 1 11z" fill="#2f6f5e"/></marker>
     <marker id="po" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M1 1 11 6 1 11z" fill="#c2410c"/></marker>
@@ -167,7 +172,7 @@ h2.otra { margin-top: 5mm; }
   <path d="M310 180V80q0-28 28-28h518q28 0 28 28v250" fill="none" stroke="#b3b7bd" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round" marker-end="url(#pg)"/>
   <circle cx="310" cy="95" r="23" fill="#fff" stroke="#c62828" stroke-width="5"/>
   <path d="M297 82l26 26M323 82l-26 26" stroke="#c62828" stroke-width="5.5" stroke-linecap="round"/>
-  <text class="svg-txt" x="345" y="88" font-size="22" font-weight="700" fill="#b71c1c">El programa no se conecta a internet</text>
+  <text class="svg-txt" x="345" y="88" font-size="22" font-weight="700" fill="#b71c1c">El programa nunca envía tus informes</text>
 
   <!-- ===== Fila de ida ===== -->
   <use href="#papel" x="40" y="135"/>
@@ -288,132 +293,78 @@ h2.otra { margin-top: 5mm; }
 
 <section class="cap salto">
 <h2>Instalarlo, paso a paso</h2>
-<p class="intro" style="margin-bottom:2mm">No hace falta pedir permisos. Solo hay que bajarlo, descomprimirlo y abrirlo.</p>
+<p class="intro" style="margin-bottom:2mm">No hace falta pedir permisos ni saber de ordenadores. Se baja un archivo, se abre y se instala solo.</p>
 
-<div class="paso">
+<div class="paso ancho">
   <div class="num">1</div>
   <div>
-    <h3>Descárgalo</h3>
-    <p>Abre el enlace que te han mandado.</p>
-    <p>Pulsa <span class="ui">Descargar</span>.</p>
-    <p class="por">Se guarda el archivo <b>Anonimizador.zip</b> en tu carpeta <b>Descargas</b>.</p>
+    <h3>Abre la página de descarga</h3>
+    <p>Abre este enlace en el navegador (Edge, Chrome…):</p>
+    <p class="enlace"><a href="https://github.com/calm-dijkstra/anonimizador/releases/latest">https://github.com/calm-dijkstra/anonimizador/releases/latest</a></p>
+    <p class="por">Es la página del programa en GitHub, un sitio para publicar programas. Arriba pone <b>Anonimizador</b> y un número de versión, con la etiqueta verde <b>Latest</b> («la última»). El número puede ser otro: da igual, ese enlace lleva siempre a la última.</p>
   </div>
   <div class="dib">
-    <div class="web">
-      <div class="barra"><span class="dir">El enlace que te han mandado</span></div>
-      <div class="herr"><span class="bt marca"><svg><use href="#i-bajar"/></svg>Descargar</span><span class="bt">Compartir</span></div>
-      <div class="fich"><svg><use href="#i-zip"/></svg>Anonimizador.zip</div>
-    </div>
+    <img class="captura" src="img/github-arriba.png" alt="La página de GitHub con el título «Anonimizador 0.1.4» y la etiqueta Latest">
   </div>
 </div>
 
-<div class="paso">
+<div class="paso ancho">
   <div class="num">2</div>
   <div>
-    <h3>Desbloquéalo</h3>
-    <p>Abre la carpeta <b>Descargas</b>.</p>
-    <p>Pulsa con el <b>botón derecho</b> sobre <b>Anonimizador.zip</b> y elige <span class="ui">Propiedades</span>.</p>
-    <p>Abajo, marca <span class="ui">Desbloquear</span>. Pulsa <span class="ui">Aceptar</span>.</p>
-    <p class="por">Así Windows no pone pegas al abrirlo. Si no ves la casilla <b>Desbloquear</b>, no pasa nada: sigue.</p>
+    <h3>Baja hasta «Assets» y pulsa el que acaba en <b>Setup.exe</b></h3>
+    <p>Baja por la página hasta el apartado <b>Assets</b> («archivos»). Pulsa <b>solo</b> el primero, el que se llama <b>Anonimizador-…-Setup.exe</b> (en rojo en el dibujo).</p>
+    <p class="por">Los demás no hacen falta: son para que el programa se actualice solo.</p>
   </div>
   <div class="dib">
-    <div class="win-menu">
-      <div class="it"><span class="ic">▢</span>Abrir</div>
-      <div class="it"><span class="ic">⇲</span>Extraer todo…</div>
-      <div class="it"><span class="ic">☆</span>Anclar a Acceso rápido</div>
-      <div class="it marca"><span class="ic">ⓘ</span>Propiedades</div>
-    </div>
-    <div class="win-dlg props">
-      <div class="tit">Propiedades: Anonimizador.zip</div>
-      <div class="seg">
-        <span>Seguridad:</span>
-        <span>Este archivo procede de otro equipo y podría bloquearse para ayudar a proteger el equipo.</span>
-        <span class="chk marca">☑ Desbloquear</span>
-      </div>
-      <div class="bts"><span class="bt prim marca">Aceptar</span><span class="bt">Cancelar</span><span class="bt">Aplicar</span></div>
-    </div>
+    <img class="captura" src="img/github-descarga.png" alt="El apartado Assets, con el archivo Anonimizador-0.1.4-Setup.exe marcado en rojo">
   </div>
 </div>
 
 <div class="paso">
   <div class="num">3</div>
   <div>
-    <h3>Descomprímelo</h3>
-    <p>Botón derecho sobre <b>Anonimizador.zip</b> otra vez. Elige <span class="ui">Extraer todo…</span></p>
-    <p>Donde pone la carpeta, escribe <b>C:\Anonimizador</b>. Pulsa <span class="ui">Extraer</span>.</p>
-    <p class="por">No lo pongas en OneDrive: con tantos archivos, el programa iría lento. Ojo, a veces Documentos y el Escritorio están en OneDrive.</p>
+    <h3>Si el navegador pone pegas, consérvalo</h3>
+    <p>Se descarga a tu carpeta <b>Descargas</b>. Pesa unos 100 MB: puede tardar un poco.</p>
+    <p>Puede que el navegador diga que el archivo <b>«no se descarga habitualmente»</b>. Pasa el ratón por encima, pulsa los tres puntos <span class="ui">…</span> y elige <span class="ui">Conservar</span>. Si vuelve a preguntar, <span class="ui">Conservar de todas formas</span>.</p>
+    <p class="por">Sale porque es un programa nuevo y poca gente lo ha descargado todavía.</p>
   </div>
   <div class="dib">
-    <div class="win-menu">
-      <div class="it"><span class="ic">▢</span>Abrir</div>
-      <div class="it marca"><span class="ic">⇲</span>Extraer todo…</div>
-      <div class="it"><span class="ic">☆</span>Anclar a Acceso rápido</div>
-      <div class="it"><span class="ic">ⓘ</span>Propiedades</div>
-    </div>
-    <div class="win-dlg props">
-      <div class="tit">Extraer carpetas comprimidas (en zip)</div>
-      <p>Los archivos se extraerán en esta carpeta:</p>
-      <div class="fila"><span class="campo marca">C:\Anonimizador</span><span class="bt">Examinar…</span></div>
-      <div class="bts"><span class="bt prim marca">Extraer</span><span class="bt">Cancelar</span></div>
-    </div>
+    <div class="bajada"><svg><use href="#i-app"/></svg><div>Anonimizador-0.1.4-Setup.exe<small>No se descarga habitualmente… <b>Conservar</b></small></div></div>
   </div>
 </div>
 
 <div class="paso">
   <div class="num">4</div>
   <div>
-    <h3>Ábrelo</h3>
-    <p>Se abre la carpeta <b>Anonimizador</b>. Dentro hay otra con el mismo nombre: ábrela también.</p>
-    <p>Haz <b>doble clic</b> en <b>Anonimizador.exe</b>. Es el icono verde con un candado.</p>
+    <h3>Ábrelo. Sale una pantalla azul: pulsa «Más información»</h3>
+    <p>Abre la carpeta <b>Descargas</b> y haz <b>doble clic</b> en <b>Anonimizador-…-Setup.exe</b>.</p>
+    <p>Windows enseña <b>«Windows protegió su PC»</b>. Pulsa <span class="ui">Más información</span> (en amarillo).</p>
+    <p class="por">Es normal. Sale porque el programa no lleva una firma digital de pago. No quiere decir que tenga un virus.</p>
   </div>
   <div class="dib">
-    <div class="explorador">
-      <div class="ruta">C:\Anonimizador\Anonimizador</div>
-      <div class="fila"><svg><use href="#i-carpeta"/></svg>_internal</div>
-      <div class="fila"><svg><use href="#i-carpeta"/></svg>Ejemplos</div>
-      <div class="fila marca"><svg><use href="#i-app"/></svg>Anonimizador.exe<span class="clic">doble clic</span></div>
-      <div class="fila"><svg><use href="#i-pdf"/></svg>Instrucciones del Anonimizador.pdf</div>
-    </div>
+    <img class="captura peque" src="img/smartscreen-1.png" alt="Pantalla azul «Windows protegió su PC» con el enlace «Más información» marcado">
   </div>
 </div>
 
-<div class="paso ancho">
+<div class="paso">
   <div class="num">5</div>
   <div>
-    <h3>Si Windows enseña un aviso</h3>
-    <p>Puede salir un aviso azul: <b>«Windows protegió su PC»</b>. Pulsa <span class="ui">Más información</span> y después <span class="ui">Ejecutar de todas formas</span>.</p>
-    <p>O puede salir otro: <b>«No se puede comprobar el editor»</b>. Pulsa <span class="ui">Ejecutar</span>.</p>
-    <p class="por">Es normal. Sale porque el programa no está «firmado» por una empresa. No quiere decir que tenga un virus. Si hiciste el paso 2, lo normal es que no salga.</p>
+    <h3>Pulsa «Ejecutar de todas formas»</h3>
+    <p>Ahora aparece el botón <span class="ui">Ejecutar de todas formas</span> (en amarillo). Púlsalo.</p>
+    <p class="por">Esta pantalla solo sale esta vez. Las versiones nuevas llegan solas y ya no la enseñan.</p>
   </div>
   <div class="dib">
-    <div class="smart peque">
-      <div class="ven"><span class="n">1</span>
-        <h4>Windows protegió su PC</h4>
-        <p>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</p>
-        <p><span class="lnk marca">Más información</span></p>
-        <div class="bts"><span class="bt">No ejecutar</span></div>
-      </div>
-      <div class="ven"><span class="n">2</span>
-        <h4>Windows protegió su PC</h4>
-        <p>Aplicación: Anonimizador.exe<br>Editor: Editor desconocido</p>
-        <div class="bts"><span class="bt marca">Ejecutar de todas formas</span><span class="bt">No ejecutar</span></div>
-      </div>
-      <div class="ven editor">
-        <h4>Advertencia de seguridad</h4>
-        <p>No se puede comprobar el editor. ¿Está seguro de que desea ejecutar este software?</p>
-        <p>Nombre: Anonimizador.exe<br>Editor: Editor desconocido</p>
-        <div class="bts"><span class="bt marca">Ejecutar</span><span class="bt">Cancelar</span></div>
-      </div>
-    </div>
+    <img class="captura peque" src="img/smartscreen-2.png" alt="La misma pantalla con el botón «Ejecutar de todas formas» marcado">
   </div>
 </div>
 
 <div class="paso">
   <div class="num">6</div>
   <div>
-    <h3>La primera vez, espera un poco</h3>
-    <p>La primera vez tarda en abrir. Está preparando el detector de nombres.</p>
-    <p>Verás <b>«Preparando el programa…»</b>. Espera. Las siguientes veces irá más rápido.</p>
+    <h3>Se instala solo y se abre</h3>
+    <p>No pregunta nada ni pide permisos. Al terminar, se abre el programa.</p>
+    <p>La primera vez verás <b>«Preparando el programa…»</b>. Espera un poco: está preparando el detector de nombres.</p>
+    <p class="por">Queda un acceso directo en el <b>escritorio</b> y en el <b>menú Inicio</b>, el icono verde con un candado. Desde ahora, ábrelo desde ahí.</p>
   </div>
   <div class="dib">
     <div class="ventana">
@@ -423,61 +374,38 @@ h2.otra { margin-top: 5mm; }
   </div>
 </div>
 
-<div class="paso mas">
-  <div class="num">7</div>
-  <div>
-    <h3>Ponlo en el escritorio</h3>
-    <p>Botón derecho sobre <b>Anonimizador.exe</b>.</p>
-    <p>Elige <span class="ui">Mostrar más opciones</span>. Luego <span class="ui">Enviar a</span> y <span class="ui">Escritorio (crear acceso directo)</span>.</p>
-    <p class="por">En Windows 10 no sale «Mostrar más opciones»: ve directa a «Enviar a».</p>
-  </div>
-  <div class="dib">
-    <figure class="dibujo" style="padding:0">
-    <div class="win-menu clasico">
-      <div class="it">Abrir</div>
-      <div class="sep"></div>
-      <div class="it marca">Enviar a<span class="fl">›</span></div>
-      <div class="it">Cortar</div>
-      <div class="it">Copiar</div>
-      <div class="it">Eliminar</div>
-      <div class="sub">
-        <div class="it">Documentos</div>
-        <div class="it marca">Escritorio (crear acceso directo)</div>
-        <div class="it">Destinatario de correo</div>
-      </div>
-    </div>
-    <figcaption>Lo que sale tras «Mostrar más opciones».</figcaption>
-    </figure>
-  </div>
-</div>
-
 <h2 class="otra">Más adelante</h2>
 <div class="luego">
   <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#e2efe9"/><path d="M14 22a10 10 0 0 1 18-6l2 2M34 26a10 10 0 0 1-18 6l-2-2" fill="none" stroke="#2f6f5e" stroke-width="3.4" stroke-linecap="round"/><path d="M35 11v8h-8M13 37v-8h8" fill="none" stroke="#2f6f5e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div>
-    <h3>Cuando te manden una versión nueva</h3>
-    <ol>
-      <li>Cierra el programa.</li>
-      <li>Borra la carpeta <b>C:\Anonimizador</b> vieja.</li>
-      <li>Repite los pasos 1 a 4 con el zip nuevo, en el mismo sitio.</li>
-    </ol>
-    <p><b>Tu historial no se pierde.</b> No está en esa carpeta: se guarda en tu usuario de Windows. Y el acceso directo del escritorio sigue sirviendo.</p>
+    <h3>Las versiones nuevas llegan solas</h3>
+    <p>Con el programa abierto, mira en GitHub si hay una versión nueva y la descarga. Se instala <b>al cerrar el programa</b>, nunca mientras lo usas. La próxima vez que lo abras ya será la nueva.</p>
+    <p>La primera vez que lo abras te avisa con una franja arriba: <b>«Este programa solo se conecta a internet para ver si hay una versión nueva»</b>. Pulsa <span class="ui">Entendido</span>. Si no quieres que lo mire, se apaga en <b>Ajustes › Actualizaciones</b>.</p>
+    <p><b>Tus informes y tu historial se quedan en tu ordenador.</b> Al buscar versiones no se manda nada tuyo.</p>
+  </div>
+</div>
+<div class="luego">
+  <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#e2efe9"/><use href="#i-carpeta" x="10" y="10" width="28" height="28"/></svg>
+  <div>
+    <h3>Si ya tenías la versión de la carpeta</h3>
+    <p>Si antes lo usabas desde la carpeta <b>C:\Anonimizador</b>, ya no hace falta: bórrala, y borra también su acceso directo viejo del escritorio.</p>
+    <p><b>Tu historial no se pierde.</b> No estaba en esa carpeta: se guarda en tu usuario de Windows, y el programa instalado lo sigue usando.</p>
   </div>
 </div>
 <div class="luego">
   <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#e2efe9"/><use href="#i-pdf" x="10" y="9" width="30" height="30"/></svg>
   <div>
     <h3>Las instrucciones completas</h3>
-    <p>Están en la misma carpeta que el programa, junto a <b>Anonimizador.exe</b>: el PDF <b>«Instrucciones del Anonimizador»</b>.</p>
-    <p>Y dentro del programa, el botón <span class="ui">¿Cómo funciona?</span> te enseña a usarlo con un informe de prueba.</p>
+    <p>Dentro del programa, el botón <span class="ui">¿Cómo funciona?</span> te enseña a usarlo con un informe de prueba.</p>
+    <p>Y en <b>Ajustes › Ayuda</b> está <span class="ui">Abrir las instrucciones (PDF)</span>, para leerlas o imprimirlas.</p>
   </div>
 </div>
 
 <div class="caja falla">
   <span class="tit">Si algo falla</span>
+  <p><b>No encuentro el archivo descargado.</b> Está en la carpeta <b>Descargas</b>. También puedes pulsar <b>Ctrl + J</b> en el navegador y abrirlo desde ahí.</p>
   <p><b>Sale una ventana: «Vaya… no se puede obtener acceso a esta página».</b> Ciérrala y vuelve a abrir el programa.</p>
-  <p><b>No se abre nada.</b> Espera un minuto: la primera vez, el ordenador lo revisa entero. Después, vuelve a hacer doble clic.</p>
-  <p><b>Sale «Primero hay que descomprimir el zip».</b> Lo has abierto sin descomprimir. Vuelve al paso 3.</p>
+  <p><b>Al abrirlo parece que no pasa nada.</b> Abajo a la derecha sale un aviso pequeño: «El Anonimizador se está abriendo». Espera, no hace falta volver a pulsar.</p>
   <p>Si sigue sin ir, avisa a quien te mandó el enlace.</p>
 </div>
 </section>
